@@ -57,11 +57,11 @@ export const SCHEDULE: readonly (readonly [string, string])[] = [
   ["2027-11-18", "santo-domingo"],
   ["2027-11-25", "paramaribo"],
   ["2027-12-02", "kathmandu"],
-  // Encores close out the year.
+  // The first three designs return, then a last new city closes the year.
   ["2027-12-09", "tokyo"],
   ["2027-12-16", "copenhagen"],
   ["2027-12-23", "seoul"],
-  ["2027-12-30", "moscow"],
+  ["2027-12-30", "port-of-spain"],
 ];
 
 export type SpecialNight = { date: string; title: string; description: string };

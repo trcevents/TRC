@@ -2734,5 +2734,62 @@
     "alt": "A Taiwanese woman DJ cues vinyl at the indoor DJ booth."
    }
   }
+ },
+ {
+  "key": "port-of-spain",
+  "city": "Port of Spain",
+  "theme": {
+   "bg": "#102b2e",
+   "fg": "#fff5df",
+   "muted": "#dceae5",
+   "accent": "#87eedf",
+   "accent2": "#ffce76",
+   "line": "#63918a",
+   "hero": "linear-gradient(135deg,#12605e,#11282e 65%,#4f4227)",
+   "feature": "#18363b",
+   "takeout": "#304138",
+   "story": "#1e4446",
+   "surface": "#304138",
+   "buttonText": "#112923",
+   "serif": false
+  },
+  "intro": "Meet over jerk from the Jamaican kitchen. The DJ brings the dancehall favorites, and the room brings the chorus.",
+  "heading": [
+   "Second Wind.",
+   "The chorus brings you back."
+  ],
+  "hook": "Just when you’re ready to sit down, she plays your tune.",
+  "body": "Ease in with reggae and stay for a dancehall-heavy set. When the DJ drops the volume, sing the next line from wherever you’re standing.",
+  "story": [
+   [
+    "From Port of Spain to 127th Street.",
+    "Turquoise tile and brushed brass frame the booth. Get a plate from the Jamaican kitchen and stay for the tune that brings you back to the floor."
+   ],
+   [
+    "Meet over jerk.",
+    "Settle in with a plate from Irie Jerk’s Jamaican kitchen. Catch up at the table until a riddim gets you on your feet. When the DJ cuts the volume on a familiar chorus, sing it back."
+   ]
+  ],
+  "caption": "Turquoise light reflects across the record as the DJ cues the next tune.",
+  "images": {
+   "flyer": {
+    "smallWidth": 560,
+    "width": 1122,
+    "height": 1402,
+    "alt": "Second Wind flyer with an Afro-Trinidadian woman DJ and an indoor dance floor."
+   },
+   "photo": {
+    "smallWidth": 724,
+    "width": 1448,
+    "height": 1086,
+    "alt": "An Afro-Trinidadian woman DJ smiles as guests sing along indoors."
+   },
+   "still": {
+    "smallWidth": 724,
+    "width": 1448,
+    "height": 814,
+    "alt": "A vinyl deck beside brushed brass and turquoise tile."
+   }
+  }
  }
 ]
