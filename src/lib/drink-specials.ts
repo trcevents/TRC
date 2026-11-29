@@ -89,6 +89,9 @@ export const NIGHTS: readonly NightSpecial[] = [
 
 export const nightSpecial = (key: NightKey) => NIGHTS.find((n) => n.key === key)!;
 
+/** Another Irie Jerk special, same nights and hours as the beers. Drink page only. */
+export const RUDE_BOY = { name: "Rude Boy Original", note: "Vodka drink, 275 ml bottle.", price: 5 };
+
 export const JAMAICAN_BEERS: readonly { key: string; name: string; note: string }[] = [
   { key: "red-stripe", name: "Red Stripe", note: "Jamaica’s best-known lager, in the short brown bottle." },
   { key: "red-stripe-light", name: "Red Stripe Light", note: "The lighter take on the same lager." },

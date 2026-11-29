@@ -5,6 +5,7 @@ import {
   JAMAICAN_BEERS,
   MARGARITA_PRICE,
   NIGHTS,
+  RUDE_BOY,
   RUM_PRICE,
   SPECIAL_HOURS,
 } from "@/lib/drink-specials";
@@ -139,13 +140,43 @@ export function DrinksPage() {
                 Rum punch steady light: {n.light.label}
               </p>
               {n.beer && (
-                <a href="#beers" className="mt-3 block text-sm font-medium text-gold hover:underline">
-                  ${BEER_PRICE} beers →
-                </a>
+                <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium text-gold">
+                  <a href="#beers" className="hover:underline">
+                    ${BEER_PRICE} beers →
+                  </a>
+                  <a href="#rude-boy" className="hover:underline">
+                    ${RUDE_BOY.price} Rude Boy →
+                  </a>
+                </p>
               )}
             </section>
           ))}
         </div>
+
+        <section
+          id="rude-boy"
+          className="mt-14 scroll-mt-20 overflow-hidden rounded-xl border border-border bg-card target:border-gold"
+        >
+          {/* Add the artwork as src/assets/drinks/rude-boy.webp and it appears here. */}
+          {PICTURES.has("rude-boy") && (
+            <img
+              src={PICTURES.get("rude-boy")}
+              alt={`${RUDE_BOY.name} bottle`}
+              loading="lazy"
+              className="block h-auto w-full"
+            />
+          )}
+          <div className="p-6">
+            <VenueLogo venue="Irie Jerk Bar and Grill" className="mb-5 max-w-md" />
+            <div className="flex items-baseline justify-between gap-4">
+              <h2 className="font-display text-3xl font-extrabold">{RUDE_BOY.name}</h2>
+              <p className="font-display text-3xl font-bold text-gold">${RUDE_BOY.price}</p>
+            </div>
+            <p className="mt-2 text-muted-foreground">
+              {RUDE_BOY.note} Thursday, Friday and Sunday, {SPECIAL_HOURS} at Irie Jerk.
+            </p>
+          </div>
+        </section>
 
         <section id="beers" className="mt-14 scroll-mt-20">
           <VenueLogo venue="Irie Jerk Bar and Grill" className="mb-5 max-w-md" />
