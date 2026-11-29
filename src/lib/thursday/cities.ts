@@ -47,7 +47,6 @@ function edition(city: City, flyerSizes: string, photoSizes: string): ThursdayEd
         bg: t.bg,
         text: t.muted,
         accent: t.accent,
-        onAccent: t.buttonText,
         line: t.line,
         font: t.serif ? SERIF : SYSTEM,
       },

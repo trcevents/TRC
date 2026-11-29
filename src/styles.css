@@ -160,7 +160,6 @@
     --nav-bg: oklch(0.04 0 0);
     --nav-text: oklch(0.76 0 0);
     --nav-accent: var(--gold);
-    --nav-on-accent: var(--gold-foreground);
     --nav-line: oklch(0.26 0 0);
     --nav-font: var(--font-sans);
     background: var(--nav-bg);
@@ -175,7 +174,6 @@
     --nav-bg: var(--lime-deep);
     --nav-text: oklch(0.92 0.03 140);
     --nav-accent: var(--lime);
-    --nav-on-accent: var(--lime-deep);
     --nav-line: oklch(0.88 0.22 130 / 0.3);
     --nav-font: var(--font-display);
   }
@@ -192,13 +190,6 @@
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-underline-offset: 0.5em;
-  }
-  .site-nav-cta {
-    background: var(--nav-accent);
-    color: var(--nav-on-accent);
-  }
-  .site-nav-cta:hover {
-    filter: brightness(1.1);
   }
   .site-nav-toggle {
     border: 1px solid var(--nav-line);

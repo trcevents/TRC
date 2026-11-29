@@ -6,7 +6,7 @@
 // (public/blaqs/**, public/trc-nav.css) -- keep the links there in step.
 import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { MapPin, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import logo from "@/assets/logo.png";
 
 type NavLink = {
@@ -38,9 +38,6 @@ const VIBES: [prefix: string, vibe: string][] = [
   ["/friday-lime", "lime"],
   ["/sing-ova", "sing-ova"],
 ];
-
-const DIRECTIONS_URL =
-  "https://www.google.com/maps/search/?api=1&query=Irie+Jerk+Bar+and+Grill+1413+W+127th+St+Calumet+Park+IL+60827";
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
@@ -105,16 +102,6 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center gap-2">
-          <a
-            href={DIRECTIONS_URL}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Get Directions"
-            className="site-nav-cta inline-flex h-9 items-center gap-2 whitespace-nowrap rounded-md px-3 text-sm font-semibold"
-          >
-            <MapPin className="size-4" />
-            <span className="hidden sm:inline">Get Directions</span>
-          </a>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}

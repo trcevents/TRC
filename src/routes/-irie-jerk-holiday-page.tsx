@@ -100,7 +100,7 @@ function ChristmasEve() {
   return (
     <div className="xmas">
       <style>{CHRISTMASEVE_CSS}</style>
-      <NavVibe bg="#0d1322" text="#e5eaf6" accent="#ffc082" onAccent="#26160c" line="#929eb75e" font="Georgia, serif" />
+      <NavVibe bg="#0d1322" text="#e5eaf6" accent="#ffc082" line="#929eb75e" font="Georgia, serif" />
 <div className="topbar"><nav className="wrap" aria-label="Event navigation"><ul>
 <li><a href="/irie-jerk-and-juggling/tokyo">Tokyo</a></li>
 <li><a href="/irie-jerk-and-juggling/copenhagen">Copenhagen</a></li>
@@ -194,7 +194,7 @@ function WinterBall() {
   return (
     <div className="ball">
       <style>{WINTERBALL_CSS}</style>
-      <NavVibe bg="#12090d" text="#fff2dc" accent="#ecc58c" onAccent="#1d0e0e" line="#9c7154" font="Georgia, serif" />
+      <NavVibe bg="#12090d" text="#fff2dc" accent="#ecc58c" line="#9c7154" font="Georgia, serif" />
 <div className="topbar"><nav className="wrap" aria-label="Event navigation"><ul>
 <li><a href="/irie-jerk-and-juggling/tokyo">Tokyo</a></li>
 <li><a href="/irie-jerk-and-juggling/copenhagen">Copenhagen</a></li>
