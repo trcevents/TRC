@@ -8,6 +8,7 @@ import {
   RUM_PRICE,
   SPECIAL_HOURS,
 } from "@/lib/drink-specials";
+import irieJerkLogo from "@/assets/irie-jerk-logo-720.webp";
 
 // The owner's drink and beer artwork, by file name.
 const files = import.meta.glob<string>("@/assets/drinks/*.webp", {
@@ -18,6 +19,25 @@ const files = import.meta.glob<string>("@/assets/drinks/*.webp", {
 const PICTURES = new Map(
   Object.entries(files).map(([path, url]) => [path.split("/").pop()!.replace(".webp", ""), url]),
 );
+
+// Each special shows the logo of the venue that serves it.
+const VENUE_LOGOS: Record<string, { src: string; width: number; height: number; size: string }> = {
+  "Blaqs Lounge": { src: "/blaqs/logo.svg", width: 1091, height: 561, size: "h-20 w-auto" },
+  "Irie Jerk Bar and Grill": { src: irieJerkLogo, width: 720, height: 114, size: "h-auto w-full" },
+};
+
+function VenueLogo({ venue, className }: { venue: string; className?: string }) {
+  const logo = VENUE_LOGOS[venue];
+  return (
+    <img
+      src={logo.src}
+      alt={venue}
+      width={logo.width}
+      height={logo.height}
+      className={`${logo.size} ${className ?? ""}`}
+    />
+  );
+}
 
 const PAGE_URL = "https://trcevent.com/drinks/";
 const TITLE = "Drink Specials | TRC Events";
@@ -61,6 +81,14 @@ export function DrinksPage() {
               id={n.key}
               className="scroll-mt-20 rounded-xl border border-border bg-card p-6 target:border-gold"
             >
+              <div className="mb-5 border-b border-gold/30 pb-4 text-center">
+                <p className="mb-2 text-xs uppercase tracking-wide text-muted-foreground">
+                  Available at
+                </p>
+                <div className="flex h-20 items-center justify-center">
+                  <VenueLogo venue={n.venue} />
+                </div>
+              </div>
               <p className="eyebrow mb-2">{n.day}</p>
               <h2 className="font-display text-2xl font-bold">
                 <a href={n.href} className="hover:text-gold">
@@ -120,6 +148,7 @@ export function DrinksPage() {
         </div>
 
         <section id="beers" className="mt-14 scroll-mt-20">
+          <VenueLogo venue="Irie Jerk Bar and Grill" className="mb-5 max-w-md" />
           <h2 className="font-display text-3xl font-extrabold">
             ${BEER_PRICE} Beers at Irie Jerk, {SPECIAL_HOURS}
           </h2>
