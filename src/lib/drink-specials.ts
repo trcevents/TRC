@@ -8,7 +8,10 @@ export const RUM_PRICE = 5;
 export const MARGARITA_PRICE = 5;
 export const BEER_PRICE = 3;
 
-export const LADIES_FREE = "Ladies FREE before 11 PM";
+export const FRIDAY_COVER = "Ladies FREE before 11 PM";
+export const SUNDAY_COVER = "Ladies FREE before 9 PM";
+/** Sing Ova Sundays in Chicago. Overrides the older hours stored in the database. */
+export const SING_OVA_HOURS = "4 PM – 11 PM";
 
 export type NightKey = "wed" | "thu" | "fri" | "sun";
 
@@ -17,6 +20,8 @@ export type NightSpecial = {
   day: string;
   name: string;
   venue: string;
+  /** The beer special runs at Irie Jerk only. */
+  beer: boolean;
   href: string;
   /** 0 = Sunday. */
   weekday: number;
@@ -33,6 +38,7 @@ export const NIGHTS: readonly NightSpecial[] = [
     day: "Wednesday",
     name: "Reggae Wednesdays",
     venue: "Blaqs Lounge",
+    beer: false,
     href: "/blaqs/",
     weekday: 3,
     admission: "Free all night",
@@ -45,6 +51,7 @@ export const NIGHTS: readonly NightSpecial[] = [
     day: "Thursday",
     name: "Irie Jerk & Juggling",
     venue: "Irie Jerk Bar and Grill",
+    beer: true,
     href: "/irie-jerk-and-juggling",
     weekday: 4,
     admission: "Free all night",
@@ -57,9 +64,10 @@ export const NIGHTS: readonly NightSpecial[] = [
     day: "Friday",
     name: "Friday Lime",
     venue: "Irie Jerk Bar and Grill",
+    beer: true,
     href: "/friday-lime",
     weekday: 5,
-    admission: LADIES_FREE,
+    admission: FRIDAY_COVER,
     rum: "Friday Lime Rum Punch",
     margarita: "LimeArita",
     light: { label: "Lime green", color: "oklch(0.88 0.22 130)" },
@@ -69,9 +77,10 @@ export const NIGHTS: readonly NightSpecial[] = [
     day: "Sunday",
     name: "Sing Ova Sundays",
     venue: "Irie Jerk Bar and Grill",
+    beer: true,
     href: "/sing-ova-sundays/chicago",
     weekday: 0,
-    admission: LADIES_FREE,
+    admission: SUNDAY_COVER,
     rum: "Sing Ova Punch",
     margarita: "Sangrita Rita",
     light: { label: "Purple", color: "oklch(0.58 0.2 305)" },

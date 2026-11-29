@@ -65,7 +65,7 @@ const NIGHTS: Night[] = [
       href: h.href,
       name: h.title,
       badge: `Holiday · $${h.price}`,
-      note: h.description,
+      note: h.perk ? `${h.description} ${h.perk}.` : h.description,
       image: HOLIDAY_FLYERS[h.date],
     }),
   ),

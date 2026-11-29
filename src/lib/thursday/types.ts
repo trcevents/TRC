@@ -71,6 +71,8 @@ export type HolidayNight = {
   price: number;
   title: string;
   description: string;
+  /** Something included on the night, e.g. "Free champagne". */
+  perk?: string;
   /** True if this night replaces the regular weekly night (skipped in the weekly calendar entry). */
   replacesWeekly: boolean;
   /** The night's own page. */

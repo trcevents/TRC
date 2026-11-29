@@ -11,7 +11,7 @@ import {
 
 const PAGE_URL = "https://trcevent.com/drinks/";
 const TITLE = "Drink Specials | TRC Events";
-const DESCRIPTION = `$${RUM_PRICE} rum punch, $${MARGARITA_PRICE} margaritas and $${BEER_PRICE} beers, ${SPECIAL_HOURS} on Wednesday, Thursday, Friday and Sunday.`;
+const DESCRIPTION = `$${RUM_PRICE} rum punch, $${MARGARITA_PRICE} margaritas ${SPECIAL_HOURS} on Wednesday, Thursday, Friday and Sunday, plus $${BEER_PRICE} beers at Irie Jerk.`;
 
 export function drinksHead() {
   return {
@@ -38,7 +38,7 @@ export function DrinksPage() {
             Happy Hour <span className="text-gradient-gold">Drink List</span>
           </h1>
           <p className="mt-5 font-display text-xl font-bold text-gold">
-            ${RUM_PRICE} Rum Punch · ${MARGARITA_PRICE} Margaritas · ${BEER_PRICE} Beers
+            ${RUM_PRICE} Rum Punch · ${MARGARITA_PRICE} Margaritas · ${BEER_PRICE} Beers at Irie Jerk
           </p>
         </div>
       </section>
@@ -84,16 +84,21 @@ export function DrinksPage() {
                 />
                 Rum punch steady light: {n.light.label}
               </p>
+              {n.beer && (
+                <a href="#beers" className="mt-3 block text-sm font-medium text-gold hover:underline">
+                  ${BEER_PRICE} beers →
+                </a>
+              )}
             </section>
           ))}
         </div>
 
         <section id="beers" className="mt-14 scroll-mt-20">
           <h2 className="font-display text-3xl font-extrabold">
-            ${BEER_PRICE} Beers, {SPECIAL_HOURS}
+            ${BEER_PRICE} Beers at Irie Jerk, {SPECIAL_HOURS}
           </h2>
           <p className="mt-2 text-muted-foreground">
-            The bottles Jamaicans love to reach for. Selection varies by venue, so ask the bartender
+            Thursday, Friday and Sunday. The bottles Jamaicans love to reach for; ask the bartender
             what’s cold tonight.
           </p>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -104,7 +109,10 @@ export function DrinksPage() {
               </li>
             ))}
           </ul>
-          <p className="mt-8 text-xs text-muted-foreground">21+ to drink. Please drink responsibly.</p>
+          <p className="mt-8 text-xs text-muted-foreground">
+            No drink specials at the Christmas Eve and New Year’s Eve parties. 21+ to drink. Please
+            drink responsibly.
+          </p>
         </section>
       </div>
     </div>

@@ -83,7 +83,7 @@ import {
 import { SOCIAL_LINKS } from "@/lib/social";
 import { WEEK_THEMES } from "@/lib/sing-ova-week-themes";
 import { NightDeals } from "@/components/site/DealsLine";
-import { LADIES_FREE } from "@/lib/drink-specials";
+import { SING_OVA_HOURS, SUNDAY_COVER } from "@/lib/drink-specials";
 import { loadSession, saveSession, clearSession } from "@/lib/sing-ova-session";
 import { SOS_THEME_VARS, SOS_LABEL_CLASS as LABEL_CLASS } from "@/lib/sing-ova-theme";
 import type {
@@ -492,6 +492,7 @@ export function SingOvaSundaysPage({ citySlug }: { citySlug: string }) {
   }
 
   const launchDateFormatted = formatLaunchDate(city.launch_date);
+  const hoursLabel = city.slug === "chicago" ? SING_OVA_HOURS : city.hours_label;
 
   // Once a locally-echoed submission shows up for real (admin approved it
   // while the submitter is still on the page), drop the local echo instead
@@ -533,7 +534,7 @@ export function SingOvaSundaysPage({ citySlug }: { citySlug: string }) {
           "@type": "Offer",
           url: `${SITE_URL}/sing-ova-sundays/${city.slug}/`,
           availability: "https://schema.org/InStock",
-          description: "Ladies free before 11 PM.",
+          description: "Ladies free before 9 PM.",
         },
       }
     : null;
@@ -956,8 +957,8 @@ export function SingOvaSundaysPage({ citySlug }: { citySlug: string }) {
           <div className="mt-6 grid grid-cols-3 gap-4 text-center">
             {[
               { icon: MapPin, label: "Address", value: city.venue_address ?? "TBA" },
-              { icon: Clock, label: "Time", value: city.hours_label ?? "TBA" },
-              { icon: Ticket, label: "Admission", value: LADIES_FREE },
+              { icon: Clock, label: "Time", value: hoursLabel ?? "TBA" },
+              { icon: Ticket, label: "Admission", value: SUNDAY_COVER },
             ].map(({ icon: Icon, label, value }) => (
               <div key={label}>
                 <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-secondary">
@@ -993,10 +994,10 @@ export function SingOvaSundaysPage({ citySlug }: { citySlug: string }) {
                   {launchDateFormatted ? `Every Sunday, starting ${launchDateFormatted}` : "Every Sunday"}
                 </p>
               </div>
-              {city.hours_label && (
+              {hoursLabel && (
                 <div className="flex items-start gap-3">
                   <Clock className="mt-0.5 size-5 shrink-0 text-secondary" />
-                  <p className="text-sm">{city.hours_label}</p>
+                  <p className="text-sm">{hoursLabel}</p>
                 </div>
               )}
               <div className="flex items-start gap-3">

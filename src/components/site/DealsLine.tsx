@@ -20,24 +20,32 @@ type Props = {
   /** Replaces the night's usual cover, for a holiday or themed night. */
   admission?: ReactNode;
   trailing?: ReactNode;
+  /** A holiday party: no drink specials, just this extra (or nothing). */
+  holiday?: { perk?: string };
 };
 
-export function DealsLine({ night, lead, admission, trailing }: Props) {
+export function DealsLine({ night, lead, admission, trailing, holiday }: Props) {
   const n = nightSpecial(night);
   return (
     <div className="deals" role="group" aria-label={`${n.day} cover and drink specials`}>
       <p>
         <span className="deals-lead">{lead}</span>
         <strong>{admission ?? n.admission}</strong>
-        <span>
-          ${RUM_PRICE} {n.rum}
-        </span>
-        <span>
-          ${MARGARITA_PRICE} {n.margarita}
-        </span>
-        <span>${BEER_PRICE} Beers</span>
-        <span>Drink specials {SPECIAL_HOURS}</span>
-        <a href={`/drinks#${n.key}`}>Drink list →</a>
+        {holiday ? (
+          holiday.perk && <strong>{holiday.perk}</strong>
+        ) : (
+          <>
+            <span>
+              ${RUM_PRICE} {n.rum}
+            </span>
+            <span>
+              ${MARGARITA_PRICE} {n.margarita}
+            </span>
+            {n.beer && <span>${BEER_PRICE} Beers</span>}
+            <span>Drink specials {SPECIAL_HOURS}</span>
+            <a href={`/drinks#${n.key}`}>Drink list →</a>
+          </>
+        )}
         {trailing}
       </p>
     </div>

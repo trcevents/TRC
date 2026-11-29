@@ -147,6 +147,7 @@ export function ThursdayEditionView({ event, edition, date }: Props) {
               </a>
             ) : undefined
           }
+          holiday={holiday}
           trailing={<a href={`/${event.slug}/calendar`}>Every Thursday&rsquo;s city →</a>}
         />
         {special && !holiday && (

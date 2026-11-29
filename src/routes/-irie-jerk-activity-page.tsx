@@ -129,7 +129,8 @@ export function IrieJerkActivityPage({ slug }: { slug: string }) {
         </span>
         <span className="inline-flex items-center gap-1.5">
           <CalendarDays className="size-4 text-gold" />
-          {activity.cover_charge ? `$${activity.cover_charge} cover` : "Free entry"}
+          {activity.cover_label ??
+            (activity.cover_charge ? `$${activity.cover_charge} cover` : "Free entry")}
         </span>
         {activity.is_21_plus && (
           <span className="rounded-sm border border-gold/50 px-1.5 py-0.5 text-xs font-medium text-gold">

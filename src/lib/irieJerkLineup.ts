@@ -4,7 +4,7 @@
 // edits happen via SQL against irie_jerk_weekly_lineup directly.
 import { supabase } from "@/lib/supabase";
 import { FRIDAY_LIME } from "@/lib/friday-lime";
-import { LADIES_FREE } from "@/lib/drink-specials";
+import { SUNDAY_COVER } from "@/lib/drink-specials";
 
 export type IrieJerkLineupRow = {
   slug: string;
@@ -64,6 +64,18 @@ const CODE_ROWS: IrieJerkLineupRow[] = [
 const LINEUP_COLUMNS =
   "slug, day_of_week, day_index, phase, slot_order, name, time_window, description, signature_plate, signature_drinks, cover_charge, alcohol_free, is_flagship, is_monthly_special, is_21_plus, replaces_slug, detail_path";
 
+// Owner's Sunday details (2026-11-28), applied over the table. Soul Sundays'
+// price is deliberately never shown.
+function withOwnerDetails(row: IrieJerkLineupRow): IrieJerkLineupRow {
+  if (row.slug === "sing-ova-sundays") {
+    return { ...row, time_window: "4:00p–11:00p", cover_label: SUNDAY_COVER };
+  }
+  if (row.slug === "soul-sundays") {
+    return { ...row, cover_charge: null, cover_label: SUNDAY_COVER };
+  }
+  return row;
+}
+
 export async function fetchIrieJerkLineup(): Promise<IrieJerkLineupRow[]> {
   const { data, error } = await supabase
     .from("irie_jerk_weekly_lineup")
@@ -72,10 +84,7 @@ export async function fetchIrieJerkLineup(): Promise<IrieJerkLineupRow[]> {
     .order("is_monthly_special", { ascending: true });
   if (error) throw error;
   const rows = (data ?? []).filter((r) => !REMOVED_SLUGS.includes(r.slug));
-  const covered = rows.map((r) =>
-    r.slug === "sing-ova-sundays" ? { ...r, cover_label: LADIES_FREE } : r,
-  );
-  return [...covered, ...CODE_ROWS].sort((a, b) => a.slot_order - b.slot_order);
+  return [...rows.map(withOwnerDetails), ...CODE_ROWS].sort((a, b) => a.slot_order - b.slot_order);
 }
 
 export async function fetchIrieJerkActivityBySlug(
@@ -87,7 +96,7 @@ export async function fetchIrieJerkActivityBySlug(
     .eq("slug", slug)
     .maybeSingle();
   if (error) throw error;
-  return data && !REMOVED_SLUGS.includes(data.slug) ? data : null;
+  return data && !REMOVED_SLUGS.includes(data.slug) ? withOwnerDetails(data) : null;
 }
 
 export function irieJerkDetailHref(row: Pick<IrieJerkLineupRow, "slug" | "detail_path">) {

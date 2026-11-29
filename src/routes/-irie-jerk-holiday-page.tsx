@@ -131,7 +131,7 @@ function ChristmasEve() {
 <div><h2>Come in hungry.</h2><p>Start at the table with food from Irie Jerk’s state-of-the-art Jamaican kitchen. Catch up with your people over a plate while the DJ takes the room from one familiar riddim to the next.</p></div>
 <div><h2>Sing it back.</h2><p>Christmas Eve is an evening dance party with dancehall up front. When the DJ turns down a tune you know and calls for voices, the room finishes the hook. That’s the sound of this Thursday on 127th Street.</p></div>
 </div></section>
-<section className="wrap next" id="nye" aria-labelledby="next"><p className="edition">Thursday, December 31, 2026 · $30 admission</p><h2 id="next">GQ Meets VOGUE Winter Ball</h2><p>Formalwear, red-carpet photography, and a Best Dressed runway at Irie Jerk. Ring in 2027.</p><a href="/irie-jerk-and-juggling/winter-ball">View the Winter Ball flyer</a></section>
+<section className="wrap next" id="nye" aria-labelledby="next"><p className="edition">Thursday, December 31, 2026 · $30 admission · Free champagne</p><h2 id="next">GQ Meets VOGUE Winter Ball</h2><p>Formalwear, red-carpet photography, and a Best Dressed runway at Irie Jerk. Ring in 2027.</p><a href="/irie-jerk-and-juggling/winter-ball">View the Winter Ball flyer</a></section>
 </div>
 <div className="credit-line"><div className="wrap">Presented by Prestige Promotion · <a href="/">TRC Events</a></div></div>
     </div>
@@ -206,7 +206,7 @@ function WinterBall() {
 <div className="lead"><p className="caps">Prestige Promotion presents · Irie Jerk & Juggling</p>
 <h1 id="title">GQ Meets VOGUE <span>Winter Ball</span></h1>
 <p className="dek">A red-carpet New Year’s Eve on 127th Street. Dress for the cameras. Stay for the runway and dance into 2027.</p>
-<div className="ticket"><time dateTime="2026-12-31">Thursday, December 31, 2026</time><strong>$30 admission</strong></div>
+<div className="ticket"><time dateTime="2026-12-31">Thursday, December 31, 2026</time><strong>$30 admission</strong><strong>Free champagne</strong></div>
 <address><strong>Irie Jerk Bar and Grill</strong><br />1413 W 127th St, Calumet Park, IL 60827</address>
 <div className="actions"><a href="#evening">Explore the evening</a><a href="https://www.google.com/maps/search/?api=1&query=Irie+Jerk+Bar+and+Grill+1413+W+127th+St+Calumet+Park+IL+60827" target="_blank" rel="noreferrer">Get directions</a></div>
 </div>

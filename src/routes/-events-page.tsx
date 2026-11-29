@@ -146,7 +146,9 @@ export function EventsPage() {
                 <div>
                   <p className="eyebrow mb-2">{h.dateLabel}</p>
                   <h2 className="font-display text-xl font-extrabold">{h.title}</h2>
-                  <p className="mt-1 text-sm text-muted-foreground">${h.price} admission</p>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    ${h.price} admission{h.perk ? ` · ${h.perk}` : ""}
+                  </p>
                   <span className="mt-2 inline-block text-sm font-medium text-gold">
                     See the night →
                   </span>
