@@ -9,6 +9,16 @@ import {
   SPECIAL_HOURS,
 } from "@/lib/drink-specials";
 
+// The owner's drink and beer artwork, by file name.
+const files = import.meta.glob<string>("@/assets/drinks/*.webp", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+const PICTURES = new Map(
+  Object.entries(files).map(([path, url]) => [path.split("/").pop()!.replace(".webp", ""), url]),
+);
+
 const PAGE_URL = "https://trcevent.com/drinks/";
 const TITLE = "Drink Specials | TRC Events";
 const DESCRIPTION = `$${RUM_PRICE} rum punch, $${MARGARITA_PRICE} margaritas ${SPECIAL_HOURS} on Wednesday, Thursday, Friday and Sunday, plus $${BEER_PRICE} beers at Irie Jerk.`;
@@ -60,22 +70,38 @@ export function DrinksPage() {
               <p className="mt-1 text-sm text-muted-foreground">
                 {n.venue} · {n.admission}
               </p>
-              <dl className="mt-5 space-y-3">
+              <div className="mt-5 space-y-3">
                 {[
-                  { kind: "Rum special", drink: n.rum, price: RUM_PRICE },
-                  { kind: "Margarita special", drink: n.margarita, price: MARGARITA_PRICE },
+                  { kind: "Rum special", drink: n.rum, price: RUM_PRICE, picture: `${n.key}-rum` },
+                  {
+                    kind: "Margarita special",
+                    drink: n.margarita,
+                    price: MARGARITA_PRICE,
+                    picture: `${n.key}-margarita`,
+                  },
                 ].map((d) => (
-                  <div key={d.kind} className="flex items-baseline justify-between gap-4">
-                    <div>
-                      <dt className="text-xs uppercase tracking-wide text-muted-foreground">
+                  <figure
+                    key={d.kind}
+                    className="overflow-hidden rounded-xl border border-gold/30 bg-background"
+                  >
+                    <img
+                      src={PICTURES.get(d.picture)}
+                      alt={d.drink}
+                      width={768}
+                      height={512}
+                      loading="lazy"
+                      className="block h-auto w-full"
+                    />
+                    <figcaption className="grid grid-cols-[1fr_auto] items-baseline gap-x-3 px-4 pb-4 pt-3">
+                      <span className="col-span-2 text-xs uppercase tracking-wide text-muted-foreground">
                         {d.kind}
-                      </dt>
-                      <dd className="font-semibold">{d.drink}</dd>
-                    </div>
-                    <dd className="font-display text-xl font-bold text-gold">${d.price}</dd>
-                  </div>
+                      </span>
+                      <span className="font-display text-xl font-bold">{d.drink}</span>
+                      <span className="font-display text-xl font-bold text-gold">${d.price}</span>
+                    </figcaption>
+                  </figure>
                 ))}
-              </dl>
+              </div>
               <p className="mt-5 flex items-center gap-2 text-sm text-muted-foreground">
                 <span
                   aria-hidden="true"
@@ -101,11 +127,21 @@ export function DrinksPage() {
             Thursday, Friday and Sunday. The bottles Jamaicans love to reach for; ask the bartender
             what’s cold tonight.
           </p>
-          <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {JAMAICAN_BEERS.map((beer) => (
-              <li key={beer.name} className="rounded-lg border border-border p-4">
-                <p className="font-display text-lg font-bold">{beer.name}</p>
-                <p className="mt-1 text-sm text-muted-foreground">{beer.note}</p>
+              <li key={beer.key} className="overflow-hidden rounded-xl border border-border bg-card">
+                <img
+                  src={PICTURES.get(`beer-${beer.key}`)}
+                  alt={`${beer.name} bottle`}
+                  width={512}
+                  height={512}
+                  loading="lazy"
+                  className="block h-auto w-full"
+                />
+                <div className="p-4">
+                  <p className="font-display text-lg font-bold">{beer.name}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">{beer.note}</p>
+                </div>
               </li>
             ))}
           </ul>

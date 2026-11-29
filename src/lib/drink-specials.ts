@@ -89,13 +89,13 @@ export const NIGHTS: readonly NightSpecial[] = [
 
 export const nightSpecial = (key: NightKey) => NIGHTS.find((n) => n.key === key)!;
 
-export const JAMAICAN_BEERS: readonly { name: string; note: string }[] = [
-  { name: "Red Stripe", note: "Jamaica’s best-known lager, in the short brown bottle." },
-  { name: "Red Stripe Light", note: "The lighter take on the same lager." },
-  { name: "Dragon Stout", note: "A sweet, dark Jamaican stout." },
-  { name: "Guinness Foreign Extra Stout", note: "A stronger, roasty stout and a long-time island favorite." },
-  { name: "Heineken", note: "A crisp lager that’s a regular order across Jamaica." },
-  { name: "Real Rock", note: "A fuller-bodied Jamaican lager." },
+export const JAMAICAN_BEERS: readonly { key: string; name: string; note: string }[] = [
+  { key: "red-stripe", name: "Red Stripe", note: "Jamaica’s best-known lager, in the short brown bottle." },
+  { key: "red-stripe-light", name: "Red Stripe Light", note: "The lighter take on the same lager." },
+  { key: "dragon-stout", name: "Dragon Stout", note: "A sweet, dark Jamaican stout." },
+  { key: "guinness", name: "Guinness Foreign Extra Stout", note: "A stronger, roasty stout and a long-time island favorite." },
+  { key: "heineken", name: "Heineken", note: "A crisp lager that’s a regular order across Jamaica." },
+  { key: "real-rock", name: "Real Rock", note: "A fuller-bodied Jamaican lager." },
 ];
 
 /**
