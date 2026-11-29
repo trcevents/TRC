@@ -4,9 +4,10 @@
 // The site is static, so the HTML shows the week it was built in. The deploy
 // workflow rebuilds every Thursday night, and the browser also works out the
 // week itself after loading, so a late rebuild still shows the right city.
+import { useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { eventJsonLd } from "@/lib/thursday/calendar";
-import { currentThursday, editionKeyFor } from "@/lib/thursday/schedule";
+import { currentThursday, editionKeyFor, isThursdayNight } from "@/lib/thursday/schedule";
 import type { ThursdayEdition, ThursdayEvent } from "@/lib/thursday/types";
 import { ThursdayEditionView, ThursdayStyles, useEditionClip } from "./ThursdayEdition";
 
@@ -18,8 +19,18 @@ type Props = {
 };
 
 export function WeeklyEdition({ event, editions, loadedAt }: Props) {
-  const [date, setDate] = useState(() => currentThursday(new Date(loadedAt)));
-  useEffect(() => setDate(currentThursday()), []);
+  // "?week=" (the Last week / Next week links) picks another Thursday. It is
+  // read only after loading, so the first render matches the built HTML.
+  const week = useRouterState({
+    select: (s) => (s.location.search as { week?: unknown }).week,
+  });
+  const [today, setToday] = useState<string>();
+  useEffect(() => setToday(currentThursday()), []);
+  const date = !today
+    ? currentThursday(new Date(loadedAt))
+    : isThursdayNight(week)
+      ? week
+      : today;
   const key = editionKeyFor(date);
   const edition = editions.find((e) => e.key === key) ?? editions[0];
 

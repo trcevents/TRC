@@ -27,7 +27,8 @@ export default defineConfig({
       // Only real routes should ever be prerendered, so skip anything under /assets/.
       // /blaqs/ pages are plain HTML files in public/, not routes.
       filter: ({ path }: { path: string }) =>
-        !path.startsWith("/assets/") && !path.startsWith("/blaqs"),
+        // "?week=" links are one page browsed in place, not pages of their own.
+        !path.startsWith("/assets/") && !path.startsWith("/blaqs") && !path.includes("?"),
     },
     // /sing-ova-sundays/$city is never linked from anywhere (crawlLinks can't find
     // it), so without this it falls back to GitHub Pages' 404.html -- a raw copy of

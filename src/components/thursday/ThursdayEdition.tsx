@@ -25,11 +25,12 @@
 //   --btn-bg --btn-fg --ghost  primary button / secondary button colour
 //   --hero-bg --feature-bg --takeout-bg --story-bg --story-fg --story-muted
 //                              section backgrounds and story text
-import { type CSSProperties, type RefObject, useEffect } from "react";
+import { Link } from "@tanstack/react-router";
+import { type CSSProperties, type ReactNode, type RefObject, useEffect } from "react";
 import { DealsLine } from "@/components/site/DealsLine";
 import { NavVibe } from "@/components/site/NavVibe";
 import { googleCalendarUrl, startsLabel, venueLine } from "@/lib/thursday/calendar";
-import { longDate, specialOn } from "@/lib/thursday/schedule";
+import { longDate, specialOn, thursdayFrom } from "@/lib/thursday/schedule";
 import type { ThursdayEdition, ThursdayEvent } from "@/lib/thursday/types";
 
 const CSS = `
@@ -49,6 +50,13 @@ const CSS = `
 .thx .muted{color:var(--muted)}
 .thx .week{--deals-label:var(--label);border-bottom:1px solid var(--line);background:var(--surface)}
 .thx .week .deals-lead{font-family:var(--label-font)}
+.thx .weeknav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center}
+.thx .weeknav>a,.thx .weeknav>.off{padding:.75rem 1rem;font-size:.875rem;font-weight:800;text-decoration:none;white-space:nowrap}
+.thx .weeknav>a:first-child,.thx .weeknav>.off:first-child{border-right:1px solid var(--line)}
+.thx .weeknav>a:last-child{border-left:1px solid var(--line)}
+.thx .weeknav>a:hover{color:var(--accent)}
+.thx .weeknav>.off{opacity:.4}
+.thx .week .deals p{font-size:clamp(.75rem,.9vw,.875rem)}
 .thx .week .special{padding:0 1rem .75rem;text-align:center;color:var(--muted);font-size:.9rem}
 .thx .still figcaption{margin-top:1.2rem;color:var(--muted)}
 .thx .still img{display:block;width:100%;height:auto}
@@ -99,7 +107,15 @@ const CSS = `
 .thx .card{padding:1.2rem 1.3rem;background:var(--surface);border-top:3px solid var(--accent)}
 .thx .card h3{margin-top:.45rem}
 .thx .card p:not(.label){margin-top:.4rem;color:var(--muted)}
+/* Smaller desktops: tighten so the longest city still fits without scrolling. */
+@media(min-width:761px) and (max-width:1439px){
+.thx .weeknav>a,.thx .weeknav>.off{padding-inline:.65rem}
+.thx .week .deals p>*+*::before{margin-inline:.25rem}
+}
 @media(max-width:760px){
+.thx .weeknav>a span,.thx .weeknav>.off span{display:none}
+.thx .weeknav>a,.thx .weeknav>.off{padding-inline:.65rem}
+.thx .week .deals p{font-size:.875rem}
 .thx .hero-grid,.thx[data-art=left] .hero-grid{grid-template-columns:1fr;grid-template-areas:"copy" "art"}
 .thx .hero-art{width:min(92%,30rem)}
 .thx .split,.thx .story .wrap{grid-template-columns:1fr}
@@ -119,6 +135,22 @@ type Props = {
   date: string;
 };
 
+/** "Last week" / "Next week"; greyed out when there is no such night. */
+function WeekLink({ date, children }: { date: string | undefined; children: ReactNode }) {
+  if (!date) {
+    return (
+      <span className="off" aria-disabled="true">
+        {children}
+      </span>
+    );
+  }
+  return (
+    <Link to="/irie-jerk-and-juggling" search={{ week: date }}>
+      {children}
+    </Link>
+  );
+}
+
 export function ThursdayEditionView({ event, edition, date }: Props) {
   const id = (name: string) => `${edition.key}-${name}`;
   const { theme, flyer, feature, takeoutImage, clip, still } = edition;
@@ -137,19 +169,27 @@ export function ThursdayEditionView({ event, edition, date }: Props) {
     >
       <NavVibe {...theme.nav} />
       <section className="week" aria-label="This edition's date">
-        <DealsLine
-          night="thu"
-          lead={`${edition.label} edition · ${longDate(date)}`}
-          admission={
-            holiday ? (
-              <a href={holiday.href}>
-                {holiday.title}: ${holiday.price} admission
-              </a>
-            ) : undefined
-          }
-          holiday={holiday}
-          trailing={<a href={`/${event.slug}/calendar`}>Every Thursday&rsquo;s city →</a>}
-        />
+        <div className="weeknav">
+          <WeekLink date={thursdayFrom(date, -1)}>
+            ← Last<span> week</span>
+          </WeekLink>
+          <DealsLine
+            night="thu"
+            lead={`${edition.label} edition · ${longDate(date)}`}
+            admission={
+              holiday ? (
+                <a href={holiday.href}>
+                  {holiday.title}: ${holiday.price} admission
+                </a>
+              ) : undefined
+            }
+            holiday={holiday}
+            trailing={<a href={`/${event.slug}/calendar`}>All cities →</a>}
+          />
+          <WeekLink date={thursdayFrom(date, 1)}>
+            Next<span> week</span> →
+          </WeekLink>
+        </div>
         {special && !holiday && (
           <p className="special">
             <strong>{special.title}.</strong> {special.description}

@@ -150,6 +150,19 @@ export function editionKeyFor(date: string): string {
   return SCHEDULE[(weeks - 1) % SCHEDULE.length][1];
 }
 
+/** The Thursday `weeks` away from `date`, or undefined before the first night. */
+export function thursdayFrom(date: string, weeks: number): string | undefined {
+  const next = new Date(toUtc(date) + weeks * 7 * DAY_MS).toISOString().slice(0, 10);
+  return next >= SCHEDULE[0][0] ? next : undefined;
+}
+
+/** True for an ISO date that is a Thursday on or after the first night. */
+export function isThursdayNight(value: unknown): value is string {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const time = toUtc(value);
+  return !Number.isNaN(time) && new Date(time).getUTCDay() === 4 && value >= SCHEDULE[0][0];
+}
+
 /** The first Thursday a design is scheduled. */
 export function firstDateFor(key: string): string | undefined {
   return SCHEDULE.find(([, k]) => k === key)?.[0];
