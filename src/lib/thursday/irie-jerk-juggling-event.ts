@@ -53,7 +53,7 @@ export const IRIE_JERK_JUGGLING: ThursdayEvent = {
     {
       date: "2026-12-31",
       dateLabel: "Thursday, December 31, 2026",
-      price: 40,
+      price: 30,
       title: "GQ Meets VOGUE Winter Ball",
       href: "/irie-jerk-and-juggling/winter-ball",
       description: "Formalwear, red-carpet photography, and a Best Dressed runway. Ring in 2027.",

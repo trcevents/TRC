@@ -4,6 +4,7 @@
 // edits happen via SQL against irie_jerk_weekly_lineup directly.
 import { supabase } from "@/lib/supabase";
 import { FRIDAY_LIME } from "@/lib/friday-lime";
+import { LADIES_FREE } from "@/lib/drink-specials";
 
 export type IrieJerkLineupRow = {
   slug: string;
@@ -49,7 +50,7 @@ const CODE_ROWS: IrieJerkLineupRow[] = [
     description: `${FRIDAY_LIME.foodLine} Jamaican dinners all night, and DJs from soca and dancehall to amapiano.`,
     signature_plate: null,
     signature_drinks: null,
-    cover_charge: 20,
+    cover_charge: null,
     cover_label: FRIDAY_LIME.coverLabel,
     alcohol_free: false,
     is_flagship: false,
@@ -71,7 +72,10 @@ export async function fetchIrieJerkLineup(): Promise<IrieJerkLineupRow[]> {
     .order("is_monthly_special", { ascending: true });
   if (error) throw error;
   const rows = (data ?? []).filter((r) => !REMOVED_SLUGS.includes(r.slug));
-  return [...rows, ...CODE_ROWS].sort((a, b) => a.slot_order - b.slot_order);
+  const covered = rows.map((r) =>
+    r.slug === "sing-ova-sundays" ? { ...r, cover_label: LADIES_FREE } : r,
+  );
+  return [...covered, ...CODE_ROWS].sort((a, b) => a.slot_order - b.slot_order);
 }
 
 export async function fetchIrieJerkActivityBySlug(

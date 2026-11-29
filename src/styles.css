@@ -201,6 +201,42 @@
     border-top: 1px solid var(--nav-line);
   }
 
+  /* One-line cover and drink specials (DealsLine.tsx). */
+  .deals {
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .deals p {
+    display: flex;
+    align-items: baseline;
+    width: max-content;
+    margin-inline: auto;
+    padding: 0.75rem 1rem;
+    white-space: nowrap;
+    font-size: 0.875rem;
+  }
+  .deals p > * + *::before {
+    content: "·";
+    display: inline-block;
+    margin-inline: 0.45rem;
+    text-decoration: none;
+    opacity: 0.6;
+  }
+  .deals-lead {
+    color: var(--deals-label, var(--gold));
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .deals strong,
+  .deals a {
+    font-weight: 700;
+  }
+  .deals a:hover {
+    text-decoration: underline;
+  }
+
   .text-gradient-gold {
     background: var(--gradient-gold);
     -webkit-background-clip: text;

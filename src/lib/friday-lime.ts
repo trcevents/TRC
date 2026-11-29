@@ -3,13 +3,15 @@
 //
 // Friday lunch is the daily Irie Jerk lunch (/lunch). No first date or closing
 // time is published.
+import { LADIES_FREE } from "@/lib/drink-specials";
+
 export const FRIDAY_LIME = {
   name: "The Ultimate Friday Lime",
   path: "/friday-lime",
   presenter: "Prestige Promotions",
   description:
-    "The Ultimate Friday Lime: every Friday at Irie Jerk Bar and Grill, Calumet Park. Jamaican dinners, DJs playing soca, dancehall, reggae, Afrobeats, amapiano and neo-soul, $20 after midnight.",
-  coverLabel: "$20 after midnight",
+    "The Ultimate Friday Lime: every Friday at Irie Jerk Bar and Grill, Calumet Park. Jamaican dinners, DJs playing soca, dancehall, reggae, Afrobeats, amapiano and neo-soul. Ladies free before 11 PM.",
+  coverLabel: LADIES_FREE,
   foodLine: "Come for lunch. Stay for the lime.",
   genres: ["Soca", "Dancehall", "Reggae", "Afrobeats", "Amapiano", "Neo-Soul"],
 } as const;

@@ -26,6 +26,7 @@
 //   --hero-bg --feature-bg --takeout-bg --story-bg --story-fg --story-muted
 //                              section backgrounds and story text
 import { type CSSProperties, type RefObject, useEffect } from "react";
+import { DealsLine } from "@/components/site/DealsLine";
 import { NavVibe } from "@/components/site/NavVibe";
 import { googleCalendarUrl, startsLabel, venueLine } from "@/lib/thursday/calendar";
 import { longDate, specialOn } from "@/lib/thursday/schedule";
@@ -46,9 +47,9 @@ const CSS = `
 .thx h3{font-family:var(--body-font);font-size:1.1rem;line-height:1.25}
 .thx .lede{font-family:var(--lede-font);font-size:clamp(1.12rem,2vw,1.45rem);line-height:1.35;max-width:34ch}
 .thx .muted{color:var(--muted)}
-.thx .week{border-bottom:1px solid var(--line);background:var(--surface)}
-.thx .week .wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.3rem 2rem;padding-block:.8rem}
-.thx .week p{max-width:70ch}
+.thx .week{--deals-label:var(--label);border-bottom:1px solid var(--line);background:var(--surface)}
+.thx .week .deals-lead{font-family:var(--label-font)}
+.thx .week .special{padding:0 1rem .75rem;text-align:center;color:var(--muted);font-size:.9rem}
 .thx .still figcaption{margin-top:1.2rem;color:var(--muted)}
 .thx .still img{display:block;width:100%;height:auto}
 .thx a.card{display:block;text-decoration:none}
@@ -136,31 +137,23 @@ export function ThursdayEditionView({ event, edition, date }: Props) {
     >
       <NavVibe {...theme.nav} />
       <section className="week" aria-label="This edition's date">
-        <div className="wrap">
-          <p>
-            <span className="label">
-              {edition.label} edition · {longDate(date)}
-            </span>
-            <br />
-            {holiday ? (
+        <DealsLine
+          night="thu"
+          lead={`${edition.label} edition · ${longDate(date)}`}
+          admission={
+            holiday ? (
               <a href={holiday.href}>
-                <strong>{holiday.title}</strong>, ${holiday.price}, replaces the free night this
-                Thursday →
+                {holiday.title}: ${holiday.price} admission
               </a>
-            ) : special ? (
-              <>
-                <strong>{special.title}.</strong> {special.description}
-              </>
-            ) : (
-              <>
-                {event.admission}, {event.schedule.timeLabel}.
-              </>
-            )}
+            ) : undefined
+          }
+          trailing={<a href={`/${event.slug}/calendar`}>Every Thursday&rsquo;s city →</a>}
+        />
+        {special && !holiday && (
+          <p className="special">
+            <strong>{special.title}.</strong> {special.description}
           </p>
-          <a className="textlink" href={`/${event.slug}/calendar`}>
-            Every Thursday&rsquo;s city →
-          </a>
-        </div>
+        )}
       </section>
 
       <section className="hero" aria-labelledby={id("title")}>

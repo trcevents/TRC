@@ -82,6 +82,8 @@ import {
 } from "@/components/ui/select";
 import { SOCIAL_LINKS } from "@/lib/social";
 import { WEEK_THEMES } from "@/lib/sing-ova-week-themes";
+import { NightDeals } from "@/components/site/DealsLine";
+import { LADIES_FREE } from "@/lib/drink-specials";
 import { loadSession, saveSession, clearSession } from "@/lib/sing-ova-session";
 import { SOS_THEME_VARS, SOS_LABEL_CLASS as LABEL_CLASS } from "@/lib/sing-ova-theme";
 import type {
@@ -530,10 +532,8 @@ export function SingOvaSundaysPage({ citySlug }: { citySlug: string }) {
         offers: {
           "@type": "Offer",
           url: `${SITE_URL}/sing-ova-sundays/${city.slug}/`,
-          priceCurrency: "USD",
-          price: "0",
           availability: "https://schema.org/InStock",
-          description: "Free admission for the first four Sundays.",
+          description: "Ladies free before 11 PM.",
         },
       }
     : null;
@@ -551,6 +551,11 @@ export function SingOvaSundaysPage({ citySlug }: { citySlug: string }) {
       {/* Hero */}
       <section className="border-b border-border">
         <h1 className="sr-only">Sing Ova — {city.name}</h1>
+        {city.slug === "chicago" && (
+          <div className="border-b border-border/60 [--deals-label:var(--secondary)]">
+            <NightDeals night="sun" notBefore={city.launch_date} />
+          </div>
+        )}
         <div className="border-b border-border/60 bg-card px-4 py-2 text-center sm:px-6">
           <a
             href="/sing-ova"
@@ -952,7 +957,7 @@ export function SingOvaSundaysPage({ citySlug }: { citySlug: string }) {
             {[
               { icon: MapPin, label: "Address", value: city.venue_address ?? "TBA" },
               { icon: Clock, label: "Time", value: city.hours_label ?? "TBA" },
-              { icon: Ticket, label: "Admission", value: "Free" },
+              { icon: Ticket, label: "Admission", value: LADIES_FREE },
             ].map(({ icon: Icon, label, value }) => (
               <div key={label}>
                 <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-secondary">

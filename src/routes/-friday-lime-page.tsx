@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FRIDAY_LIME } from "@/lib/friday-lime";
+import { NightDeals } from "@/components/site/DealsLine";
 import { LUNCH_HOURS } from "../../supabase/functions/lunch-order/menu";
 import { venueLine } from "@/lib/thursday/calendar";
 import { IRIE_JERK_JUGGLING } from "@/lib/thursday/irie-jerk-juggling-event";
@@ -22,7 +23,7 @@ import dancehallLarge from "@/assets/friday-lime-dancehall-1122.webp";
 
 const SITE_URL = "https://trcevent.com";
 const PAGE_URL = `${SITE_URL}${FRIDAY_LIME.path}/`;
-const OG_IMAGE = `${SITE_URL}/og-friday-lime.jpg`;
+const OG_IMAGE = `${SITE_URL}/og-friday-lime.jpg?v=2`;
 const TITLE = "The Ultimate Friday Lime | Fridays in Calumet Park";
 
 // Same venue for every Irie Jerk night.
@@ -33,7 +34,7 @@ const HERO_FLYER = {
   small: flagsSmall,
   large: flagsLarge,
   height: 1402,
-  alt: "The Ultimate Friday Lime flyer with Caribbean flags: $20 after midnight, Jamaican dinners available all night, at Irie Jerk Bar and Grill",
+  alt: "The Ultimate Friday Lime flyer with Caribbean flags: ladies free before 11 PM, Jamaican dinners available all night, at Irie Jerk Bar and Grill",
 };
 
 const MORE_FLYERS = [
@@ -80,6 +81,11 @@ export function FridayLimePage() {
 
   return (
     <div>
+      {/* Cover and drink specials */}
+      <div className="border-b border-lime/20 bg-lime-deep [--deals-label:var(--lime)]">
+        <NightDeals night="fri" />
+      </div>
+
       {/* Hero */}
       <section className="border-b border-lime/20 bg-lime-deep">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 md:grid-cols-2">
@@ -192,7 +198,7 @@ export function FridayLimePage() {
             <Ticket className="size-6 text-lime" />
             <h2 className="mt-3 font-display text-xl font-bold">Entry</h2>
             <p className="mt-2 text-sm text-muted-foreground">
-              $20 after midnight, as Friday night runs into Saturday morning.
+              {FRIDAY_LIME.coverLabel}.
             </p>
           </div>
         </section>

@@ -19,6 +19,7 @@ import { Route as ContractAdminRouteImport } from './routes/contract-admin'
 import { Route as Dancehall101RouteImport } from './routes/dancehall-101'
 import { Route as DancehallFridaysRouteImport } from './routes/dancehall-fridays'
 import { Route as DinnerInJamaicaRouteImport } from './routes/dinner-in-jamaica'
+import { Route as DrinksRouteImport } from './routes/drinks'
 import { Route as EventsRouteImport } from './routes/events'
 import { Route as FridayLimeRouteImport } from './routes/friday-lime'
 import { Route as GetStartedRouteImport } from './routes/get-started'
@@ -110,6 +111,11 @@ const DancehallFridaysRoute = DancehallFridaysRouteImport.update({
 const DinnerInJamaicaRoute = DinnerInJamaicaRouteImport.update({
   id: '/dinner-in-jamaica',
   path: '/dinner-in-jamaica',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DrinksRoute = DrinksRouteImport.update({
+  id: '/drinks',
+  path: '/drinks',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EventsRoute = EventsRouteImport.update({
@@ -344,6 +350,7 @@ export interface FileRoutesByFullPath {
   '/dancehall-101': typeof Dancehall101Route
   '/dancehall-fridays': typeof DancehallFridaysRoute
   '/dinner-in-jamaica': typeof DinnerInJamaicaRoute
+  '/drinks': typeof DrinksRoute
   '/events': typeof EventsRoute
   '/friday-lime': typeof FridayLimeRoute
   '/get-started': typeof GetStartedRoute
@@ -398,6 +405,7 @@ export interface FileRoutesByTo {
   '/dancehall-101': typeof Dancehall101Route
   '/dancehall-fridays': typeof DancehallFridaysRoute
   '/dinner-in-jamaica': typeof DinnerInJamaicaRoute
+  '/drinks': typeof DrinksRoute
   '/events': typeof EventsRoute
   '/friday-lime': typeof FridayLimeRoute
   '/get-started': typeof GetStartedRoute
@@ -453,6 +461,7 @@ export interface FileRoutesById {
   '/dancehall-101': typeof Dancehall101Route
   '/dancehall-fridays': typeof DancehallFridaysRoute
   '/dinner-in-jamaica': typeof DinnerInJamaicaRoute
+  '/drinks': typeof DrinksRoute
   '/events': typeof EventsRoute
   '/friday-lime': typeof FridayLimeRoute
   '/get-started': typeof GetStartedRoute
@@ -509,6 +518,7 @@ export interface FileRouteTypes {
     | '/dancehall-101'
     | '/dancehall-fridays'
     | '/dinner-in-jamaica'
+    | '/drinks'
     | '/events'
     | '/friday-lime'
     | '/get-started'
@@ -563,6 +573,7 @@ export interface FileRouteTypes {
     | '/dancehall-101'
     | '/dancehall-fridays'
     | '/dinner-in-jamaica'
+    | '/drinks'
     | '/events'
     | '/friday-lime'
     | '/get-started'
@@ -617,6 +628,7 @@ export interface FileRouteTypes {
     | '/dancehall-101'
     | '/dancehall-fridays'
     | '/dinner-in-jamaica'
+    | '/drinks'
     | '/events'
     | '/friday-lime'
     | '/get-started'
@@ -672,6 +684,7 @@ export interface RootRouteChildren {
   Dancehall101Route: typeof Dancehall101Route
   DancehallFridaysRoute: typeof DancehallFridaysRoute
   DinnerInJamaicaRoute: typeof DinnerInJamaicaRoute
+  DrinksRoute: typeof DrinksRoute
   EventsRoute: typeof EventsRoute
   FridayLimeRoute: typeof FridayLimeRoute
   GetStartedRoute: typeof GetStartedRoute
@@ -786,6 +799,13 @@ declare module '@tanstack/react-router' {
       path: '/dinner-in-jamaica'
       fullPath: '/dinner-in-jamaica'
       preLoaderRoute: typeof DinnerInJamaicaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/drinks': {
+      id: '/drinks'
+      path: '/drinks'
+      fullPath: '/drinks'
+      preLoaderRoute: typeof DrinksRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/events': {
@@ -1096,6 +1116,7 @@ const rootRouteChildren: RootRouteChildren = {
   Dancehall101Route: Dancehall101Route,
   DancehallFridaysRoute: DancehallFridaysRoute,
   DinnerInJamaicaRoute: DinnerInJamaicaRoute,
+  DrinksRoute: DrinksRoute,
   EventsRoute: EventsRoute,
   FridayLimeRoute: FridayLimeRoute,
   GetStartedRoute: GetStartedRoute,
