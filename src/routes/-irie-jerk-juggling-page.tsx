@@ -26,7 +26,7 @@ const TITLE = "Irie Jerk & Juggling | Free Thursdays, 5–9 PM";
 
 function head(opts: { title: string; shareTitle: string; url: string; editionKey: string }) {
   const edition = findIrieJerkJugglingEdition(opts.editionKey);
-  const image = `${SITE_URL}/og-thursdays/${opts.editionKey}.jpg`;
+  const image = `${SITE_URL}/og-thursdays/${opts.editionKey}.jpg?v=2`;
   return {
     meta: [
       { title: opts.title },
