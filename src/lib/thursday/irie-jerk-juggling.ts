@@ -65,6 +65,14 @@ export const TOKYO: ThursdayEdition = {
     heroArt: "right",
     frame: "glow",
     facts: "plain",
+    nav: {
+      bg: "#05090d",
+      text: "#b8ccd8",
+      accent: "#8ce3ff",
+      onAccent: "#03141c",
+      line: "#315162",
+      font: SYSTEM,
+    },
     vars: {
       "--bg": "#05090d",
       "--fg": "#f0f7fc",
@@ -140,6 +148,14 @@ export const COPENHAGEN: ThursdayEdition = {
     heroArt: "right",
     frame: "offset",
     facts: "rule",
+    nav: {
+      bg: "#350741",
+      text: "#f7e8d4",
+      accent: "#c5a0d5",
+      onAccent: "#350741",
+      line: "#693282",
+      font: "Georgia, serif",
+    },
     vars: {
       "--bg": "#f7e8d4",
       "--fg": "#350741",
@@ -215,6 +231,14 @@ export const SEOUL: ThursdayEdition = {
     heroArt: "left",
     frame: "offset",
     facts: "pill",
+    nav: {
+      bg: "#071233",
+      text: "#cad5fb",
+      accent: "#ff665b",
+      onAccent: "#1b1032",
+      line: "#6579c4",
+      font: SYSTEM,
+    },
     vars: {
       "--bg": "#071233",
       "--fg": "#f9faff",

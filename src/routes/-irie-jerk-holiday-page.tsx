@@ -1,6 +1,7 @@
 // The two holiday parties, each on its own page, in the owner's own designs
 // (Christmas Eve and Winter Ball drafts, 2026-11-25). Date, price and title for
 // the page head come from irie-jerk-juggling-event.ts. No start time has been given.
+import { NavVibe } from "@/components/site/NavVibe";
 import { IRIE_JERK_JUGGLING as EVENT } from "@/lib/thursday/irie-jerk-juggling-event";
 import christmasSmall from "@/assets/irie-jerk-christmas-eve-flyer-560.webp";
 import christmasLarge from "@/assets/irie-jerk-christmas-eve-flyer-1024.webp";
@@ -52,12 +53,12 @@ const CHRISTMASEVE_CSS = `
 .xmas .skip:focus{top:.5rem;z-index:4;background:var(--night);padding:.35rem .7rem}
 .xmas .topbar{border-bottom:1px solid #929eb75e;background:#0d1322}
 .xmas nav,.xmas nav ul{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem 1.2rem}
-.xmas nav{justify-content:space-between;padding-block:1rem}
+.xmas nav{justify-content:flex-end;padding-block:1rem}
 .xmas nav ul{list-style:none;margin:0;padding:0}
 .xmas nav a{font-size:.88rem;font-weight:700;text-decoration:none}
 .xmas nav a:hover,.xmas nav a[aria-current]{text-decoration:underline;color:var(--amber)}
-.xmas .credit,.xmas .nav-brand,.xmas .edition,.xmas .date{font-size:.8rem;font-weight:750;letter-spacing:.135em;text-transform:uppercase}
-.xmas .credit,.xmas .nav-brand{color:var(--frost)}
+.xmas .credit,.xmas .edition,.xmas .date{font-size:.8rem;font-weight:750;letter-spacing:.135em;text-transform:uppercase}
+.xmas .credit{color:var(--frost)}
 .xmas .window{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 66% 76%,#663719 0%,transparent 56%),linear-gradient(115deg,#12182b,#1d2b43 48%,#161a2c)}
 .xmas .window::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(126deg,transparent 0 19px,#d5e5fc09 20px,transparent 21px 48px)}
 .xmas .entry{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:clamp(2rem,6vw,6rem);padding-block:clamp(2.4rem,6vw,5.5rem)}
@@ -99,7 +100,8 @@ function ChristmasEve() {
   return (
     <div className="xmas">
       <style>{CHRISTMASEVE_CSS}</style>
-<div className="topbar"><nav className="wrap" aria-label="Event navigation"><a className="nav-brand" href="/">TRC Events</a><ul>
+      <NavVibe bg="#0d1322" text="#e5eaf6" accent="#ffc082" onAccent="#26160c" line="#929eb75e" font="Georgia, serif" />
+<div className="topbar"><nav className="wrap" aria-label="Event navigation"><ul>
 <li><a href="/irie-jerk-and-juggling/tokyo">Tokyo</a></li>
 <li><a href="/irie-jerk-and-juggling/copenhagen">Copenhagen</a></li>
 <li><a href="/irie-jerk-and-juggling/seoul">Seoul</a></li>
@@ -149,7 +151,7 @@ const WINTERBALL_CSS = `
 .ball .caps{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;font-weight:750;color:var(--gold)}
 .ball .topbar{border-bottom:1px solid var(--line);background:#12090d}
 .ball nav,.ball nav ul{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1.3rem}
-.ball nav{justify-content:space-between;padding-block:.9rem}
+.ball nav{justify-content:flex-end;padding-block:.9rem}
 .ball nav ul{list-style:none;padding:0;margin:0}
 .ball nav a{font-size:.88rem;text-decoration:none}
 .ball nav a:hover,.ball nav [aria-current]{text-decoration:underline;color:var(--gold)}
@@ -192,7 +194,8 @@ function WinterBall() {
   return (
     <div className="ball">
       <style>{WINTERBALL_CSS}</style>
-<div className="topbar"><nav className="wrap" aria-label="Event navigation"><a className="caps" href="/">TRC Events</a><ul>
+      <NavVibe bg="#12090d" text="#fff2dc" accent="#ecc58c" onAccent="#1d0e0e" line="#9c7154" font="Georgia, serif" />
+<div className="topbar"><nav className="wrap" aria-label="Event navigation"><ul>
 <li><a href="/irie-jerk-and-juggling/tokyo">Tokyo</a></li>
 <li><a href="/irie-jerk-and-juggling/copenhagen">Copenhagen</a></li>
 <li><a href="/irie-jerk-and-juggling/seoul">Seoul</a></li>

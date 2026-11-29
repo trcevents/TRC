@@ -6,6 +6,8 @@
 // order — see src/components/thursday/ThursdayEdition.tsx — so a new design is a
 // new ThursdayEdition object, not a new page.
 
+import type { NavColors } from "@/components/site/NavVibe";
+
 /** An image with a responsive srcset. Build it with `responsiveImage()`. */
 export type ResponsiveImage = {
   src: string;
@@ -25,6 +27,8 @@ export type ThursdayTheme = {
    * (ThursdayEdition.tsx) must be set; the comments there say what each one does.
    */
   vars: Record<`--${string}`, string>;
+  /** The site Navbar's colours on this design. Keep `bg` dark: the logo is white. */
+  nav: NavColors;
   /** Which side of the hero the flyer sits on (desktop; phones always stack copy first). */
   heroArt: "left" | "right";
   /** Flyer and clip frame: a thin glowing border, or a solid offset block behind. */

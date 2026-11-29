@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b0f1f">
 <title>Reggae Wednesdays with Nadia | Blaqs Lounge</title>
-<meta name="description" content="Nadia invites you to Reggae Wednesdays at Blaqs Lounge, 7628 S. Cottage Grove Ave, Chicago. free admission, $5 shots 4 to 6 PM, jerk chicken leg dinners, and weekly guest DJs. Every Wednesday, 4 PM to 2 AM.">
+<meta name="description" content="Nadia invites you to Reggae Wednesdays at Blaqs Lounge, 7628 S. Cottage Grove Ave, Chicago. free admission, $5 shots 4 to 6 PM, Jamaican Dinners, and weekly guest DJs. Every Wednesday, 4 PM to 2 AM.">
 <link rel="canonical" href="https://trcevent.com/blaqs/nadia/">
 <meta property="og:title" content="Reggae Wednesdays with Nadia at Blaqs Lounge">
 <meta property="og:description" content="Free admission, $5 shots 4 to 6 PM, Jamaican dinners and weekly guest DJs. Every Wednesday, 4 PM to 2 AM.">
@@ -30,7 +30,7 @@
   --display:'Bowlby One','Rockwell',Georgia,serif;--title-ls:0;--title-tt:uppercase;--btn-ink:#4a0f26;--btn-bg:#ffe1cc}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 'Jost',system-ui,sans-serif;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 'Jost',system-ui,sans-serif;overflow-x:clip}
 img,video{max-width:100%}
 a{color:inherit;text-underline-offset:.22em}
 a:focus-visible,button:focus-visible{outline:3px solid var(--pop);outline-offset:4px}
@@ -39,14 +39,9 @@ h1,h2,h3,p,figure,ul,ol{margin:0}
 .skip{position:absolute;top:-8rem;left:1rem;z-index:100;padding:.5rem 1rem;background:var(--bg);border:1px solid var(--line)}
 .skip:focus{top:.5rem}
 
-/* top bar */
-.bar{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .35s,backdrop-filter .35s,border-color .35s;border-bottom:1px solid transparent}
-.bar.solid{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-color:var(--line)}
-.bar nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.55rem 0}
-.brand img{display:block;width:5.2rem;height:auto;filter:drop-shadow(0 2px 10px #000a)}
-.bar ul{display:flex;gap:.4rem 1.4rem;list-style:none;margin:0;padding:0;flex-wrap:wrap;justify-content:flex-end}
-.bar ul a{text-decoration:none;font-weight:700;font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;text-shadow:0 1px 8px #000b}
-.bar ul a:hover{color:var(--pop)}
+/* Blaqs logo */
+.brand{display:inline-block;margin-bottom:1.4rem}
+.brand img{display:block;width:8rem;height:auto;filter:drop-shadow(0 2px 10px #000a)}
 
 /* hero */
 .hero{position:relative;aspect-ratio:1920/648;display:grid;align-items:end;isolation:isolate;overflow:hidden;background:#000}
@@ -55,7 +50,7 @@ h1,h2,h3,p,figure,ul,ol{margin:0}
 .hero::before{content:"";position:absolute;inset:0 0 auto 0;height:6rem;z-index:-2;background:linear-gradient(180deg,#0008,#0000)}
 .intro{padding-top:clamp(2.5rem,6vw,4.5rem)}
 .intro h1{margin-top:.2rem}
-.sound{position:fixed;z-index:70;top:4.7rem;right:max(4%,1rem);display:inline-flex;align-items:center;gap:.5rem;padding:.6rem 1rem;border-radius:999px;border:1px solid #fff6;background:color-mix(in srgb,var(--bg) 75%,transparent);backdrop-filter:blur(12px);color:var(--ink);font:700 .9rem/1 'Jost',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 24px #0008;transition:transform .2s,border-color .2s}
+.sound{position:fixed;z-index:70;top:4.8rem;right:max(4%,1rem);display:inline-flex;align-items:center;gap:.5rem;padding:.6rem 1rem;border-radius:999px;border:1px solid #fff6;background:color-mix(in srgb,var(--bg) 75%,transparent);backdrop-filter:blur(12px);color:var(--ink);font:700 .9rem/1 'Jost',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 24px #0008;transition:transform .2s,border-color .2s}
 .sound:hover{transform:scale(1.05);border-color:var(--accent)}
 .sound[hidden]{display:none}
 .sound svg{width:1.15rem;height:1.15rem;fill:currentColor}
@@ -147,7 +142,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:space-be
 @media(max-width:820px){
   .flyer-grid,.split,.visit{grid-template-columns:1fr}
   .flyer{max-width:30rem;margin-inline:auto}
-  .bar ul{display:none}
   .timeline li{grid-template-columns:1fr}
   .presents::before,.presents::after{display:none}
 }
@@ -158,14 +152,42 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:space-be
   .flyer img{transition:none}
 }
 </style>
+<link rel="stylesheet" href="/trc-nav.css">
 </head>
 <body>
 <a class="skip" href="#top">Skip to event details</a>
 
-<header class="bar" id="bar"><nav class="wrap" aria-label="Event navigation">
-<a class="brand" href="https://blaqslounge.com/" aria-label="Blaqs Lounge website"><img src="/blaqs/logo.svg" width="1091" height="561" alt="Blaqs Lounge"></a>
-<ul><li><a href="#flyer">The Night</a></li><li><a href="#schedule">Schedule</a></li><li><a href="#takeout">Jerk &amp; DJs</a></li><li><a href="#visit">Visit</a></li><li><a href="/events/">TRC Events</a></li></ul>
-</nav></header>
+<header class="trc-nav">
+<div class="row">
+<div class="start">
+<a class="logo" href="/" aria-label="TRC Events home"><img src="/trc-logo.png" width="75" height="48" alt="TRC Events"></a>
+<nav class="links" aria-label="Main">
+  <a href="/blaqs/" aria-current="page">Reggae Wednesdays</a>
+  <a href="/irie-jerk-and-juggling/">Jerk &amp; Juggling Thursdays</a>
+  <a href="/friday-lime/">Friday Lime</a>
+  <a href="/sing-ova-sundays/chicago/">Sing Ova Sundays</a>
+  <a href="/lunch/">The Lunch</a>
+  <a href="/events/">Events</a>
+  <a href="/dinner-in-jamaica/">Dinner in Jamaica</a>
+  <a href="/past-events/">Past Events</a>
+</nav>
+</div>
+<div class="end">
+<a class="cta" href="https://www.google.com/maps/search/?api=1&amp;query=Blaqs+Lounge+7628+S+Cottage+Grove+Ave+Chicago+IL+60619" target="_blank" rel="noopener" aria-label="Get directions to Blaqs Lounge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Get Directions</span></a>
+<button class="toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+</div>
+</div>
+<nav class="menu" id="navMenu" aria-label="Main" hidden>
+  <a href="/blaqs/" aria-current="page">Reggae Wednesdays</a>
+  <a href="/irie-jerk-and-juggling/">Jerk &amp; Juggling Thursdays</a>
+  <a href="/friday-lime/">Friday Lime</a>
+  <a href="/sing-ova-sundays/chicago/">Sing Ova Sundays</a>
+  <a href="/lunch/">The Lunch</a>
+  <a href="/events/">Events</a>
+  <a href="/dinner-in-jamaica/">Dinner in Jamaica</a>
+  <a href="/past-events/">Past Events</a>
+</nav>
+</header>
 
 <main id="top">
 <section class="hero" aria-labelledby="title">
@@ -177,11 +199,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:space-be
 
 <section class="band intro">
   <div class="wrap">
+    <a class="brand" href="https://blaqslounge.com/" target="_blank" rel="noopener" aria-label="Blaqs Lounge website (opens in a new tab)"><img src="/blaqs/logo.svg" width="1091" height="561" alt="Blaqs Lounge"></a>
     <p class="presents">Nadia invites you to</p>
     <h1 id="title"><span class="l1">Reggae</span><span class="l2">Wednesdays</span></h1>
     <ul class="chips" aria-label="Highlights">
       <li><b>$5</b> shots · 4–6 PM</li><li>Free admission</li>
-      <li>Jamaican dinners</li>
+      <li>Jamaican Dinners</li>
       <li>Weekly guest DJs</li>
       <li>Every Wednesday · 4 PM–2 AM</li>
     </ul>
@@ -199,11 +222,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:space-be
   <div>
     <p class="caps rv">Clock out. Come in.</p>
     <h2 id="night-title" class="rv d1">Your Wednesday just got a soundtrack</h2>
-    <p class="lede rv d2">Grab a seat at the bar for a colorful cocktail and a jerk chicken leg dinner, then catch the guest DJ at the decks.</p>
+    <p class="lede rv d2">Grab a seat at the bar for a colorful cocktail and a Jamaican dinner, then catch the guest DJ at the decks.</p>
     <ul class="offer-list">
       <li class="rv d1"><span class="big">$5</span><h3>Happy-hour shots</h3><p>Every Wednesday, 4–6 PM.</p></li>
       <li class="rv d2"><span class="big">DJ</span><h3>A new guest DJ every week</h3><p>Reggae, soul, R&amp;B, Afrobeats and dancehall.</p></li>
-      <li class="rv d3"><span class="big">🍗</span><h3>Jerk chicken leg dinner</h3><p>Eat in, or take it to go in a clear-lid plate.</p></li>
+      <li class="rv d3"><span class="big">🍗</span><h3>Jamaican Dinners</h3><p>Eat in, or take it to go in a clear-lid plate.</p></li>
     </ul>
   </div>
 </div></section>
@@ -213,7 +236,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:space-be
   <h2 id="schedule-title" class="rv d1">Wednesday lineup</h2>
   <ol class="timeline" aria-label="Full Wednesday schedule">
     <li class="rv"><span class="when">4–6 PM</span><div><h3>$5 Happy Hour</h3><p>Grab a seat at the bar for a $5 shot and catch up after work.</p></div></li>
-    <li class="rv"><span class="when">6–8 PM</span><div><h3>Jerk Dinner &amp; Global Grooves</h3><p>Meet over a jerk chicken leg dinner or order a plate to go. Hear reggae alongside soul, R&amp;B and Afrobeats.</p></div></li>
+    <li class="rv"><span class="when">6–8 PM</span><div><h3>Jamaican Dinners &amp; Global Grooves</h3><p>Meet over a Jamaican dinner or order a plate to go. Hear reggae alongside soul, R&amp;B and Afrobeats.</p></div></li>
     <li class="rv"><span class="when">8–10 PM</span><div><h3>Guest DJ &amp; Sing-Alongs</h3><p>Hear the weekly guest DJ and sing along to familiar hooks and throwbacks.</p></div></li>
     <li class="rv"><span class="when">10–11 PM</span><div><h3>Dance Floor Warm-Up</h3><p>Step onto the floor for soca, dancehall crossover and upbeat remixes.</p></div></li>
     <li class="rv peak"><span class="when">11 PM–1:45 AM</span><div><h3>Dancehall Party</h3><p>Dance to classics, newer tracks and crowd favorites.</p></div></li>
@@ -222,7 +245,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:space-be
 </div></section>
 
 <section class="band" aria-label="Dinner and music"><div class="wrap split">
-  <div class="card rv" id="takeout"><h2>Take the jerk home</h2><p>Order a jerk chicken leg dinner to go, packed in a clear-lid takeout plate.</p></div>
+  <div class="card rv" id="takeout"><h2>Take dinner home</h2><p>Order a Jamaican dinner to go, packed in a clear-lid takeout plate.</p></div>
   <div class="card rv d2" id="music"><h2>Weekly guest DJs</h2><p>Catch a different guest DJ at the decks each week. Meet friends after work, jump in for a dance, or sing along from your seat.</p></div>
 </div></section>
 
@@ -230,16 +253,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:space-be
   <div class="rv"><p class="caps">See you Wednesday</p><h2 id="visit-title">Find Blaqs Lounge</h2>
   <address>7628 S. Cottage Grove Ave<br>Chicago, IL 60619</address></div>
   <div class="links rv d2">
-    <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Blaqs+Lounge+7628+S+Cottage+Grove+Ave+Chicago+IL+60619">Get directions</a>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Blaqs+Lounge+7628+S+Cottage+Grove+Ave+Chicago+IL+60619" target="_blank" rel="noopener">Get directions</a>
     <a href="tel:+18722559333">872-255-9333</a>
-    <a href="https://blaqslounge.com/">blaqslounge.com</a>
+    <a href="https://blaqslounge.com/" target="_blank" rel="noopener">blaqslounge.com</a>
   </div>
 </div></section>
 </main>
 
 <footer><div class="wrap"><span>Promoted and hosted by Nadia</span></div></footer>
 
-<div class="dock" id="dock" aria-label="Quick actions"><a class="btn" href="tel:+18722559333">Call 872-255-9333</a><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Blaqs+Lounge+7628+S+Cottage+Grove+Ave+Chicago+IL+60619">Directions</a></div>
+<div class="dock" id="dock" aria-label="Quick actions"><a class="btn" href="tel:+18722559333">Call 872-255-9333</a><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Blaqs+Lounge+7628+S+Cottage+Grove+Ave+Chicago+IL+60619" target="_blank" rel="noopener">Directions</a></div>
 
 <script>
 (function () {
@@ -252,34 +275,54 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:space-be
   var sb = document.getElementById('sound');
   var ON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>Sound off';
   var OFF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 12a4.5 4.5 0 0 0-2.5-4v2.2l2.5 2.5V12zM19 12a7 7 0 0 1-.9 3.4l1.5 1.5A9 9 0 0 0 21 12a9 9 0 0 0-7-8.8v2.1A7 7 0 0 1 19 12zM4.3 3 3 4.3 7.7 9H3v6h4l5 4v-6.7l4.2 4.2c-.7.5-1.4.9-2.2 1.1v2.1a9 9 0 0 0 3.5-1.7l2 2 1.3-1.3L4.3 3zM12 5 9.9 6.9 12 9V5z"/></svg>Sound on';
-  var userStopped = false, plays = 0, MAX_PLAYS = 2;
-  v.addEventListener('ended', function () { plays++; if (!v.muted && plays >= MAX_PLAYS) { v.muted = true; paint(); } v.currentTime = 0; var r = v.play(); if (r && r.catch) r.catch(function(){}); });
+  /* Hero sound: on from the start, for two plays, then the video loops silently. */
+  var plays = 0, MAX_PLAYS = 2;
+  var GESTURES = ['pointerup','touchend','click','keydown'];
+  function noop() {}
+  function run() { var r = v.play(); if (r && r.catch) r.catch(noop); }
   function paint() { var on = !v.muted; sb.innerHTML = on ? ON : OFF; sb.setAttribute('aria-pressed', on ? 'true' : 'false'); sb.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on'); }
-  function unlock() { removeEventListener('pointerdown', unlock, true); removeEventListener('keydown', unlock, true); removeEventListener('touchend', unlock, true);
-    if (!userStopped && v.muted) { plays = 0; v.currentTime = 0; v.muted = false; v.volume = 1; var q = v.play(); if (q && q.catch) q.catch(function(){}); paint(); } }
+  function silent() { v.muted = true; run(); paint(); }
+  function loud() { plays = 0; v.currentTime = 0; v.muted = false; v.volume = 1; return v.play() || Promise.resolve(); }
+  function disarm() { GESTURES.forEach(function (n) { removeEventListener(n, unlock, true); }); }
+  /* Browsers can refuse sound until the visitor touches the page; start it on the first tap or key. */
+  function unlock(e) {
+    if (sb.contains(e.target)) return;
+    if (navigator.userActivation && !navigator.userActivation.isActive) return;
+    loud().then(function () { disarm(); paint(); }, silent);
+  }
+  v.addEventListener('ended', function () {
+    plays++;
+    if (!v.muted && plays >= MAX_PLAYS) { v.muted = true; paint(); }
+    v.currentTime = 0; run();
+  });
   if (!still) {
-    v.poster = A.poster; v.src = A.video; v.muted = false; v.volume = 1; sb.hidden = false;
-    var p = v.play();
-    var armed = function () { v.muted = true; var r = v.play(); if (r && r.catch) r.catch(function(){}); paint();
-      addEventListener('pointerdown', unlock, true); addEventListener('keydown', unlock, true); addEventListener('touchend', unlock, true); };
-    if (p && p.then) { p.then(paint, armed); } else { armed(); }
+    v.poster = A.poster; v.src = A.video; sb.hidden = false;
+    loud().then(paint, function () {
+      silent();
+      GESTURES.forEach(function (n) { addEventListener(n, unlock, true); });
+    });
     paint();
-    sb.addEventListener('click', function () { userStopped = v.muted ? false : true; v.muted = !v.muted; if (!v.muted) { plays = 0; v.currentTime = 0; v.volume = 1; var r = v.play(); if (r && r.catch) r.catch(function(){}); } paint(); });
-    document.addEventListener('visibilitychange', function () { if (document.hidden) { v.pause(); } else { var r = v.play(); if (r && r.catch) r.catch(function(){}); } });
+    sb.addEventListener('click', function () {
+      disarm();
+      if (v.muted) { loud().then(paint, silent); paint(); } else { v.muted = true; paint(); }
+    });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) { v.pause(); } else { run(); } });
   } else { v.remove(); }
 
   /* marquee */
-  var words = ['$5 Happy Hour','Jerk Chicken Leg Dinner','Weekly Guest DJs','Every Wednesday','4 PM – 2 AM','Blaqs Lounge','Cottage Grove Ave'];
+  var words = ['$5 Happy Hour','Jamaican Dinners','Weekly Guest DJs','Every Wednesday','4 PM – 2 AM','Blaqs Lounge','Cottage Grove Ave'];
   var set = words.map(function (w) { return '<span>' + w + '</span>'; }).join('');
   document.getElementById('track').innerHTML = set + set + set + set;
 
-  /* top bar + dock */
-  var bar = document.getElementById('bar'), dock = document.getElementById('dock');
-  function onScroll() {
-    var y = window.scrollY || 0;
-    bar.classList.toggle('solid', y > 60);
-    dock.classList.toggle('show', y > window.innerHeight * 0.8);
-  }
+  /* site nav menu */
+  var toggle = document.getElementById('navToggle'), menu = document.getElementById('navMenu');
+  function setMenu(open) { menu.hidden = !open; toggle.setAttribute('aria-expanded', open ? 'true' : 'false'); toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); }
+  toggle.addEventListener('click', function () { setMenu(menu.hidden); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+
+  /* dock */
+  var dock = document.getElementById('dock');
+  function onScroll() { dock.classList.toggle('show', (window.scrollY || 0) > window.innerHeight * 0.8); }
   addEventListener('scroll', onScroll, {passive: true}); onScroll();
 
   /* scroll reveal */

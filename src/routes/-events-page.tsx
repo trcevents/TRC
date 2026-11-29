@@ -192,7 +192,7 @@ export function EventsPage() {
             {[
               {
                 href: "/blaqs/",
-                image: "/blaqs/holo-flyer.webp",
+                image: "/blaqs/holo-flyer.webp?v=2",
                 title: "Reggae Wednesdays",
                 note: "Presented by Prestige Promotions",
               },

@@ -1,23 +1,51 @@
+// The site-wide top bar. It looks the same in structure everywhere and takes on
+// the page's colours:
+//   - by path, via data-vibe (VIBES below + src/styles.css), or
+//   - from the page itself, by rendering <NavVibe> (themed Thursday and holiday pages).
+// The Reggae Wednesdays pages are static HTML with their own copy of this bar
+// (public/blaqs/**, public/trc-nav.css) -- keep the links there in step.
 import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { MapPin, Menu, X } from "lucide-react";
 import logo from "@/assets/logo.png";
-import { Button } from "@/components/ui/button";
 
-const EVENT_LINKS = [
-  { to: "/lunch", label: "Lunch" },
-  { to: "/blaqs/", label: "Reggae Wednesdays", staticPage: true },
-  { to: "/irie-jerk-and-juggling", label: "Irie Jerk Thursdays" },
-  { to: "/friday-lime", label: "Friday Lime" },
-  { to: "/sing-ova-sundays/chicago", label: "Sing Ova Sundays" },
-  { to: "/events", label: "Events" },
-  { to: "/dinner-in-jamaica", label: "Dinner in Jamaica" },
-  { to: "/past-events", label: "Past Events" },
+type NavLink = {
+  to: string;
+  label: string;
+  /** Paths that light this link up. */
+  match: string[];
+  /** A static page in public/, so a full page load rather than a router link. */
+  staticPage?: boolean;
+};
+
+// The week in order, then lunch, then everything else.
+const NAV_LINKS: NavLink[] = [
+  { to: "/blaqs/", label: "Reggae Wednesdays", match: ["/blaqs"], staticPage: true },
+  {
+    to: "/irie-jerk-and-juggling",
+    label: "Jerk & Juggling Thursdays",
+    match: ["/irie-jerk-and-juggling"],
+  },
+  { to: "/friday-lime", label: "Friday Lime", match: ["/friday-lime"] },
+  { to: "/sing-ova-sundays/chicago", label: "Sing Ova Sundays", match: ["/sing-ova"] },
+  { to: "/lunch", label: "The Lunch", match: ["/lunch"] },
+  { to: "/events", label: "Events", match: ["/events"] },
+  { to: "/dinner-in-jamaica", label: "Dinner in Jamaica", match: ["/dinner-in-jamaica"] },
+  { to: "/past-events", label: "Past Events", match: ["/past-events"] },
 ];
+
+const VIBES: [prefix: string, vibe: string][] = [
+  ["/friday-lime", "lime"],
+  ["/sing-ova", "sing-ova"],
+];
+
+const DIRECTIONS_URL =
+  "https://www.google.com/maps/search/?api=1&query=Irie+Jerk+Bar+and+Grill+1413+W+127th+St+Calumet+Park+IL+60827";
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const vibe = VIBES.find(([prefix]) => pathname.startsWith(prefix))?.[1];
 
   // Close the menu after moving to another page (including with Back).
   useEffect(() => {
@@ -33,60 +61,67 @@ export function Navbar() {
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
+  const renderLink = (link: NavLink, className: string) => {
+    // "/" shows this week's Irie Jerk & Juggling page.
+    const current =
+      link.match.some((prefix) => pathname.startsWith(prefix)) ||
+      (pathname === "/" && link.to === "/irie-jerk-and-juggling");
+    const shared = {
+      className,
+      "aria-current": current ? ("page" as const) : undefined,
+      onClick: () => setOpen(false),
+    };
+    return link.staticPage ? (
+      <a key={link.to} href={link.to} {...shared}>
+        {link.label}
+      </a>
+    ) : (
+      <Link key={link.to} to={link.to} {...shared}>
+        {link.label}
+      </Link>
+    );
+  };
+
   return (
-    <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-md">
+    <header className="site-nav sticky top-0 z-50" data-vibe={vibe}>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
-        <div className="flex items-center gap-6">
-          <Link to="/" className="flex shrink-0 items-center gap-2.5">
+        <div className="flex items-center gap-5">
+          <Link to="/" className="flex shrink-0 items-center" aria-label="TRC Events home">
             <img
               src={logo}
               alt="TRC Events"
-              width={40}
-              height={40}
-              className="size-9 object-contain"
+              width={75}
+              height={48}
+              className="h-12 w-auto object-contain"
             />
-            <span className="font-display text-lg font-bold tracking-wide">
-              TRC <span className="text-gold">Events</span>
-            </span>
           </Link>
 
-          {/* The links need about 1050px, so narrower screens get the menu button. */}
-          <nav className="hidden items-center gap-4 xl:flex">
-            {EVENT_LINKS.map((event) => {
-              const style =
-                "text-sm font-medium text-muted-foreground transition-colors hover:text-gold [&.active]:text-gold";
-              return "staticPage" in event ? (
-                <a key={event.to} href={event.to} className={style}>
-                  {event.label}
-                </a>
-              ) : (
-                <Link key={event.to} to={event.to} className={style}>
-                  {event.label}
-                </Link>
-              );
-            })}
+          {/* The links need about 1150px, so narrower screens get the menu button. */}
+          <nav aria-label="Main" className="hidden items-center gap-4 xl:flex">
+            {NAV_LINKS.map((link) =>
+              renderLink(link, "site-nav-link whitespace-nowrap text-sm font-medium"),
+            )}
           </nav>
         </div>
 
         <div className="flex items-center gap-2">
-          <Button asChild variant="gold" size="sm">
-            <a
-              href="https://www.google.com/maps/search/?api=1&query=Irie+Jerk+Bar+and+Grill+1413+W+127th+St+Calumet+Park+IL+60827"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Get Directions"
-            >
-              <MapPin className="size-4" />
-              <span className="hidden sm:inline">Get Directions</span>
-            </a>
-          </Button>
+          <a
+            href={DIRECTIONS_URL}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Get Directions"
+            className="site-nav-cta inline-flex h-9 items-center gap-2 whitespace-nowrap rounded-md px-3 text-sm font-semibold"
+          >
+            <MapPin className="size-4" />
+            <span className="hidden sm:inline">Get Directions</span>
+          </a>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="site-menu"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="flex size-11 items-center justify-center rounded-md border border-border text-foreground hover:text-gold xl:hidden"
+            className="site-nav-toggle flex size-11 items-center justify-center rounded-md xl:hidden"
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
@@ -96,21 +131,12 @@ export function Navbar() {
       {open && (
         <nav
           id="site-menu"
-          className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border/60 bg-background px-4 py-2 sm:px-6 xl:hidden"
+          aria-label="Main"
+          className="site-nav-menu max-h-[calc(100dvh-4rem)] overflow-y-auto px-4 py-2 sm:px-6 xl:hidden"
         >
-          {EVENT_LINKS.map((event) => {
-            const style =
-              "block border-b border-border/40 py-3.5 text-base font-medium text-muted-foreground last:border-0 hover:text-gold [&.active]:text-gold";
-            return "staticPage" in event ? (
-              <a key={event.to} href={event.to} className={style}>
-                {event.label}
-              </a>
-            ) : (
-              <Link key={event.to} to={event.to} onClick={() => setOpen(false)} className={style}>
-                {event.label}
-              </Link>
-            );
-          })}
+          {NAV_LINKS.map((link) =>
+            renderLink(link, "site-nav-link block py-3.5 text-base font-medium"),
+          )}
         </nav>
       )}
     </header>

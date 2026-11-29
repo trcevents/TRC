@@ -43,6 +43,14 @@ function edition(city: City, flyerSizes: string, photoSizes: string): ThursdayEd
       heroArt: "right",
       frame: "offset",
       facts: "rule",
+      nav: {
+        bg: t.bg,
+        text: t.muted,
+        accent: t.accent,
+        onAccent: t.buttonText,
+        line: t.line,
+        font: t.serif ? SERIF : SYSTEM,
+      },
       vars: {
         "--bg": t.bg,
         "--fg": t.fg,

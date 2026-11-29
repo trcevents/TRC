@@ -153,6 +153,63 @@
 }
 
 @layer components {
+  /* Site Navbar. Defaults are the black + gold brand; pages restyle it by
+     setting these variables (data-vibe below, or <NavVibe> in the page). The
+     background stays dark in every vibe so the white logo reads. */
+  .site-nav {
+    --nav-bg: oklch(0.04 0 0);
+    --nav-text: oklch(0.76 0 0);
+    --nav-accent: var(--gold);
+    --nav-on-accent: var(--gold-foreground);
+    --nav-line: oklch(0.26 0 0);
+    --nav-font: var(--font-sans);
+    background: var(--nav-bg);
+    border-bottom: 1px solid var(--nav-line);
+    color: var(--nav-text);
+    font-family: var(--nav-font);
+    transition:
+      background-color 0.35s,
+      border-color 0.35s;
+  }
+  .site-nav[data-vibe="lime"] {
+    --nav-bg: var(--lime-deep);
+    --nav-text: oklch(0.92 0.03 140);
+    --nav-accent: var(--lime);
+    --nav-on-accent: var(--lime-deep);
+    --nav-line: oklch(0.88 0.22 130 / 0.3);
+    --nav-font: var(--font-display);
+  }
+  .site-nav[data-vibe="sing-ova"] {
+    --nav-bg: oklch(0.2 0.05 155);
+    --nav-text: oklch(0.93 0.028 85);
+    --nav-line: oklch(0.755 0.107 86 / 0.45);
+  }
+  .site-nav-link:hover,
+  .site-nav-link[aria-current="page"] {
+    color: var(--nav-accent);
+  }
+  .site-nav-link[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.5em;
+  }
+  .site-nav-cta {
+    background: var(--nav-accent);
+    color: var(--nav-on-accent);
+  }
+  .site-nav-cta:hover {
+    filter: brightness(1.1);
+  }
+  .site-nav-toggle {
+    border: 1px solid var(--nav-line);
+  }
+  .site-nav-menu {
+    border-top: 1px solid var(--nav-line);
+  }
+  .site-nav-menu .site-nav-link + .site-nav-link {
+    border-top: 1px solid var(--nav-line);
+  }
+
   .text-gradient-gold {
     background: var(--gradient-gold);
     -webkit-background-clip: text;

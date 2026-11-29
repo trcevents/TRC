@@ -26,6 +26,7 @@
 //   --hero-bg --feature-bg --takeout-bg --story-bg --story-fg --story-muted
 //                              section backgrounds and story text
 import { type CSSProperties, type RefObject, useEffect } from "react";
+import { NavVibe } from "@/components/site/NavVibe";
 import { googleCalendarUrl, startsLabel, venueLine } from "@/lib/thursday/calendar";
 import { longDate, specialOn } from "@/lib/thursday/schedule";
 import type { ThursdayEdition, ThursdayEvent } from "@/lib/thursday/types";
@@ -133,6 +134,7 @@ export function ThursdayEditionView({ event, edition, date }: Props) {
       data-frame={theme.frame}
       data-facts={theme.facts}
     >
+      <NavVibe {...theme.nav} />
       <section className="week" aria-label="This edition's date">
         <div className="wrap">
           <p>
