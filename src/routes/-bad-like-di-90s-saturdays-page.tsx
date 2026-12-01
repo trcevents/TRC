@@ -7,6 +7,7 @@
 // come from the Thursday pages; each flyer's own accent colour replaces the red.
 import { Link, useRouterState } from "@tanstack/react-router";
 import { type CSSProperties, type ReactNode, useEffect, useState } from "react";
+import { NavVibe } from "@/components/site/NavVibe";
 import { eventJsonLd, googleCalendarUrl, pageUrl, venueLine } from "@/lib/thursday/calendar";
 import { BL90_LOGO, GENRES } from "@/lib/thursday/bad-like-di-90s";
 import {
@@ -27,15 +28,36 @@ const NAME = "Bad Like Di 90's";
 
 const shortDate = (iso: string) => longDate(iso).replace(/^Saturday, /, "");
 
+/**
+ * Each Saturday page takes its flyer's colours: the flyer's background for the
+ * page, lighter steps of it for panels and rules, and the flyer's accent for
+ * labels, borders and the Meet & Greet banner.
+ */
+function flyerTheme(sat: Bl90Saturday) {
+  const [l, c, h] = sat.bg;
+  const tone = (dl: number, dc = 1) => `oklch(${(l + dl).toFixed(2)} ${(c * dc).toFixed(3)} ${h})`;
+  return {
+    vars: {
+      "--bg": tone(0),
+      "--surface": tone(0.05),
+      "--line": tone(0.16, 0.8),
+      "--muted": `oklch(0.8 0.03 ${h})`,
+      "--tan": sat.accent,
+      "--red": sat.accent,
+    } as CSSProperties,
+    nav: { bg: tone(0), text: `oklch(0.85 0.03 ${h})`, accent: sat.accent, line: tone(0.16, 0.8) },
+  };
+}
+
 // The Meet & Greet is the point of the Saturdays, so it leads: a banner in the
 // flyer's accent colour under the month bar, and the artist's name as the
 // biggest line in the hero. "Booking pending" stays next to the name.
 const MG_CSS = `
-.bl90 .mg-banner{background:var(--red);color:oklch(0.16 0.014 10);text-align:center;padding:.85rem 1rem}
+.bl90 .mg-banner{background:var(--red);color:var(--bg);text-align:center;padding:.85rem 1rem}
 .bl90 .mg-banner p{font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:clamp(.8rem,1.6vw,1rem)}
 .bl90 .mg-banner p span{font-weight:600;letter-spacing:.04em;text-transform:none;opacity:.85}
 .bl90 .mg{margin-top:1.4rem;padding:1.3rem 1.4rem 1.4rem;border:2px solid var(--red);background:var(--surface)}
-.bl90 .mg .tag{display:inline-block;padding:.3rem .7rem;background:var(--red);color:oklch(0.16 0.014 10);font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.bl90 .mg .tag{display:inline-block;padding:.3rem .7rem;background:var(--red);color:var(--bg);font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
 .bl90 .mg .meet{margin-top:.8rem;font-family:var(--font-display);font-size:clamp(1.1rem,2vw,1.4rem);color:var(--tan)}
 .bl90 .mg .who{font-family:var(--font-display);font-weight:600;font-size:clamp(2.6rem,6vw,4.4rem);line-height:1;letter-spacing:-.02em}
 .bl90 .mg .in-person{margin-top:.7rem;font-weight:700}
@@ -118,13 +140,16 @@ function SatLink({ date, children }: { date: string | undefined; children: React
 
 function SaturdayView({ sat, isNext }: { sat: Bl90Saturday; isNext: boolean }) {
   const flyer = saturdayFlyer(sat);
+  const theme = flyerTheme(sat);
   const v = EVENT.venue;
   const [today, setToday] = useState("");
   useEffect(() => setToday(currentBl90Saturday()), []);
 
   return (
-    <div className="bl90" style={{ "--red": sat.accent } as CSSProperties}>
+    <div className="bl90" style={theme.vars}>
       <Bl90Styles />
+      {/* After Bl90Styles, so the flyer's navbar colours win. */}
+      <NavVibe {...theme.nav} />
       <style>{MG_CSS}</style>
       <nav className="weeknav" aria-label="Saturdays">
         <SatLink date={neighbourSaturday(sat.date, -1)}>
