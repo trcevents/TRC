@@ -14,6 +14,8 @@ type NavLink = {
   label: string;
   /** Paths that light this link up. */
   match: string[];
+  /** Paths under `match` that belong to another link instead. */
+  except?: string[];
   /** A static page in public/, so a full page load rather than a router link. */
   staticPage?: boolean;
 };
@@ -26,8 +28,18 @@ const NAV_LINKS: NavLink[] = [
     label: "Jerk & Juggling Thursdays",
     match: ["/irie-jerk-and-juggling"],
   },
-  { to: "/bad-like-di-90s", label: "Bad Like Di 90's", match: ["/bad-like-di-90s"] },
+  {
+    to: "/bad-like-di-90s",
+    label: "Bad Like Di 90's Thursdays",
+    match: ["/bad-like-di-90s"],
+    except: ["/bad-like-di-90s/saturdays"],
+  },
   { to: "/friday-lime", label: "Friday Lime", match: ["/friday-lime"] },
+  {
+    to: "/bad-like-di-90s/saturdays",
+    label: "Bad Like Di 90's Saturdays",
+    match: ["/bad-like-di-90s/saturdays"],
+  },
   { to: "/sing-ova-sundays/chicago", label: "Sing Ova Sundays", match: ["/sing-ova"] },
   { to: "/lunch", label: "The Lunch", match: ["/lunch"] },
   { to: "/events", label: "Events", match: ["/events"] },
@@ -62,7 +74,8 @@ export function Navbar() {
   const renderLink = (link: NavLink, className: string) => {
     // "/" shows this week's Irie Jerk & Juggling page.
     const current =
-      link.match.some((prefix) => pathname.startsWith(prefix)) ||
+      (link.match.some((prefix) => pathname.startsWith(prefix)) &&
+        !link.except?.some((prefix) => pathname.startsWith(prefix))) ||
       (pathname === "/" && link.to === "/irie-jerk-and-juggling");
     const shared = {
       className,
@@ -74,7 +87,9 @@ export function Navbar() {
         {link.label}
       </a>
     ) : (
-      <Link key={link.to} to={link.to} {...shared}>
+      // exact: the router would otherwise also mark a link current on every page
+      // under it (e.g. Thursdays on /bad-like-di-90s/saturdays); `current` decides.
+      <Link key={link.to} to={link.to} activeOptions={{ exact: true }} {...shared}>
         {link.label}
       </Link>
     );
@@ -82,7 +97,7 @@ export function Navbar() {
 
   return (
     <header className="site-nav sticky top-0 z-50" data-vibe={vibe}>
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 2xl:max-w-[96rem]">
         <div className="flex items-center gap-5">
           <Link to="/" className="flex shrink-0 items-center" aria-label="TRC Events home">
             <img
@@ -94,10 +109,15 @@ export function Navbar() {
             />
           </Link>
 
-          {/* The links need about 1150px, so narrower screens get the menu button. */}
-          <nav aria-label="Main" className="hidden items-center gap-4 xl:flex">
+          {/* The links need about 1150px at the smaller size (1280px screens) and
+              about 1330px at full size (1536px+, where the bar is wider), so
+              narrower screens get the menu button. public/trc-nav.css matches. */}
+          <nav aria-label="Main" className="hidden items-center gap-2.5 xl:flex 2xl:gap-4">
             {NAV_LINKS.map((link) =>
-              renderLink(link, "site-nav-link whitespace-nowrap text-sm font-medium"),
+              renderLink(
+                link,
+                "site-nav-link whitespace-nowrap text-[0.8125rem] font-medium 2xl:text-sm",
+              ),
             )}
           </nav>
         </div>

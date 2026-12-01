@@ -23,6 +23,12 @@
   .trc-nav .row,.trc-nav .menu{padding-inline:1.5rem}
 }
 @media(min-width:1280px){
-  .trc-nav .links{display:flex}
+  .trc-nav .links{display:flex;gap:.625rem}
+  .trc-nav .links a{font-size:.8125rem}
   .trc-nav .toggle,.trc-nav .menu{display:none}
+}
+@media(min-width:1536px){
+  .trc-nav .row{max-width:96rem}
+  .trc-nav .links{gap:1rem}
+  .trc-nav .links a{font-size:.875rem}
 }
