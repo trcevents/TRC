@@ -104,7 +104,8 @@ const CSS = `
 }
 `;
 
-function Styles() {
+/** The Bad Like Di 90's stylesheet and navbar colours (also used by the Saturday pages). */
+export function Bl90Styles() {
   return (
     <>
       <style>{CSS}</style>
@@ -115,7 +116,7 @@ function Styles() {
 
 // ---------------------------------------------------------------- heads
 
-function head(opts: {
+export function bl90Head(opts: {
   title: string;
   shareTitle: string;
   description: string;
@@ -149,7 +150,7 @@ export const badLikeDi90sLoader = () => ({ loadedAt: new Date().toISOString() })
 /** The main page shares this week's flyer (the site rebuilds every Friday morning). */
 export function badLikeDi90sHead(loadedAt?: string) {
   const week = findBl90Week(currentBl90Week(loadedAt ? new Date(loadedAt) : new Date()))!;
-  return head({
+  return bl90Head({
     title: `${NAME} | Chicago's Hottest Dancehall Party, Thursdays | TRC Events`,
     shareTitle: `${NAME} · Every Thursday · Free entry`,
     description: EVENT.description,
@@ -163,7 +164,7 @@ export function badLikeDi90sWeekHead(date: string) {
   const week = findBl90Week(date);
   if (!week) return {};
   const theme = week.kind === "guest" ? `Meet & Greet: ${week.name}` : weekTitle(week);
-  return head({
+  return bl90Head({
     title: `${NAME}: ${theme}, ${longDate(date)} | TRC Events`,
     shareTitle: `${NAME} · ${theme} · ${longDate(date)}`,
     description: `${theme}${week.kind === "guest" ? " (proposed guest, booking pending)" : ""}. ${EVENT.description}`,
@@ -175,7 +176,7 @@ export function badLikeDi90sWeekHead(date: string) {
 
 export function badLikeDi90sCalendarHead() {
   const first = WEEKS[0];
-  return head({
+  return bl90Head({
     title: `All 52 Weeks of 2027 | ${NAME} | TRC Events`,
     shareTitle: `${NAME}: all 52 Thursdays of 2027`,
     description:
@@ -239,7 +240,7 @@ function WeekView({ week, isThisWeek }: { week: Bl90Week; isThisWeek: boolean })
 
   return (
     <div className="bl90">
-      <Styles />
+      <Bl90Styles />
       <nav className="weeknav" aria-label="Weeks">
         <WeekLink date={neighbourWeek(week.date, -1)}>
           ← Last<span> week</span>
@@ -396,6 +397,22 @@ function WeekView({ week, isThisWeek }: { week: Bl90Week; isThisWeek: boolean })
           </ul>
         </div>
       </section>
+
+      <section className="band" aria-labelledby="bl90-saturdays">
+        <div className="wrap head">
+          <div>
+            <p className="label">Once a month</p>
+            <h2 id="bl90-saturdays">Fourth Saturdays</h2>
+            <p className="muted" style={{ marginTop: ".6rem", maxWidth: "52ch" }}>
+              An artist Meet &amp; Greet on the fourth Saturday of every month, same place, same
+              hours, free entry.
+            </p>
+          </div>
+          <a className="btn ghost" href="/bad-like-di-90s/saturdays">
+            See the Saturdays →
+          </a>
+        </div>
+      </section>
     </div>
   );
 }
@@ -407,7 +424,7 @@ export function BadLikeDi90sCalendarPage() {
   useEffect(() => setToday(currentBl90Week()), []);
   return (
     <div className="bl90">
-      <Styles />
+      <Bl90Styles />
       <section className="band" style={{ borderTop: 0 }}>
         <div className="wrap">
           <p className="label">

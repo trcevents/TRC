@@ -44,6 +44,7 @@ import { Route as TermsRouteImport } from './routes/terms'
 import { Route as WorkFiDiBeachRouteImport } from './routes/work-fi-di-beach'
 import { Route as BadLikeDi90sWeekRouteImport } from './routes/bad-like-di-90s_.$week'
 import { Route as BadLikeDi90sCalendarRouteImport } from './routes/bad-like-di-90s_.calendar'
+import { Route as BadLikeDi90sSaturdaysRouteImport } from './routes/bad-like-di-90s_.saturdays'
 import { Route as CharlyBlackCompRouteImport } from './routes/charly-black_.comp'
 import { Route as CharlyBlackCompAdminRouteImport } from './routes/charly-black_.comp-admin'
 import { Route as CharlyBlackStreetTeamRouteImport } from './routes/charly-black_.street-team'
@@ -65,6 +66,7 @@ import { Route as JerkyJerkSlugRouteImport } from './routes/jerky-jerk.$slug'
 import { Route as LunchKitchenRouteImport } from './routes/lunch_.kitchen'
 import { Route as PitchSlugRouteImport } from './routes/pitch.$slug'
 import { Route as SingOvaSundaysCityRouteImport } from './routes/sing-ova-sundays_.$city'
+import { Route as BadLikeDi90sSaturdaysDateRouteImport } from './routes/bad-like-di-90s_.saturdays_.$date'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -243,6 +245,11 @@ const BadLikeDi90sCalendarRoute = BadLikeDi90sCalendarRouteImport.update({
   path: '/bad-like-di-90s/calendar',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BadLikeDi90sSaturdaysRoute = BadLikeDi90sSaturdaysRouteImport.update({
+  id: '/bad-like-di-90s_/saturdays',
+  path: '/bad-like-di-90s/saturdays',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CharlyBlackCompRoute = CharlyBlackCompRouteImport.update({
   id: '/charly-black_/comp',
   path: '/charly-black/comp',
@@ -356,6 +363,12 @@ const SingOvaSundaysCityRoute = SingOvaSundaysCityRouteImport.update({
   path: '/sing-ova-sundays/$city',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BadLikeDi90sSaturdaysDateRoute =
+  BadLikeDi90sSaturdaysDateRouteImport.update({
+    id: '/bad-like-di-90s_/saturdays_/$date',
+    path: '/bad-like-di-90s/saturdays/$date',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -393,6 +406,7 @@ export interface FileRoutesByFullPath {
   '/work-fi-di-beach': typeof WorkFiDiBeachRoute
   '/bad-like-di-90s/$week': typeof BadLikeDi90sWeekRoute
   '/bad-like-di-90s/calendar': typeof BadLikeDi90sCalendarRoute
+  '/bad-like-di-90s/saturdays': typeof BadLikeDi90sSaturdaysRoute
   '/charly-black/comp': typeof CharlyBlackCompRoute
   '/charly-black/comp-admin': typeof CharlyBlackCompAdminRoute
   '/charly-black/street-team': typeof CharlyBlackStreetTeamRoute
@@ -414,6 +428,7 @@ export interface FileRoutesByFullPath {
   '/lunch/kitchen': typeof LunchKitchenRoute
   '/pitch/$slug': typeof PitchSlugRoute
   '/sing-ova-sundays/$city': typeof SingOvaSundaysCityRoute
+  '/bad-like-di-90s/saturdays/$date': typeof BadLikeDi90sSaturdaysDateRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -451,6 +466,7 @@ export interface FileRoutesByTo {
   '/work-fi-di-beach': typeof WorkFiDiBeachRoute
   '/bad-like-di-90s/$week': typeof BadLikeDi90sWeekRoute
   '/bad-like-di-90s/calendar': typeof BadLikeDi90sCalendarRoute
+  '/bad-like-di-90s/saturdays': typeof BadLikeDi90sSaturdaysRoute
   '/charly-black/comp': typeof CharlyBlackCompRoute
   '/charly-black/comp-admin': typeof CharlyBlackCompAdminRoute
   '/charly-black/street-team': typeof CharlyBlackStreetTeamRoute
@@ -472,6 +488,7 @@ export interface FileRoutesByTo {
   '/lunch/kitchen': typeof LunchKitchenRoute
   '/pitch/$slug': typeof PitchSlugRoute
   '/sing-ova-sundays/$city': typeof SingOvaSundaysCityRoute
+  '/bad-like-di-90s/saturdays/$date': typeof BadLikeDi90sSaturdaysDateRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -510,6 +527,7 @@ export interface FileRoutesById {
   '/work-fi-di-beach': typeof WorkFiDiBeachRoute
   '/bad-like-di-90s_/$week': typeof BadLikeDi90sWeekRoute
   '/bad-like-di-90s_/calendar': typeof BadLikeDi90sCalendarRoute
+  '/bad-like-di-90s_/saturdays': typeof BadLikeDi90sSaturdaysRoute
   '/charly-black_/comp': typeof CharlyBlackCompRoute
   '/charly-black_/comp-admin': typeof CharlyBlackCompAdminRoute
   '/charly-black_/street-team': typeof CharlyBlackStreetTeamRoute
@@ -531,6 +549,7 @@ export interface FileRoutesById {
   '/lunch_/kitchen': typeof LunchKitchenRoute
   '/pitch/$slug': typeof PitchSlugRoute
   '/sing-ova-sundays_/$city': typeof SingOvaSundaysCityRoute
+  '/bad-like-di-90s_/saturdays_/$date': typeof BadLikeDi90sSaturdaysDateRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -570,6 +589,7 @@ export interface FileRouteTypes {
     | '/work-fi-di-beach'
     | '/bad-like-di-90s/$week'
     | '/bad-like-di-90s/calendar'
+    | '/bad-like-di-90s/saturdays'
     | '/charly-black/comp'
     | '/charly-black/comp-admin'
     | '/charly-black/street-team'
@@ -591,6 +611,7 @@ export interface FileRouteTypes {
     | '/lunch/kitchen'
     | '/pitch/$slug'
     | '/sing-ova-sundays/$city'
+    | '/bad-like-di-90s/saturdays/$date'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -628,6 +649,7 @@ export interface FileRouteTypes {
     | '/work-fi-di-beach'
     | '/bad-like-di-90s/$week'
     | '/bad-like-di-90s/calendar'
+    | '/bad-like-di-90s/saturdays'
     | '/charly-black/comp'
     | '/charly-black/comp-admin'
     | '/charly-black/street-team'
@@ -649,6 +671,7 @@ export interface FileRouteTypes {
     | '/lunch/kitchen'
     | '/pitch/$slug'
     | '/sing-ova-sundays/$city'
+    | '/bad-like-di-90s/saturdays/$date'
   id:
     | '__root__'
     | '/'
@@ -686,6 +709,7 @@ export interface FileRouteTypes {
     | '/work-fi-di-beach'
     | '/bad-like-di-90s_/$week'
     | '/bad-like-di-90s_/calendar'
+    | '/bad-like-di-90s_/saturdays'
     | '/charly-black_/comp'
     | '/charly-black_/comp-admin'
     | '/charly-black_/street-team'
@@ -707,6 +731,7 @@ export interface FileRouteTypes {
     | '/lunch_/kitchen'
     | '/pitch/$slug'
     | '/sing-ova-sundays_/$city'
+    | '/bad-like-di-90s_/saturdays_/$date'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -745,6 +770,7 @@ export interface RootRouteChildren {
   WorkFiDiBeachRoute: typeof WorkFiDiBeachRoute
   BadLikeDi90sWeekRoute: typeof BadLikeDi90sWeekRoute
   BadLikeDi90sCalendarRoute: typeof BadLikeDi90sCalendarRoute
+  BadLikeDi90sSaturdaysRoute: typeof BadLikeDi90sSaturdaysRoute
   CharlyBlackCompRoute: typeof CharlyBlackCompRoute
   CharlyBlackCompAdminRoute: typeof CharlyBlackCompAdminRoute
   CharlyBlackStreetTeamRoute: typeof CharlyBlackStreetTeamRoute
@@ -766,6 +792,7 @@ export interface RootRouteChildren {
   LunchKitchenRoute: typeof LunchKitchenRoute
   PitchSlugRoute: typeof PitchSlugRoute
   SingOvaSundaysCityRoute: typeof SingOvaSundaysCityRoute
+  BadLikeDi90sSaturdaysDateRoute: typeof BadLikeDi90sSaturdaysDateRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1015,6 +1042,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BadLikeDi90sCalendarRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/bad-like-di-90s_/saturdays': {
+      id: '/bad-like-di-90s_/saturdays'
+      path: '/bad-like-di-90s/saturdays'
+      fullPath: '/bad-like-di-90s/saturdays'
+      preLoaderRoute: typeof BadLikeDi90sSaturdaysRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/charly-black_/comp': {
       id: '/charly-black_/comp'
       path: '/charly-black/comp'
@@ -1162,6 +1196,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SingOvaSundaysCityRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/bad-like-di-90s_/saturdays_/$date': {
+      id: '/bad-like-di-90s_/saturdays_/$date'
+      path: '/bad-like-di-90s/saturdays/$date'
+      fullPath: '/bad-like-di-90s/saturdays/$date'
+      preLoaderRoute: typeof BadLikeDi90sSaturdaysDateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -1201,6 +1242,7 @@ const rootRouteChildren: RootRouteChildren = {
   WorkFiDiBeachRoute: WorkFiDiBeachRoute,
   BadLikeDi90sWeekRoute: BadLikeDi90sWeekRoute,
   BadLikeDi90sCalendarRoute: BadLikeDi90sCalendarRoute,
+  BadLikeDi90sSaturdaysRoute: BadLikeDi90sSaturdaysRoute,
   CharlyBlackCompRoute: CharlyBlackCompRoute,
   CharlyBlackCompAdminRoute: CharlyBlackCompAdminRoute,
   CharlyBlackStreetTeamRoute: CharlyBlackStreetTeamRoute,
@@ -1222,6 +1264,7 @@ const rootRouteChildren: RootRouteChildren = {
   LunchKitchenRoute: LunchKitchenRoute,
   PitchSlugRoute: PitchSlugRoute,
   SingOvaSundaysCityRoute: SingOvaSundaysCityRoute,
+  BadLikeDi90sSaturdaysDateRoute: BadLikeDi90sSaturdaysDateRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

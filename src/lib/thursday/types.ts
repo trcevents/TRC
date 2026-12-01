@@ -79,6 +79,18 @@ export type HolidayNight = {
   href: string;
 };
 
+/** A repeat rule, for calendar files, Google Calendar and schema.org data. */
+export type Repeat = {
+  /** iCalendar RRULE body, e.g. "FREQ=MONTHLY;BYDAY=4SA". */
+  rrule: string;
+  /** schema.org repeatFrequency, e.g. "P1W" or "P1M". */
+  frequency: string;
+  /** schema.org day URL, e.g. "https://schema.org/Saturday". */
+  byDay: string;
+  /** schema.org byMonthWeek, e.g. 4 for the fourth week. */
+  byMonthWeek?: number;
+};
+
 /**
  * The facts every weekly Thursday night has: what calendar files, Google
  * Calendar links and schema.org data are built from (calendar.ts).
@@ -112,6 +124,8 @@ export type WeeklyNight = {
     utcOffset: string;
     /** e.g. "5–9 PM". */
     timeLabel: string;
+    /** How the night repeats. Omit for every Thursday. */
+    repeat?: Repeat;
   };
   admission: string;
   holidays: readonly HolidayNight[];

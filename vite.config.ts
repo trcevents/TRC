@@ -6,6 +6,7 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { WEEKS as BL90_WEEKS } from "./src/lib/thursday/bad-like-di-90s-event";
+import { SATURDAYS as BL90_SATURDAYS } from "./src/lib/thursday/bad-like-di-90s-saturdays-event";
 import { SCHEDULE } from "./src/lib/thursday/schedule";
 
 export default defineConfig({
@@ -67,6 +68,9 @@ export default defineConfig({
       ...[...BL90_WEEKS.map((w) => w.date), "calendar"].map((key) => ({
         path: `/bad-like-di-90s/${key}`,
       })),
+      // Bad Like Di 90's Fourth Saturdays: the main page and every date.
+      { path: "/bad-like-di-90s/saturdays" },
+      ...BL90_SATURDAYS.map((s) => ({ path: `/bad-like-di-90s/saturdays/${s.date}` })),
     ],
   },
 });

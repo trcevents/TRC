@@ -1,6 +1,14 @@
 // Calendar links, structured data and labels for a weekly Thursday event.
 // Pure functions of the ThursdayEvent data, so every edition stays in sync.
-import type { ResponsiveImage, WeeklyNight } from "./types";
+import type { Repeat, ResponsiveImage, WeeklyNight } from "./types";
+
+const EVERY_THURSDAY: Repeat = {
+  rrule: "FREQ=WEEKLY;BYDAY=TH",
+  frequency: "P1W",
+  byDay: "https://schema.org/Thursday",
+};
+
+const repeatOf = (event: WeeklyNight) => event.schedule.repeat ?? EVERY_THURSDAY;
 
 const SITE_URL = "https://trcevent.com";
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -58,7 +66,7 @@ export function googleCalendarUrl(event: WeeklyNight): string {
     text: `${event.name.join(" ")} (${event.admission.toLowerCase()})`,
     dates: `${compact(s.startDate, s.startTime)}/${compact(endDateFor(s.startDate, s), s.endTime)}`,
     ctz: s.timeZone,
-    recur: "RRULE:FREQ=WEEKLY;BYDAY=TH",
+    recur: `RRULE:${repeatOf(event).rrule}`,
     location: `${event.venue.name}, ${venueLine(event)}`,
     details: `${event.description} ${pageUrl(event)}`,
   });
@@ -110,7 +118,7 @@ export function icsFile(event: WeeklyNight, generatedAt: Date = new Date()): str
     `DTSTAMP:${stamp}`,
     `DTSTART;TZID=${s.timeZone}:${compact(s.startDate, s.startTime)}`,
     `DTEND;TZID=${s.timeZone}:${compact(endDateFor(s.startDate, s), s.endTime)}`,
-    "RRULE:FREQ=WEEKLY;BYDAY=TH",
+    `RRULE:${repeatOf(event).rrule}`,
     ...(skipped.length
       ? [`EXDATE;TZID=${s.timeZone}:${skipped.map((d) => compact(d, s.startTime)).join(",")}`]
       : []),
@@ -165,8 +173,9 @@ export function eventJsonLd(event: WeeklyNight, flyer: ResponsiveImage) {
       endDate: `${endDateFor(s.startDate, s)}T${s.endTime}:00${s.utcOffset}`,
       eventSchedule: {
         "@type": "Schedule",
-        repeatFrequency: "P1W",
-        byDay: "https://schema.org/Thursday",
+        repeatFrequency: repeatOf(event).frequency,
+        byDay: repeatOf(event).byDay,
+        ...(repeatOf(event).byMonthWeek ? { byMonthWeek: repeatOf(event).byMonthWeek } : {}),
         startDate: s.startDate,
         startTime: `${s.startTime}:00`,
         endTime: `${s.endTime}:00`,
