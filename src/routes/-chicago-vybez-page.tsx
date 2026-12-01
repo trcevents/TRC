@@ -178,7 +178,7 @@ export function ChicagoVybezPage() {
     },
     organizer: {
       "@type": "Organization",
-      name: "Prestige Promotion, presented by TRC Events",
+      name: "Prestige Promotions, presented by TRC Events",
       url: SITE_URL,
     },
     offers: {
@@ -209,7 +209,7 @@ export function ChicagoVybezPage() {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/30" />
         <div className="relative mx-auto max-w-4xl px-4 py-12 text-center sm:px-6 sm:py-16">
-          <p className="eyebrow mb-2">Prestige Promotion presents</p>
+          <p className="eyebrow mb-2">Prestige Promotions presents</p>
           <h1 className="font-display text-5xl font-extrabold tracking-tight sm:text-7xl">
             Chicago Vybez
           </h1>
@@ -279,7 +279,7 @@ export function ChicagoVybezPage() {
             Bahamas, Cuba, the Dominican Republic, Guyana, Suriname, Antigua &amp; Barbuda, St.
             Kitts &amp; Nevis, St. Lucia, St. Vincent &amp; the Grenadines, Grenada, Dominica,
             Puerto Rico, and the U.S. and British Virgin Islands, all flying flags side by side.
-            Presented by Prestige Promotion, it's free admission every day: sound systems, good
+            Presented by Prestige Promotions, it's free admission every day: sound systems, good
             food, and fresh cuts, all in one spot.
           </p>
           <p className="mt-4 leading-relaxed text-muted-foreground">

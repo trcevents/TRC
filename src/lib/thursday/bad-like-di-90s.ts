@@ -20,7 +20,17 @@ const url = (name: string) => {
   return found;
 };
 
-export const BL90_LOGO = url("logo-640.webp");
+/**
+ * The "90's · Chicago's Hottest Dancehall Party" logo, black made transparent.
+ * Shown right under "Bad Like Di", so its alt text skips the "90's" the heading has.
+ */
+export const BL90_LOGO = {
+  src: url("logo-90s-720.webp"),
+  srcSet: `${url("logo-90s-360.webp")} 360w, ${url("logo-90s-720.webp")} 720w`,
+  width: 720,
+  height: 621,
+  alt: "Chicago's Hottest Dancehall Party",
+};
 
 // What the picture on each Meet & Greet flyer is (folder "artists"). Lady G's
 // flyer (May 6) has no picture yet.

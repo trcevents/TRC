@@ -126,13 +126,17 @@ function SaturdayView({ sat, isNext }: { sat: Bl90Saturday; isNext: boolean }) {
         <div className="wrap hero-grid">
           <div>
             <p className="label">{EVENT.presenter} presents · Fourth Saturday of every month</p>
-            <h1 id="sat-title">{NAME}</h1>
+            <h1 id="sat-title">
+              Bad Like Di <span className="sr-only">90's</span>
+            </h1>
             <img
               className="logo"
-              src={BL90_LOGO}
-              width={640}
-              height={213}
-              alt="Chicago's Hottest Dancehall Party"
+              src={BL90_LOGO.src}
+              srcSet={BL90_LOGO.srcSet}
+              sizes="16rem"
+              width={BL90_LOGO.width}
+              height={BL90_LOGO.height}
+              alt={BL90_LOGO.alt}
             />
             <div className="theme">
               <p className="label">Artist Meet &amp; Greet</p>

@@ -108,7 +108,7 @@ function ChristmasEve() {
 <li><a href="#main" aria-current="page">Christmas Eve</a></li><li><a href="/irie-jerk-and-juggling/winter-ball">New Year’s Eve</a></li></ul></nav></div>
 <div id="main">
 <section className="window" aria-labelledby="title"><div className="wrap entry">
-<div><p className="credit">Prestige Promotion presents</p>
+<div><p className="credit">Prestige Promotions presents</p>
 <div className="wordmark" role="img" aria-label="Irie Jerk and Juggling"><span className="small" aria-hidden="true">IRIE</span><span className="shared" aria-hidden="true">J</span><span aria-hidden="true">ERK &</span><span aria-hidden="true">UGGLING</span></div>
 <p className="edition">Dancehall & Jamaican cooking</p>
 <h1 id="title">Christmas Eve</h1>
@@ -133,7 +133,7 @@ function ChristmasEve() {
 </div></section>
 <section className="wrap next" id="nye" aria-labelledby="next"><p className="edition">Thursday, December 31, 2026 · $30 admission · Free champagne</p><h2 id="next">GQ Meets VOGUE Winter Ball</h2><p>Formalwear, red-carpet photography, and a Best Dressed runway at Irie Jerk. Ring in 2027.</p><a href="/irie-jerk-and-juggling/winter-ball">View the Winter Ball flyer</a></section>
 </div>
-<div className="credit-line"><div className="wrap">Presented by Prestige Promotion · <a href="/">TRC Events</a></div></div>
+<div className="credit-line"><div className="wrap">Presented by Prestige Promotions · <a href="/">TRC Events</a></div></div>
     </div>
   );
 }
@@ -203,7 +203,7 @@ function WinterBall() {
 <li><a href="#main" aria-current="page">New Year’s Eve</a></li></ul></nav></div>
 <div id="main">
 <section className="hero" aria-labelledby="title"><div className="wrap spread">
-<div className="lead"><p className="caps">Prestige Promotion presents · Irie Jerk & Juggling</p>
+<div className="lead"><p className="caps">Prestige Promotions presents · Irie Jerk & Juggling</p>
 <h1 id="title">GQ Meets VOGUE <span>Winter Ball</span></h1>
 <p className="dek">A red-carpet New Year’s Eve on 127th Street. Dress for the cameras. Stay for the runway and dance into 2027.</p>
 <div className="ticket"><time dateTime="2026-12-31">Thursday, December 31, 2026</time><strong>$30 admission</strong><strong>Free champagne</strong></div>
@@ -241,7 +241,7 @@ function WinterBall() {
 <article><h3>Ring in 2027</h3><p>After midnight, the floor opens into a full party. Catch a familiar dancehall hook and sing it back when the DJ turns it down.</p></article>
 </div></div></section>
 <section className="wrap dress" aria-labelledby="dress"><h2 id="dress">Strict formal attire</h2><p>Sharply tailored suits and avant-garde gowns. Choose a look you’d want photographed from the moment you step onto the carpet.</p></section>
-</div><div className="credit-line"><div className="wrap">Presented by Prestige Promotion · <a href="/">TRC Events</a></div></div>
+</div><div className="credit-line"><div className="wrap">Presented by Prestige Promotions · <a href="/">TRC Events</a></div></div>
     </div>
   );
 }

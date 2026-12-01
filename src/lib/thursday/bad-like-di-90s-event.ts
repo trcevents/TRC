@@ -14,7 +14,7 @@ import type { WeeklyNight } from "./types";
 export const BAD_LIKE_DI_90S: WeeklyNight = {
   slug: "bad-like-di-90s",
   name: ["Bad Like", "Di 90's"],
-  presenter: "TRC Events",
+  presenter: "Prestige Promotions",
   description:
     "Bad Like Di 90's is Chicago's hottest dancehall party: every Thursday, 9 PM to 1:30 AM, at Saint Patrick's Place in Dolton. Free entry, with dancehall, reggae, Afrobeats and amapiano.",
   venue: {

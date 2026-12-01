@@ -56,7 +56,7 @@ const CSS = `
 .bl90 .weeknav p strong{color:var(--fg)}
 .bl90 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(2rem,5vw,5rem);padding-block:clamp(2.2rem,6vw,5rem)}
 .bl90 h1{font-family:var(--font-display);font-weight:500;font-size:clamp(3rem,7vw,6rem);line-height:.95;letter-spacing:-.02em;margin:.2em 0 .25em}
-.bl90 .logo{display:block;width:min(100%,22rem);height:auto}
+.bl90 .logo{display:block;width:min(75%,18rem);height:auto;margin-top:-.2em}
 .bl90 .theme{margin-top:1.6rem;padding:1.1rem 1.25rem;border-left:3px solid var(--red);background:var(--surface)}
 .bl90 .theme .serif{font-size:clamp(1.9rem,3.5vw,2.6rem);line-height:1.05;margin-top:.3rem}
 .bl90 .theme .look{font-family:var(--font-display);font-style:italic;color:var(--tan);margin-top:.2rem}
@@ -259,13 +259,19 @@ function WeekView({ week, isThisWeek }: { week: Bl90Week; isThisWeek: boolean })
         <div className="wrap hero-grid">
           <div>
             <p className="label">{EVENT.presenter} presents · Every Thursday</p>
-            <h1 id="bl90-title">{NAME}</h1>
+            {/* The logo's big "90's" finishes the name on screen; the hidden text
+                keeps the full name for screen readers and search engines. */}
+            <h1 id="bl90-title">
+              Bad Like Di <span className="sr-only">90's</span>
+            </h1>
             <img
               className="logo"
-              src={BL90_LOGO}
-              width={640}
-              height={213}
-              alt="Chicago's Hottest Dancehall Party"
+              src={BL90_LOGO.src}
+              srcSet={BL90_LOGO.srcSet}
+              sizes="16rem"
+              width={BL90_LOGO.width}
+              height={BL90_LOGO.height}
+              alt={BL90_LOGO.alt}
             />
 
             <div className="theme">

@@ -11,7 +11,7 @@ import type { ThursdayEvent } from "./types";
 export const IRIE_JERK_JUGGLING: ThursdayEvent = {
   slug: "irie-jerk-and-juggling",
   name: ["Irie Jerk", "& Juggling"],
-  presenter: "Prestige Promotion",
+  presenter: "Prestige Promotions",
   description:
     "Irie Jerk & Juggling is a Thursday evening dancehall party in Calumet Park. Jamaican cooking, familiar hooks, and free admission from 5 to 9 PM.",
   venue: {
