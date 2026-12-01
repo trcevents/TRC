@@ -91,7 +91,7 @@ export const WEEKS: readonly Bl90Week[] = [
   gear("2027-06-10", "Ralph Lauren", "Crest & Cable"),
   gear("2027-06-17", "Pelle Pelle", "Leather in Plum"),
   gear("2027-06-24", "Versace", "Silk at Midnight"),
-  guest("2027-07-01", "Sister Carol"),
+  guest("2027-07-01", "Sister Nancy"),
   gear("2027-07-08", "FUBU", "White on White"),
   gear("2027-07-15", "Cross Colours", "Primary Colors"),
   gear("2027-07-22", "Avirex", "The Flight Patch"),

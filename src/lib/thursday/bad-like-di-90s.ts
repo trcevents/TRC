@@ -22,13 +22,18 @@ const url = (name: string) => {
 
 export const BL90_LOGO = url("logo-640.webp");
 
+// What the picture on each Meet & Greet flyer is (folder "artists"). Lady G's
+// flyer (May 6) has no picture yet.
+const ARCHIVAL = new Set(["2027-01-07", "2027-03-04"]);
+const NO_PICTURE = new Set(["2027-05-06"]);
+
 function flyerAlt(w: Bl90Week): string {
-  if (w.date === "2027-01-07" || w.date === "2027-02-04" || w.date === "2027-03-04") {
-    return `Bad Like Di 90's flyer: Meet & Greet with ${w.name}, proposed guest, booking pending. Archival photograph of Tanya Stephens, Spragga Benz and Lady Saw.`;
+  if (w.kind === "gear") return `Bad Like Di 90's flyer: Remember Di Gear? ${weekTitle(w)}.`;
+  const base = `Bad Like Di 90's flyer: Meet & Greet with ${w.name}, proposed guest, booking pending.`;
+  if (ARCHIVAL.has(w.date)) {
+    return `${base} Archival photograph of Tanya Stephens, Spragga Benz and Lady Saw.`;
   }
-  return w.kind === "guest"
-    ? `Bad Like Di 90's flyer: Meet & Greet with ${w.name}, proposed guest, booking pending.`
-    : `Bad Like Di 90's flyer: Remember Di Gear? ${weekTitle(w)}.`;
+  return NO_PICTURE.has(w.date) ? base : `${base} ${w.name} record artwork.`;
 }
 
 export function bl90Flyer(w: Bl90Week, sizes = "(max-width: 760px) 92vw, 36rem"): ResponsiveImage {
