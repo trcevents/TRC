@@ -22,16 +22,16 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bad-like-di-90s/saturdays-thursdays@trcevent.com
-DTSTAMP:20261201T025238Z
+DTSTAMP:20261201T034317Z
 DTSTART;TZID=America/Chicago:20270123T210000
 DTEND;TZID=America/Chicago:20270124T013000
 RRULE:FREQ=MONTHLY;BYDAY=4SA
-SUMMARY:Bad Like Di 90's Fourth Saturdays (free entry)
+SUMMARY:Bad Like Di 90's Artist Meet & Greet (free entry)
 LOCATION:Saint Patrick's Place\, 15022 Lincoln Ave\, Dolton\, IL 60419
-DESCRIPTION:Bad Like Di 90's Fourth Saturdays: an artist Meet & Greet on th
- e fourth Saturday of every month\, 9 PM to 1:30 AM at Saint Patrick's Plac
- e in Dolton. Free entry\, with dancehall\, reggae\, Afrobeats and amapiano
- .
+DESCRIPTION:Bad Like Di 90's Artist Meet & Greet: meet a 90s dancehall arti
+ st in person on the fourth Saturday of every month\, 9 PM to 1:30 AM at Sa
+ int Patrick's Place in Dolton. Free entry\, with dancehall\, reggae\, Afro
+ beats and amapiano.
 URL:https://trcevent.com/bad-like-di-90s/saturdays/
 END:VEVENT
 END:VCALENDAR

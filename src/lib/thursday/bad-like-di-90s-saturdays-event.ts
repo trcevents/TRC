@@ -12,10 +12,10 @@ import type { WeeklyNight } from "./types";
 
 export const BL90_SATURDAYS: WeeklyNight = {
   slug: "bad-like-di-90s/saturdays",
-  name: ["Bad Like Di 90's", "Fourth Saturdays"],
+  name: ["Bad Like Di 90's", "Artist Meet & Greet"],
   presenter: "Prestige Promotions",
   description:
-    "Bad Like Di 90's Fourth Saturdays: an artist Meet & Greet on the fourth Saturday of every month, 9 PM to 1:30 AM at Saint Patrick's Place in Dolton. Free entry, with dancehall, reggae, Afrobeats and amapiano.",
+    "Bad Like Di 90's Artist Meet & Greet: meet a 90s dancehall artist in person on the fourth Saturday of every month, 9 PM to 1:30 AM at Saint Patrick's Place in Dolton. Free entry, with dancehall, reggae, Afrobeats and amapiano.",
   // Same venue as the Thursdays (bad-like-di-90s-event.ts). Written out, not
   // imported, so Node can run scripts/thursday-ics.ts without a bundler.
   venue: {

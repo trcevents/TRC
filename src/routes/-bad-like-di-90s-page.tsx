@@ -408,10 +408,10 @@ function WeekView({ week, isThisWeek }: { week: Bl90Week; isThisWeek: boolean })
         <div className="wrap head">
           <div>
             <p className="label">Once a month</p>
-            <h2 id="bl90-saturdays">Fourth Saturdays</h2>
+            <h2 id="bl90-saturdays">Fourth Saturdays: Artist Meet &amp; Greet</h2>
             <p className="muted" style={{ marginTop: ".6rem", maxWidth: "52ch" }}>
-              An artist Meet &amp; Greet on the fourth Saturday of every month, same place, same
-              hours, free entry.
+              Meet a 90s dancehall artist in person on the fourth Saturday of every month. Same
+              place, same hours, free entry.
             </p>
           </div>
           <a className="btn ghost" href="/bad-like-di-90s/saturdays">

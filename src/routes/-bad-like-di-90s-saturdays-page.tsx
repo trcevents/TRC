@@ -27,13 +27,29 @@ const NAME = "Bad Like Di 90's";
 
 const shortDate = (iso: string) => longDate(iso).replace(/^Saturday, /, "");
 
+// The Meet & Greet is the point of the Saturdays, so it leads: a banner in the
+// flyer's accent colour under the month bar, and the artist's name as the
+// biggest line in the hero. "Booking pending" stays next to the name.
+const MG_CSS = `
+.bl90 .mg-banner{background:var(--red);color:oklch(0.16 0.014 10);text-align:center;padding:.85rem 1rem}
+.bl90 .mg-banner p{font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:clamp(.8rem,1.6vw,1rem)}
+.bl90 .mg-banner p span{font-weight:600;letter-spacing:.04em;text-transform:none;opacity:.85}
+.bl90 .mg{margin-top:1.4rem;padding:1.3rem 1.4rem 1.4rem;border:2px solid var(--red);background:var(--surface)}
+.bl90 .mg .tag{display:inline-block;padding:.3rem .7rem;background:var(--red);color:oklch(0.16 0.014 10);font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.bl90 .mg .meet{margin-top:.8rem;font-family:var(--font-display);font-size:clamp(1.1rem,2vw,1.4rem);color:var(--tan)}
+.bl90 .mg .who{font-family:var(--font-display);font-weight:600;font-size:clamp(2.6rem,6vw,4.4rem);line-height:1;letter-spacing:-.02em}
+.bl90 .mg .in-person{margin-top:.7rem;font-weight:700}
+.bl90 .mg .pending{margin-top:.35rem;font-size:.9rem;color:var(--muted)}
+.bl90 .grid52 .mg-label{color:var(--red)}
+`;
+
 export const bl90SaturdaysLoader = () => ({ loadedAt: new Date().toISOString() });
 
 export function bl90SaturdaysHead(loadedAt?: string) {
   const s = findBl90Saturday(currentBl90Saturday(loadedAt ? new Date(loadedAt) : new Date()))!;
   return bl90Head({
-    title: `${NAME} Fourth Saturdays | Artist Meet & Greet | TRC Events`,
-    shareTitle: `${NAME} Fourth Saturdays · Artist Meet & Greet · Free entry`,
+    title: `Artist Meet & Greet: Meet ${s.name} in Person | ${NAME} Saturdays | TRC Events`,
+    shareTitle: `Artist Meet & Greet: meet ${s.name} in person · ${NAME} · Free entry`,
     description: EVENT.description,
     url: PAGE_URL,
     image: saturdayShareImage(s.date),
@@ -45,8 +61,8 @@ export function bl90SaturdayHead(date: string) {
   const s = findBl90Saturday(date);
   if (!s) return {};
   return bl90Head({
-    title: `${NAME}: Artist Meet & Greet with ${s.name}, ${longDate(date)} | TRC Events`,
-    shareTitle: `${NAME} · Meet & Greet: ${s.name} · ${longDate(date)}`,
+    title: `Artist Meet & Greet: Meet ${s.name} in Person, ${longDate(date)} | ${NAME} | TRC Events`,
+    shareTitle: `Artist Meet & Greet: meet ${s.name} in person · ${NAME} · ${longDate(date)}`,
     description: `Artist Meet & Greet with ${s.name} (proposed guest, booking pending). ${EVENT.description}`,
     url: `${PAGE_URL}${date}/`,
     image: saturdayShareImage(date),
@@ -109,6 +125,7 @@ function SaturdayView({ sat, isNext }: { sat: Bl90Saturday; isNext: boolean }) {
   return (
     <div className="bl90" style={{ "--red": sat.accent } as CSSProperties}>
       <Bl90Styles />
+      <style>{MG_CSS}</style>
       <nav className="weeknav" aria-label="Saturdays">
         <SatLink date={neighbourSaturday(sat.date, -1)}>
           ← Last<span> month</span>
@@ -121,6 +138,14 @@ function SaturdayView({ sat, isNext }: { sat: Bl90Saturday; isNext: boolean }) {
           Next<span> month</span> →
         </SatLink>
       </nav>
+      <div className="mg-banner">
+        <p>
+          ★ Artist Meet &amp; Greet ★{" "}
+          <span>
+            Meet {sat.name} in person at {v.name}
+          </span>
+        </p>
+      </div>
 
       <section aria-labelledby="sat-title">
         <div className="wrap hero-grid">
@@ -138,9 +163,13 @@ function SaturdayView({ sat, isNext }: { sat: Bl90Saturday; isNext: boolean }) {
               height={BL90_LOGO.height}
               alt={BL90_LOGO.alt}
             />
-            <div className="theme">
-              <p className="label">Artist Meet &amp; Greet</p>
-              <p className="serif">{sat.name}</p>
+            <div className="mg">
+              <p className="tag">★ Artist Meet &amp; Greet</p>
+              <p className="meet">Meet the artist in person</p>
+              <p className="who">{sat.name}</p>
+              <p className="in-person">
+                Live in the venue: {v.name}, {longDate(sat.date)}
+              </p>
               <p className="pending">Proposed guest · Booking pending</p>
             </div>
             <p className="facts">
@@ -189,7 +218,7 @@ function SaturdayView({ sat, isNext }: { sat: Bl90Saturday; isNext: boolean }) {
       <section className="band alt" aria-labelledby="sat-all">
         <div className="wrap">
           <div className="head">
-            <h2 id="sat-all">All 12 Saturdays of 2027</h2>
+            <h2 id="sat-all">All 12 Meet &amp; Greets of 2027</h2>
             <a className="textlink" href={EVENT.icsHref}>
               Add them all to your calendar →
             </a>
@@ -212,6 +241,7 @@ function SaturdayView({ sat, isNext }: { sat: Bl90Saturday; isNext: boolean }) {
                   />
                   <p className="label when">
                     <time dateTime={s.date}>{shortDate(s.date)}</time>
+                    <span className="mg-label"> · Meet &amp; Greet</span>
                   </p>
                   <p className="serif">{s.name}</p>
                 </a>
