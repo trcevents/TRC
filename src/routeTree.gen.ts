@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as BadLikeDi90sRouteImport } from './routes/bad-like-di-90s'
 import { Route as BobMarleyLiveForeverRouteImport } from './routes/bob-marley-live-forever'
 import { Route as CharlyBlackRouteImport } from './routes/charly-black'
 import { Route as ChicagoVybezRouteImport } from './routes/chicago-vybez'
@@ -41,6 +42,8 @@ import { Route as StCatherineLinkupRouteImport } from './routes/st-catherine-lin
 import { Route as TechRiderRouteImport } from './routes/tech-rider'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as WorkFiDiBeachRouteImport } from './routes/work-fi-di-beach'
+import { Route as BadLikeDi90sWeekRouteImport } from './routes/bad-like-di-90s_.$week'
+import { Route as BadLikeDi90sCalendarRouteImport } from './routes/bad-like-di-90s_.calendar'
 import { Route as CharlyBlackCompRouteImport } from './routes/charly-black_.comp'
 import { Route as CharlyBlackCompAdminRouteImport } from './routes/charly-black_.comp-admin'
 import { Route as CharlyBlackStreetTeamRouteImport } from './routes/charly-black_.street-team'
@@ -71,6 +74,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BadLikeDi90sRoute = BadLikeDi90sRouteImport.update({
+  id: '/bad-like-di-90s',
+  path: '/bad-like-di-90s',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BobMarleyLiveForeverRoute = BobMarleyLiveForeverRouteImport.update({
@@ -225,6 +233,16 @@ const WorkFiDiBeachRoute = WorkFiDiBeachRouteImport.update({
   path: '/work-fi-di-beach',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BadLikeDi90sWeekRoute = BadLikeDi90sWeekRouteImport.update({
+  id: '/bad-like-di-90s_/$week',
+  path: '/bad-like-di-90s/$week',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BadLikeDi90sCalendarRoute = BadLikeDi90sCalendarRouteImport.update({
+  id: '/bad-like-di-90s_/calendar',
+  path: '/bad-like-di-90s/calendar',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CharlyBlackCompRoute = CharlyBlackCompRouteImport.update({
   id: '/charly-black_/comp',
   path: '/charly-black/comp',
@@ -342,6 +360,7 @@ const SingOvaSundaysCityRoute = SingOvaSundaysCityRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/bad-like-di-90s': typeof BadLikeDi90sRoute
   '/bob-marley-live-forever': typeof BobMarleyLiveForeverRoute
   '/charly-black': typeof CharlyBlackRoute
   '/chicago-vybez': typeof ChicagoVybezRoute
@@ -372,6 +391,8 @@ export interface FileRoutesByFullPath {
   '/tech-rider': typeof TechRiderRoute
   '/terms': typeof TermsRoute
   '/work-fi-di-beach': typeof WorkFiDiBeachRoute
+  '/bad-like-di-90s/$week': typeof BadLikeDi90sWeekRoute
+  '/bad-like-di-90s/calendar': typeof BadLikeDi90sCalendarRoute
   '/charly-black/comp': typeof CharlyBlackCompRoute
   '/charly-black/comp-admin': typeof CharlyBlackCompAdminRoute
   '/charly-black/street-team': typeof CharlyBlackStreetTeamRoute
@@ -397,6 +418,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/bad-like-di-90s': typeof BadLikeDi90sRoute
   '/bob-marley-live-forever': typeof BobMarleyLiveForeverRoute
   '/charly-black': typeof CharlyBlackRoute
   '/chicago-vybez': typeof ChicagoVybezRoute
@@ -427,6 +449,8 @@ export interface FileRoutesByTo {
   '/tech-rider': typeof TechRiderRoute
   '/terms': typeof TermsRoute
   '/work-fi-di-beach': typeof WorkFiDiBeachRoute
+  '/bad-like-di-90s/$week': typeof BadLikeDi90sWeekRoute
+  '/bad-like-di-90s/calendar': typeof BadLikeDi90sCalendarRoute
   '/charly-black/comp': typeof CharlyBlackCompRoute
   '/charly-black/comp-admin': typeof CharlyBlackCompAdminRoute
   '/charly-black/street-team': typeof CharlyBlackStreetTeamRoute
@@ -453,6 +477,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/bad-like-di-90s': typeof BadLikeDi90sRoute
   '/bob-marley-live-forever': typeof BobMarleyLiveForeverRoute
   '/charly-black': typeof CharlyBlackRoute
   '/chicago-vybez': typeof ChicagoVybezRoute
@@ -483,6 +508,8 @@ export interface FileRoutesById {
   '/tech-rider': typeof TechRiderRoute
   '/terms': typeof TermsRoute
   '/work-fi-di-beach': typeof WorkFiDiBeachRoute
+  '/bad-like-di-90s_/$week': typeof BadLikeDi90sWeekRoute
+  '/bad-like-di-90s_/calendar': typeof BadLikeDi90sCalendarRoute
   '/charly-black_/comp': typeof CharlyBlackCompRoute
   '/charly-black_/comp-admin': typeof CharlyBlackCompAdminRoute
   '/charly-black_/street-team': typeof CharlyBlackStreetTeamRoute
@@ -510,6 +537,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/bad-like-di-90s'
     | '/bob-marley-live-forever'
     | '/charly-black'
     | '/chicago-vybez'
@@ -540,6 +568,8 @@ export interface FileRouteTypes {
     | '/tech-rider'
     | '/terms'
     | '/work-fi-di-beach'
+    | '/bad-like-di-90s/$week'
+    | '/bad-like-di-90s/calendar'
     | '/charly-black/comp'
     | '/charly-black/comp-admin'
     | '/charly-black/street-team'
@@ -565,6 +595,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/bad-like-di-90s'
     | '/bob-marley-live-forever'
     | '/charly-black'
     | '/chicago-vybez'
@@ -595,6 +626,8 @@ export interface FileRouteTypes {
     | '/tech-rider'
     | '/terms'
     | '/work-fi-di-beach'
+    | '/bad-like-di-90s/$week'
+    | '/bad-like-di-90s/calendar'
     | '/charly-black/comp'
     | '/charly-black/comp-admin'
     | '/charly-black/street-team'
@@ -620,6 +653,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/bad-like-di-90s'
     | '/bob-marley-live-forever'
     | '/charly-black'
     | '/chicago-vybez'
@@ -650,6 +684,8 @@ export interface FileRouteTypes {
     | '/tech-rider'
     | '/terms'
     | '/work-fi-di-beach'
+    | '/bad-like-di-90s_/$week'
+    | '/bad-like-di-90s_/calendar'
     | '/charly-black_/comp'
     | '/charly-black_/comp-admin'
     | '/charly-black_/street-team'
@@ -676,6 +712,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  BadLikeDi90sRoute: typeof BadLikeDi90sRoute
   BobMarleyLiveForeverRoute: typeof BobMarleyLiveForeverRoute
   CharlyBlackRoute: typeof CharlyBlackRoute
   ChicagoVybezRoute: typeof ChicagoVybezRoute
@@ -706,6 +743,8 @@ export interface RootRouteChildren {
   TechRiderRoute: typeof TechRiderRoute
   TermsRoute: typeof TermsRoute
   WorkFiDiBeachRoute: typeof WorkFiDiBeachRoute
+  BadLikeDi90sWeekRoute: typeof BadLikeDi90sWeekRoute
+  BadLikeDi90sCalendarRoute: typeof BadLikeDi90sCalendarRoute
   CharlyBlackCompRoute: typeof CharlyBlackCompRoute
   CharlyBlackCompAdminRoute: typeof CharlyBlackCompAdminRoute
   CharlyBlackStreetTeamRoute: typeof CharlyBlackStreetTeamRoute
@@ -743,6 +782,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bad-like-di-90s': {
+      id: '/bad-like-di-90s'
+      path: '/bad-like-di-90s'
+      fullPath: '/bad-like-di-90s'
+      preLoaderRoute: typeof BadLikeDi90sRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/bob-marley-live-forever': {
@@ -955,6 +1001,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkFiDiBeachRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/bad-like-di-90s_/$week': {
+      id: '/bad-like-di-90s_/$week'
+      path: '/bad-like-di-90s/$week'
+      fullPath: '/bad-like-di-90s/$week'
+      preLoaderRoute: typeof BadLikeDi90sWeekRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bad-like-di-90s_/calendar': {
+      id: '/bad-like-di-90s_/calendar'
+      path: '/bad-like-di-90s/calendar'
+      fullPath: '/bad-like-di-90s/calendar'
+      preLoaderRoute: typeof BadLikeDi90sCalendarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/charly-black_/comp': {
       id: '/charly-black_/comp'
       path: '/charly-black/comp'
@@ -1108,6 +1168,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  BadLikeDi90sRoute: BadLikeDi90sRoute,
   BobMarleyLiveForeverRoute: BobMarleyLiveForeverRoute,
   CharlyBlackRoute: CharlyBlackRoute,
   ChicagoVybezRoute: ChicagoVybezRoute,
@@ -1138,6 +1199,8 @@ const rootRouteChildren: RootRouteChildren = {
   TechRiderRoute: TechRiderRoute,
   TermsRoute: TermsRoute,
   WorkFiDiBeachRoute: WorkFiDiBeachRoute,
+  BadLikeDi90sWeekRoute: BadLikeDi90sWeekRoute,
+  BadLikeDi90sCalendarRoute: BadLikeDi90sCalendarRoute,
   CharlyBlackCompRoute: CharlyBlackCompRoute,
   CharlyBlackCompAdminRoute: CharlyBlackCompAdminRoute,
   CharlyBlackStreetTeamRoute: CharlyBlackStreetTeamRoute,

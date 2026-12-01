@@ -5,6 +5,7 @@
 //     error logger plugins, and sandbox detection (port/host/strictPort).
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import { WEEKS as BL90_WEEKS } from "./src/lib/thursday/bad-like-di-90s-event";
 import { SCHEDULE } from "./src/lib/thursday/schedule";
 
 export default defineConfig({
@@ -62,6 +63,10 @@ export default defineConfig({
       ...[...new Set(SCHEDULE.map(([, key]) => key)), "calendar", "christmas-eve", "winter-ball"].map(
         (key) => ({ path: `/irie-jerk-and-juggling/${key}` }),
       ),
+      // Bad Like Di 90's: every week's own page and the 52-week calendar.
+      ...[...BL90_WEEKS.map((w) => w.date), "calendar"].map((key) => ({
+        path: `/bad-like-di-90s/${key}`,
+      })),
     ],
   },
 });

@@ -79,7 +79,11 @@ export type HolidayNight = {
   href: string;
 };
 
-export type ThursdayEvent = {
+/**
+ * The facts every weekly Thursday night has: what calendar files, Google
+ * Calendar links and schema.org data are built from (calendar.ts).
+ */
+export type WeeklyNight = {
   /** Page path segment, e.g. "irie-jerk-and-juggling". */
   slug: string;
   name: TwoLineHeading;
@@ -94,13 +98,13 @@ export type ThursdayEvent = {
     region: string;
     postalCode: string;
     mapsUrl: string;
-    /** Venue phone: shown as text, dialled via the tel: number (E.164). */
-    phone: { display: string; tel: string };
+    /** Venue phone: shown as text, dialled via the tel: number (E.164). Omit if unknown. */
+    phone?: { display: string; tel: string };
   };
   schedule: {
     /** First night, ISO date. */
     startDate: string;
-    /** 24h local times, "HH:MM". */
+    /** 24h local times, "HH:MM". An end time earlier than the start means after midnight. */
     startTime: string;
     endTime: string;
     timeZone: string;
@@ -110,16 +114,21 @@ export type ThursdayEvent = {
     timeLabel: string;
   };
   admission: string;
-  takeout: {
-    heading: TwoLineHeading;
-    offer: string;
-    items: string;
-    pickup: string;
-  };
   holidays: readonly HolidayNight[];
   allEventsHref: string;
   /** Static .ics file in public/ (weekly recurring event). */
   icsHref: string;
   /** Absolute share image URL. */
   ogImage: string;
+};
+
+/** A night built on the Thursday-edition template (ThursdayEdition.tsx). */
+export type ThursdayEvent = WeeklyNight & {
+  venue: WeeklyNight["venue"] & { phone: { display: string; tel: string } };
+  takeout: {
+    heading: TwoLineHeading;
+    offer: string;
+    items: string;
+    pickup: string;
+  };
 };

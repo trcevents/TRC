@@ -1,22 +1,22 @@
 // Calendar links, structured data and labels for a weekly Thursday event.
 // Pure functions of the ThursdayEvent data, so every edition stays in sync.
-import type { ResponsiveImage, ThursdayEvent } from "./types";
+import type { ResponsiveImage, WeeklyNight } from "./types";
 
 const SITE_URL = "https://trcevent.com";
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-export function pageUrl(event: ThursdayEvent): string {
+export function pageUrl(event: WeeklyNight): string {
   // Trailing slash: GitHub Pages serves each page at /slug/ and redirects /slug there.
   return `${SITE_URL}/${event.slug}/`;
 }
 
 /** "Every Thursday from Dec 3": stays true after launch, unlike "Starts Dec 3". */
-export function startsLabel(event: ThursdayEvent): string {
+export function startsLabel(event: WeeklyNight): string {
   const [, m, d] = event.schedule.startDate.split("-").map(Number);
   return `Every Thursday from ${MONTHS[m - 1]} ${d}`;
 }
 
-export function venueLine(event: ThursdayEvent): string {
+export function venueLine(event: WeeklyNight): string {
   const v = event.venue;
   return `${v.street}, ${v.city}, ${v.region} ${v.postalCode}`;
 }
@@ -44,13 +44,19 @@ export function responsiveImage(opts: {
 const compact = (date: string, time: string) =>
   `${date.replace(/-/g, "")}T${time.replace(":", "")}00`;
 
+/** The date a night ends: the next day when it runs past midnight (end time before start). */
+export function endDateFor(date: string, schedule: WeeklyNight["schedule"]): string {
+  if (schedule.endTime > schedule.startTime) return date;
+  return new Date(Date.parse(`${date}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
+}
+
 /** Google Calendar "add event" link for the weekly series. */
-export function googleCalendarUrl(event: ThursdayEvent): string {
+export function googleCalendarUrl(event: WeeklyNight): string {
   const s = event.schedule;
   const params = new URLSearchParams({
     action: "TEMPLATE",
     text: `${event.name.join(" ")} (${event.admission.toLowerCase()})`,
-    dates: `${compact(s.startDate, s.startTime)}/${compact(s.startDate, s.endTime)}`,
+    dates: `${compact(s.startDate, s.startTime)}/${compact(endDateFor(s.startDate, s), s.endTime)}`,
     ctz: s.timeZone,
     recur: "RRULE:FREQ=WEEKLY;BYDAY=TH",
     location: `${event.venue.name}, ${venueLine(event)}`,
@@ -60,7 +66,7 @@ export function googleCalendarUrl(event: ThursdayEvent): string {
 }
 
 /** ISO dates of holiday nights that replace the regular weekly night. */
-export function skippedDates(event: ThursdayEvent): string[] {
+export function skippedDates(event: WeeklyNight): string[] {
   return event.holidays.filter((h) => h.replacesWeekly).map((h) => h.date);
 }
 
@@ -68,7 +74,7 @@ export function skippedDates(event: ThursdayEvent): string[] {
  * The .ics file body for the weekly series (written to public/ by a script).
  * `generatedAt` becomes DTSTAMP, which must be when the file was made, not a future date.
  */
-export function icsFile(event: ThursdayEvent, generatedAt: Date = new Date()): string {
+export function icsFile(event: WeeklyNight, generatedAt: Date = new Date()): string {
   const s = event.schedule;
   const stamp = generatedAt
     .toISOString()
@@ -103,7 +109,7 @@ export function icsFile(event: ThursdayEvent, generatedAt: Date = new Date()): s
     `UID:${event.slug}-thursdays@trcevent.com`,
     `DTSTAMP:${stamp}`,
     `DTSTART;TZID=${s.timeZone}:${compact(s.startDate, s.startTime)}`,
-    `DTEND;TZID=${s.timeZone}:${compact(s.startDate, s.endTime)}`,
+    `DTEND;TZID=${s.timeZone}:${compact(endDateFor(s.startDate, s), s.endTime)}`,
     "RRULE:FREQ=WEEKLY;BYDAY=TH",
     ...(skipped.length
       ? [`EXDATE;TZID=${s.timeZone}:${skipped.map((d) => compact(d, s.startTime)).join(",")}`]
@@ -129,7 +135,7 @@ function foldIcsLine(line: string): string {
 }
 
 /** schema.org Event data: the weekly series plus each holiday night. */
-export function eventJsonLd(event: ThursdayEvent, flyer: ResponsiveImage) {
+export function eventJsonLd(event: WeeklyNight, flyer: ResponsiveImage) {
   const s = event.schedule;
   const place = {
     "@type": "Place",
@@ -142,7 +148,7 @@ export function eventJsonLd(event: ThursdayEvent, flyer: ResponsiveImage) {
       postalCode: event.venue.postalCode,
       addressCountry: "US",
     },
-    telephone: event.venue.phone.tel,
+    ...(event.venue.phone ? { telephone: event.venue.phone.tel } : {}),
   };
   const organizer = { "@type": "Organization", name: event.presenter };
   const name = event.name.join(" ");
@@ -156,7 +162,7 @@ export function eventJsonLd(event: ThursdayEvent, flyer: ResponsiveImage) {
       url: pageUrl(event),
       image: [event.ogImage, flyerUrl],
       startDate: `${s.startDate}T${s.startTime}:00${s.utcOffset}`,
-      endDate: `${s.startDate}T${s.endTime}:00${s.utcOffset}`,
+      endDate: `${endDateFor(s.startDate, s)}T${s.endTime}:00${s.utcOffset}`,
       eventSchedule: {
         "@type": "Schedule",
         repeatFrequency: "P1W",

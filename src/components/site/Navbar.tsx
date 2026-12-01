@@ -26,6 +26,7 @@ const NAV_LINKS: NavLink[] = [
     label: "Jerk & Juggling Thursdays",
     match: ["/irie-jerk-and-juggling"],
   },
+  { to: "/bad-like-di-90s", label: "Bad Like Di 90's", match: ["/bad-like-di-90s"] },
   { to: "/friday-lime", label: "Friday Lime", match: ["/friday-lime"] },
   { to: "/sing-ova-sundays/chicago", label: "Sing Ova Sundays", match: ["/sing-ova"] },
   { to: "/lunch", label: "The Lunch", match: ["/lunch"] },

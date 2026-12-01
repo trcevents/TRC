@@ -16,6 +16,11 @@ structure.
 | `ThursdayEdition.tsx` | The layout and its CSS. Theme variables are documented at the top. |
 | `WeeklyEdition.tsx` | This week's page and each edition's own page |
 
+Second night: Bad Like Di 90's (`bad-like-di-90s-event.ts`, `bad-like-di-90s.ts`,
+routes in `src/routes/-bad-like-di-90s-page.tsx`). It has one flyer per 2027
+Thursday instead of editions, so it uses its own page layout but shares the
+`WeeklyNight` facts type and the calendar helpers in `calendar.ts`.
+
 Live example: Irie Jerk & Juggling (`irie-jerk-juggling-event.ts`,
 `irie-jerk-juggling.ts`, routes in `src/routes/-irie-jerk-juggling-page.tsx`).
 The main page shows the city scheduled for the current Thursday. The deploy
