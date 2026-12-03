@@ -18,7 +18,6 @@ const SITE_URL = "https://trcevent.com";
 // only see the prerendered head). Keep in sync when a row is added or renamed.
 const ACTIVITY_SEO: Record<string, { name: string; day: string; blurb: string }> = {
   "sunday-sessions": { name: "Sunday Sessions", day: "Sundays", blurb: "Family dinner and open mic." },
-  "sing-ova-sundays": { name: "Riddim & Blues Sundays", day: "Sundays", blurb: "We play the R&B original, then drop the reggae version of the same song. 29 Sundays, Feb. 21 to Sep. 5, 2027." },
   "soul-sundays": { name: "Soul Sundays", day: "Sundays", blurb: "A once-a-month Sunday upgrade with a live soul vocalist and band." },
   "nu2u-radio-sessions": { name: "NU2U Radio Sessions", day: "Mondays", blurb: "A daytime world-music, DJ-curated listening lounge." },
   "nu2u-radio-live": { name: "NU2U Radio Live", day: "Mondays", blurb: "A DJ-led world-music night." },

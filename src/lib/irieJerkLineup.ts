@@ -31,6 +31,8 @@ export type IrieJerkLineupRow = {
 // Retired from the lineup (Karaoke Thursdays is gone; Thursdays are Irie Jerk &
 // Juggling. Dancehall 101 is archived).
 const REMOVED_SLUGS = [
+  // Riddim & Blues Sundays replaced it and is at Privilege, not Irie Jerk.
+  "sing-ova-sundays",
   "karaoke-thursdays",
   "karaoke-after-dark",
   "dancehall101",
@@ -67,18 +69,6 @@ const LINEUP_COLUMNS =
 // Owner's Sunday details (2026-11-28), applied over the table. Soul Sundays'
 // price is deliberately never shown.
 function withOwnerDetails(row: IrieJerkLineupRow): IrieJerkLineupRow {
-  if (row.slug === "sing-ova-sundays") {
-    // Riddim & Blues replaced Sing Ova on this row (2026-12-02).
-    return {
-      ...row,
-      name: "Riddim & Blues Sundays",
-      description:
-        "We play the R&B original, then drop the reggae version of the same song. 29 Sundays, Feb. 21 to Sep. 5, 2027.",
-      time_window: "4:00p–11:00p",
-      cover_label: SUNDAY_COVER,
-      detail_path: "/riddim-and-blues",
-    };
-  }
   if (row.slug === "soul-sundays") {
     return { ...row, cover_charge: null, cover_label: SUNDAY_COVER };
   }

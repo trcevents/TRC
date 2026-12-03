@@ -1,7 +1,8 @@
 // Shared by src/routes/riddim-and-blues.tsx. The "-" prefix excludes this file
 // from route generation (src/routes/README.md).
 //
-// Riddim & Blues Sundays: 29 Sundays at Irie Jerk, Feb 21 to Sep 5, 2027. It
+// Riddim & Blues Sundays: 29 Sundays at Privilege Restaurant & Bar, Feb 21 to
+// Sep 5, 2027. Each Sunday's page takes its flyer's photo, title style and accent. It
 // replaced Sing Ova Sundays (archived). The concepts live in
 // src/lib/riddim-and-blues.ts.
 //
@@ -17,7 +18,7 @@
 // days (same session as Sing Ova), and the sign-in boxes, the pairing draft and
 // the pairings waiting for approval are kept in this browser's localStorage.
 // An expired login asks for a new code and keeps the draft.
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import {
   CalendarDays,
@@ -46,9 +47,12 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { SUNDAY_COVER, SUNDAY_HOURS, upcomingNight } from "@/lib/drink-specials";
+import { upcomingNight } from "@/lib/drink-specials";
 import {
   RB_CITY_SLUG,
+  RB_COVER,
+  RB_FLYER_LINE,
+  RB_VENUE,
   RB_DESCRIPTION,
   RB_FIRST,
   RB_FLYER_FOUR,
@@ -61,6 +65,7 @@ import {
   nextRbSunday,
   rbWeek,
   type RbSunday,
+  type RbType,
 } from "@/lib/riddim-and-blues";
 import { clearSession, loadSession, saveSession } from "@/lib/sing-ova-session";
 import type {
@@ -75,33 +80,65 @@ import type {
 import { SOCIAL_LINKS } from "@/lib/social";
 import { supabase } from "@/lib/supabase";
 import { longDate } from "@/lib/thursday/schedule";
-import { IRIE_JERK_JUGGLING } from "@/lib/thursday/irie-jerk-juggling-event";
 
 const SITE_URL = "https://trcevent.com";
 const PAGE_URL = `${SITE_URL}/${RB_SLUG}/`;
-const VENUE = IRIE_JERK_JUGGLING.venue;
+const VENUE = RB_VENUE;
 const VENUE_LINE = `${VENUE.street}, ${VENUE.city}, ${VENUE.region} ${VENUE.postalCode}`;
 
-// Midnight blue and gold. Overrides the design tokens on this page's wrapper
-// only, so every shadcn primitive inside picks them up. Gold stays the site's.
-const THEME = {
-  "--background": "oklch(0.17 0.045 265)",
-  "--foreground": "oklch(0.95 0.015 85)",
-  "--card": "oklch(0.22 0.05 265)",
-  "--card-foreground": "oklch(0.95 0.015 85)",
-  "--popover": "oklch(0.22 0.05 265)",
-  "--popover-foreground": "oklch(0.95 0.015 85)",
-  "--border": "oklch(0.38 0.06 265)",
-  "--input": "oklch(0.42 0.06 265)",
-  "--muted": "oklch(0.27 0.05 265)",
-  "--muted-foreground": "oklch(0.8 0.03 265)",
-  "--secondary": "oklch(0.3 0.07 265)",
-  "--secondary-foreground": "oklch(0.95 0.015 85)",
-  "--accent": "oklch(0.3 0.07 265)",
-  "--accent-foreground": "oklch(0.95 0.015 85)",
-} as React.CSSProperties;
+// Flyer photos (cropped from each Sunday's flyer) and the logo.
+const ASSETS = import.meta.glob("/src/assets/riddim-and-blues/*.webp", {
+  eager: true,
+  query: "?url",
+  import: "default",
+}) as Record<string, string>;
+const asset = (name: string) => ASSETS[`/src/assets/riddim-and-blues/${name}.webp`];
+const LOGO = asset("logo-640");
+const photo = (date: string) => ({
+  src: asset(`${date}-1080`),
+  srcSet: `${asset(`${date}-540`)} 540w, ${asset(`${date}-1080`)} 1080w`,
+});
+
+// The flyers: near-black, white type, and one accent colour per Sunday. Setting
+// --gold to that accent recolours everything on the page that uses the gold
+// token (labels, buttons, hearts, borders) to match the Sunday being shown.
+const INK = "oklch(0.13 0.012 285)";
+const theme = (accent: string) =>
+  ({
+    "--background": INK,
+    "--foreground": "oklch(0.98 0 0)",
+    "--card": "oklch(0.19 0.014 285)",
+    "--card-foreground": "oklch(0.98 0 0)",
+    "--popover": "oklch(0.19 0.014 285)",
+    "--popover-foreground": "oklch(0.98 0 0)",
+    "--border": "oklch(0.32 0.016 285)",
+    "--input": "oklch(0.38 0.016 285)",
+    "--muted": "oklch(0.24 0.014 285)",
+    "--muted-foreground": "oklch(0.76 0.012 285)",
+    "--secondary": "oklch(0.26 0.016 285)",
+    "--secondary-foreground": "oklch(0.98 0 0)",
+    "--accent": "oklch(0.26 0.016 285)",
+    "--accent-foreground": "oklch(0.98 0 0)",
+    "--gold": accent,
+    "--gold-foreground": INK,
+  }) as React.CSSProperties;
+
+const TITLE_FONT: Record<RbType, React.CSSProperties> = {
+  serif: { fontFamily: "var(--font-display)", fontWeight: 700 },
+  sans: { fontFamily: 'Verdana, "DejaVu Sans", ui-sans-serif, sans-serif', fontWeight: 800 },
+  cond: {
+    fontFamily: '"Arial Narrow", "Liberation Sans Narrow", "Roboto Condensed", sans-serif',
+    fontStretch: "condensed",
+    fontWeight: 700,
+  },
+};
 
 const LABEL = "text-xs font-semibold uppercase tracking-widest text-gold";
+const flyerDate = (iso: string) =>
+  new Intl.DateTimeFormat("en-US", { month: "short", day: "2-digit", timeZone: "UTC" })
+    .format(new Date(`${iso}T00:00:00Z`))
+    .toUpperCase()
+    .replace(" ", " / ");
 
 const DIRECTIONS = [
   { value: "rnb_to_reggae", label: "R&B original → Reggae" },
@@ -109,7 +146,7 @@ const DIRECTIONS = [
 ] as const;
 
 export function riddimAndBluesHead() {
-  const title = `${RB_NAME} at Irie Jerk | TRC Events`;
+  const title = `${RB_NAME} at Privilege Restaurant & Bar | TRC Events`;
   return {
     meta: [
       { title },
@@ -212,6 +249,19 @@ export function RiddimAndBluesPage() {
   // First Sunday on or after today; once the run is over there is none.
   const next = today ? nextRbSunday(today) : undefined;
   const ended = !!today && !next && today > RB_LAST;
+
+  // The Sunday on show: the next one until a tile is picked (or ?date= says so).
+  const [sel, setSel] = useState<string>();
+  useEffect(() => {
+    const d = new URLSearchParams(window.location.search).get("date");
+    if (findRbSunday(d ?? undefined)) setSel(d!);
+  }, []);
+  const cur = findRbSunday(sel) ?? next ?? RB_SUNDAYS[0];
+  function choose(date: string) {
+    setSel(date);
+    window.history.replaceState(null, "", `?date=${date}`);
+    document.getElementById("flyer")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 
   // Account
   const [session, setSession] = useState<SosSession | null>(null);
@@ -554,16 +604,14 @@ export function RiddimAndBluesPage() {
     "@type": "Event",
     name: RB_NAME,
     description: RB_DESCRIPTION,
-    startDate: `${RB_FIRST}T16:00:00-06:00`,
-    endDate: `${RB_LAST}T23:00:00-05:00`,
+    startDate: `${RB_FIRST}`,
+    endDate: `${RB_LAST}`,
     eventSchedule: {
       "@type": "Schedule",
       repeatFrequency: "P1W",
       byDay: "https://schema.org/Sunday",
       startDate: RB_FIRST,
       endDate: RB_LAST,
-      startTime: "16:00:00",
-      endTime: "23:00:00",
       scheduleTimezone: "America/Chicago",
     },
     eventStatus: "https://schema.org/EventScheduled",
@@ -585,199 +633,199 @@ export function RiddimAndBluesPage() {
       "@type": "Offer",
       url: PAGE_URL,
       availability: "https://schema.org/InStock",
-      description: SUNDAY_COVER,
+      description: RB_COVER,
     },
   };
 
-  const months = useMemo(() => {
-    const groups: { month: string; items: RbSunday[] }[] = [];
-    for (const s of RB_SUNDAYS) {
-      const m = monthOf(s.date);
-      const last = groups[groups.length - 1];
-      if (last?.month === m) last.items.push(s);
-      else groups.push({ month: m, items: [s] });
-    }
-    return groups;
-  }, []);
-
   const codeSent = codeSentAt !== null;
 
+  const curPhoto = photo(cur.date);
+  const idx = RB_SUNDAYS.findIndex((x) => x.date === cur.date);
+  const prev = RB_SUNDAYS[idx - 1];
+  const after = RB_SUNDAYS[idx + 1];
+  const titleStyle = TITLE_FONT[cur.type];
+
   return (
-    <div className="bg-background text-foreground" style={THEME}>
-      <NavVibe
-        bg="oklch(0.17 0.045 265)"
-        text="oklch(0.85 0.02 265)"
-        accent="var(--gold)"
-        line="oklch(0.38 0.06 265)"
-      />
+    <div className="bg-background text-foreground" style={theme(cur.accent)}>
+      <NavVibe bg={INK} text="oklch(0.85 0.01 285)" accent="var(--gold)" line="oklch(0.32 0.016 285)" />
       <script
         type="application/ld+json"
         suppressHydrationWarning
         dangerouslySetInnerHTML={{ __html: JSON.stringify(eventSchema).replace(/</g, "\\u003c") }}
       />
 
-      <div className="border-b border-border">
-        <p className="px-4 py-2 text-center text-xs font-semibold uppercase tracking-wide text-gold sm:text-sm">
-          Riddim &amp; Blues Sundays · {SUNDAY_COVER} · {SUNDAY_HOURS}
-        </p>
-      </div>
-
-      {/* Hero */}
-      <section className="border-b border-border">
-        <div className="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 sm:py-20">
-          <p className={LABEL}>Irie Jerk Bar and Grill · Every Sunday · Feb. 21 to Sep. 5, 2027</p>
-          <h1 className="mt-4 font-display text-5xl font-extrabold tracking-tight sm:text-7xl">
-            Riddim <span className="text-gold">&amp;</span> Blues
-            <span className="mt-1 block text-2xl font-semibold tracking-wide text-gold sm:text-3xl">
-              Sundays
-            </span>
-          </h1>
-          <p className="mt-5 font-display text-xl italic sm:text-2xl">{RB_TAGLINE}</p>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">
-            Every Sunday has its own concept, and every Sunday keeps the same signature: we play the
-            R&amp;B original, then drop the reggae version of that same song. Sing the chorus, then
-            hear the room catch it all over again.
-          </p>
-          <div className="mx-auto mt-8 grid max-w-xl grid-cols-2 gap-3 text-sm">
-            <div className="rounded-lg border border-border bg-card p-4">
-              <p className="font-display text-2xl text-gold">1</p>
-              <p className="mt-1 font-semibold">The R&amp;B original</p>
-              <p className="text-muted-foreground">The room sings the chorus.</p>
-            </div>
-            <div className="rounded-lg border border-border bg-card p-4">
-              <p className="font-display text-2xl text-gold">2</p>
-              <p className="mt-1 font-semibold">The reggae version</p>
-              <p className="text-muted-foreground">Same song, different riddim.</p>
-            </div>
+      {/* The Sunday's flyer, as a page */}
+      <section id="flyer" className="scroll-mt-16">
+        <div className="mx-auto max-w-[1080px]">
+          <div className="flex items-center justify-between gap-4 px-5 py-3 sm:px-8">
+            <img src={LOGO} alt="Privilege Restaurant & Bar: Riddim & Blues Sundays" width={640} height={640} className="size-20 object-contain sm:size-28" />
+            <p className="text-right text-lg font-extrabold uppercase tracking-[0.08em] sm:text-3xl">
+              Sunday <span className="px-1 font-normal opacity-80">/</span> {flyerDate(cur.date)}{" "}
+              <span className="px-1 font-normal opacity-80">/</span> 2027
+            </p>
           </div>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Button asChild variant="gold" size="xl">
-              <a href="#schedule">See the 29 Sundays</a>
-            </Button>
-            <Button asChild variant="goldOutline" size="xl">
-              <a href="#submit">Send Your Pairing</a>
-            </Button>
+          <img
+            key={cur.date}
+            src={curPhoto.src}
+            srcSet={curPhoto.srcSet}
+            sizes="(min-width: 1080px) 1080px, 100vw"
+            alt={`${cur.theme}`}
+            width={1080}
+            height={509}
+            className="aspect-[1080/509] w-full object-cover"
+          />
+          <div className="mx-5 border-t-2 border-gold sm:mx-8" />
+          <div className="px-5 pb-10 pt-4 text-center sm:px-8">
+            <h1
+              className="mx-auto max-w-4xl text-[clamp(2.1rem,7.4vw,4.6rem)] uppercase leading-[1.02] text-gold"
+              style={titleStyle}
+            >
+              {cur.theme}
+            </h1>
+            <p className="mx-auto mt-6 max-w-3xl text-[clamp(1.05rem,2.6vw,1.65rem)] font-extrabold leading-snug">
+              {cur.tag}
+            </p>
+            <p className="mt-3 text-[clamp(.7rem,1.8vw,1rem)] font-bold uppercase tracking-wide text-muted-foreground">
+              {RB_FLYER_LINE}
+            </p>
+            <p className="mx-auto mt-6 max-w-[72%] rounded-md bg-gold px-4 py-3 text-[clamp(1.3rem,4.6vw,2.4rem)] font-black uppercase leading-none text-gold-foreground">
+              {RB_COVER}
+            </p>
+            <div className="mx-auto mt-8 flex max-w-[1008px] items-center gap-4 border-t border-border pt-6 text-left sm:gap-6">
+              <img src={LOGO} alt="" width={96} height={96} className="size-16 shrink-0 object-contain sm:size-24" />
+              <a
+                href={VENUE.mapsUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="text-[clamp(.95rem,2.4vw,1.5rem)] font-extrabold uppercase leading-snug hover:text-gold"
+              >
+                {VENUE.name}
+                <br />
+                {VENUE.street}
+                <br />
+                {VENUE.city}, {VENUE.region} {VENUE.postalCode}
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
-      <div className="mx-auto max-w-5xl space-y-20 px-4 py-16 sm:px-6">
-        {/* This Sunday */}
-        <section aria-live="polite">
-          {ended ? (
-            <div className="rounded-xl border-2 border-gold bg-card p-6 text-center">
-              <p className={LABEL}>The run is over</p>
-              <p className="mt-2 font-display text-2xl font-semibold">
-                Thank you for 29 Sundays of Riddim &amp; Blues.
-              </p>
-            </div>
-          ) : (
-            <div className="rounded-xl border-2 border-gold bg-card p-6 sm:p-8">
-              <p className={LABEL}>
-                {next ? (next.date === RB_FIRST ? "Opening night" : "Next Sunday") : "Opening night"}
-                {next && ` · Week ${nextWeek} of ${RB_SUNDAYS.length}`}
-              </p>
-              <h2 className="mt-2 font-display text-3xl font-bold sm:text-4xl">
-                {(next ?? RB_SUNDAYS[0]).theme}
-              </h2>
-              <p className="mt-1 font-semibold">{longDate((next ?? RB_SUNDAYS[0]).date)}</p>
-              <p className="mt-3 max-w-3xl leading-relaxed text-muted-foreground">
-                {(next ?? RB_SUNDAYS[0]).blurb}
-              </p>
-              <div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold uppercase tracking-wide">
-                {(next ?? RB_SUNDAYS[0]).dress && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-gold px-3 py-1 text-gold-foreground">
-                    <Shirt className="size-3.5" /> {(next ?? RB_SUNDAYS[0]).dress}
-                  </span>
-                )}
-                {(next ?? RB_SUNDAYS[0]).vote && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-gold px-3 py-1 text-gold-foreground">
-                    <Heart className="size-3.5" /> The crowd votes
-                  </span>
-                )}
-                {(next ?? RB_SUNDAYS[0]).ask && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-gold px-3 py-1 text-gold-foreground">
-                    Send in a dedication
-                  </span>
-                )}
-                <span className="rounded-full border border-border px-3 py-1">{SUNDAY_HOURS}</span>
-                <span className="rounded-full border border-border px-3 py-1">{SUNDAY_COVER}</span>
-              </div>
-            </div>
-          )}
-        </section>
-
-        {/* Schedule */}
-        <section id="schedule" className="scroll-mt-20">
-          <h2 className="font-display text-2xl font-bold sm:text-3xl">29 Sundays, 29 Concepts</h2>
-          <p className="mt-3 max-w-3xl text-sm text-muted-foreground">
-            The first four to put on a flyer are <strong>Same Song, Different Riddim</strong>,{" "}
-            <strong>All White, All Soul</strong>, <strong>Women Who Sang It First</strong>, and{" "}
-            <strong>Marvin, Teddy &amp; the Men of Soul</strong>: four different reasons to come
-            back, from the music concept to a dress-up night, a women-led edition, and a
-            classic-soul night.
+      {/* Details for the Sunday on show */}
+      <div className="border-y border-border bg-card">
+        <div className="mx-auto max-w-4xl px-5 py-8 sm:px-8" aria-live="polite">
+          <p className={LABEL}>
+            Week {rbWeek(cur.date)} of {RB_SUNDAYS.length}
+            {next?.date === cur.date ? " · Next Sunday" : ""}
+            {ended ? " · The run is over" : ""}
           </p>
-          <p className="mt-3 max-w-3xl text-xs italic text-muted-foreground">
-            Artists named here are playlist starting points only. They are featured music, not live
-            guests, and the final selections depend on what the DJ has in both versions.
-          </p>
-
-          <div className="mt-8 space-y-10">
-            {months.map(({ month, items }) => (
-              <div key={month}>
-                <h3 className="font-display text-xl font-semibold text-gold">{month}</h3>
-                <ol className="mt-4 grid gap-4 sm:grid-cols-2">
-                  {items.map((s) => {
-                    const isNext = next?.date === s.date;
-                    const lead = (RB_FLYER_FOUR as readonly string[]).includes(s.date);
-                    return (
-                      <li
-                        key={s.date}
-                        id={s.date}
-                        className={`scroll-mt-24 rounded-xl border p-5 ${
-                          isNext ? "border-2 border-gold bg-gold/10" : "border-border bg-card"
-                        }`}
-                      >
-                        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                          <span className="text-gold">{shortDate(s.date)}</span>
-                          <span>Week {rbWeek(s.date)}</span>
-                          {isNext && <span className="rounded bg-gold px-1.5 py-0.5 text-gold-foreground">Next</span>}
-                          {lead && !isNext && <span className="rounded border border-gold/60 px-1.5 py-0.5 text-gold">Flyer night</span>}
-                        </p>
-                        <h4 className="mt-1.5 font-display text-lg font-semibold leading-snug">
-                          {s.theme}
-                        </h4>
-                        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.blurb}</p>
-                        {(s.dress || s.vote || s.ask) && (
-                          <p className="mt-3 flex flex-wrap items-center gap-2 text-xs">
-                            {s.dress && (
-                              <span className="inline-flex items-center gap-1 rounded-full border border-gold/60 px-2.5 py-1 text-gold">
-                                <Shirt className="size-3" /> {s.dress}
-                              </span>
-                            )}
-                            {s.vote && (
-                              <span className="inline-flex items-center gap-1 rounded-full border border-gold/60 px-2.5 py-1 text-gold">
-                                <Heart className="size-3" /> Crowd votes
-                              </span>
-                            )}
-                            {s.ask && (
-                              <button
-                                type="button"
-                                onClick={() => pickSunday(s)}
-                                className="rounded-full border border-gold bg-gold px-2.5 py-1 font-semibold text-gold-foreground hover:brightness-110"
-                              >
-                                Send yours →
-                              </button>
-                            )}
-                          </p>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ol>
-              </div>
-            ))}
+          <p className="mt-3 max-w-3xl text-base leading-relaxed">{cur.blurb}</p>
+          <div className="mt-4 flex flex-wrap gap-2 text-xs font-bold uppercase tracking-wide">
+            {cur.dress && (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-gold px-3 py-1 text-gold-foreground">
+                <Shirt className="size-3.5" /> {cur.dress}
+              </span>
+            )}
+            {cur.vote && (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-gold px-3 py-1 text-gold-foreground">
+                <Heart className="size-3.5" /> The crowd votes
+              </span>
+            )}
+            {cur.ask && (
+              <button
+                type="button"
+                onClick={() => pickSunday(cur)}
+                className="rounded-full bg-gold px-3 py-1 text-gold-foreground hover:brightness-110"
+              >
+                Send in a dedication →
+              </button>
+            )}
           </div>
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-sm font-semibold">
+            <button
+              type="button"
+              disabled={!prev}
+              onClick={() => prev && choose(prev.date)}
+              className="rounded-md border border-border px-4 py-2 hover:border-gold hover:text-gold disabled:opacity-30"
+            >
+              ← {prev ? shortDate(prev.date) : "Start"}
+            </button>
+            <Button asChild variant="gold" size="lg">
+              <a href="#submit">Send your pairing</a>
+            </Button>
+            <button
+              type="button"
+              disabled={!after}
+              onClick={() => after && choose(after.date)}
+              className="rounded-md border border-border px-4 py-2 hover:border-gold hover:text-gold disabled:opacity-30"
+            >
+              {after ? shortDate(after.date) : "End"} →
+            </button>
+          </div>
+          <p className="mt-5 max-w-3xl text-xs italic text-muted-foreground">
+            Artists named in a concept are playlist starting points. They are featured music, not
+            live guests, and final selections depend on what the DJ has in both versions.
+          </p>
+        </div>
+      </div>
+
+      <div className="mx-auto max-w-6xl space-y-20 px-4 py-16 sm:px-6">
+        {/* All 29 flyers */}
+        <section id="schedule" className="scroll-mt-20">
+          <h2 className="text-center text-2xl font-extrabold uppercase tracking-wide sm:text-4xl">
+            29 Sundays · Feb. 21 to Sep. 5
+          </h2>
+          <p className="mx-auto mt-3 max-w-2xl text-center text-sm text-muted-foreground">
+            {RB_FLYER_LINE}. Tap a Sunday to see its flyer.
+          </p>
+          <ol className="mt-10 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3">
+            {RB_SUNDAYS.map((s) => {
+              const ph = photo(s.date);
+              const isNext = next?.date === s.date;
+              const on = cur.date === s.date;
+              return (
+                <li key={s.date} id={s.date} className="scroll-mt-24">
+                  <button
+                    type="button"
+                    onClick={() => choose(s.date)}
+                    aria-current={on ? "true" : undefined}
+                    className="group block w-full overflow-hidden rounded-lg border bg-card text-left transition-colors hover:border-white/60"
+                    style={{ borderColor: on ? s.accent : undefined, borderWidth: on ? 2 : 1 }}
+                  >
+                    <img
+                      src={ph.src}
+                      srcSet={ph.srcSet}
+                      sizes="(min-width: 1024px) 380px, 50vw"
+                      alt=""
+                      loading="lazy"
+                      width={540}
+                      height={255}
+                      className="aspect-[1080/509] w-full object-cover"
+                    />
+                    <span className="block h-0.5" style={{ background: s.accent }} />
+                    <span className="block p-3 sm:p-4">
+                      <span className="flex flex-wrap items-center gap-x-2 text-[0.7rem] font-bold uppercase tracking-widest sm:text-xs">
+                        <span style={{ color: s.accent }}>{flyerDate(s.date)}</span>
+                        {isNext && (
+                          <span className="rounded px-1.5 py-0.5 text-[0.65rem]" style={{ background: s.accent, color: INK }}>
+                            Next
+                          </span>
+                        )}
+                      </span>
+                      <span
+                        className="mt-1 block text-base uppercase leading-tight sm:text-xl"
+                        style={{ ...TITLE_FONT[s.type], color: s.accent }}
+                      >
+                        {s.theme}
+                      </span>
+                      <span className="mt-1 hidden text-sm font-semibold leading-snug sm:block">
+                        {s.tag}
+                      </span>
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
         </section>
 
         {/* Sign in + submit */}
@@ -1134,72 +1182,34 @@ export function RiddimAndBluesPage() {
 
         {/* Venue */}
         <section id="venue" className="scroll-mt-20">
-          <h2 className="font-display text-2xl font-bold sm:text-3xl">Venue &amp; Details</h2>
-          <div className="mt-6 grid grid-cols-1 gap-6 text-center sm:grid-cols-3">
+          <h2 className="text-2xl font-extrabold uppercase tracking-wide sm:text-3xl">Where &amp; when</h2>
+          <div className="mt-6 grid gap-6 sm:grid-cols-3">
             {[
-              { icon: MapPin, label: "Where", value: VENUE.name },
-              { icon: Clock, label: "Time", value: SUNDAY_HOURS },
-              { icon: Ticket, label: "Admission", value: SUNDAY_COVER },
+              { icon: MapPin, label: "Where", value: `${VENUE.name}, ${VENUE_LINE}` },
+              { icon: CalendarDays, label: "When", value: "Every Sunday, Feb. 21 to Sep. 5, 2027" },
+              { icon: Ticket, label: "Admission", value: RB_COVER },
             ].map(({ icon: Icon, label, value }) => (
-              <div key={label}>
-                <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-secondary">
-                  <Icon className="size-6 text-gold" />
-                </div>
-                <p className={`${LABEL} mt-2`}>{label}</p>
-                <p className="text-sm">{value}</p>
+              <div key={label} className="rounded-xl border border-border bg-card p-5">
+                <Icon className="size-6 text-gold" />
+                <p className={`${LABEL} mt-3`}>{label}</p>
+                <p className="mt-1 text-sm font-semibold">{value}</p>
               </div>
             ))}
           </div>
-          <div className="mt-8 space-y-4 rounded-xl border border-border bg-card p-6">
-            <div className="flex items-start gap-3">
-              <MapPin className="mt-0.5 size-5 shrink-0 text-gold" />
-              <div>
-                <p className="font-semibold">{VENUE.name}</p>
-                <a
-                  href={VENUE.mapsUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-sm text-muted-foreground underline decoration-dotted hover:text-gold"
-                >
-                  {VENUE_LINE}
-                </a>
-              </div>
-            </div>
-            <div className="flex items-start gap-3">
-              <CalendarDays className="mt-0.5 size-5 shrink-0 text-gold" />
-              <p className="text-sm">Every Sunday from {shortDate(RB_FIRST)}, 2027 through {shortDate(RB_LAST)}, 2027</p>
-            </div>
-            <div className="flex items-start gap-3">
-              <Phone className="mt-0.5 size-5 shrink-0 text-gold" />
-              <a
-                href={`tel:${VENUE.phone.tel}`}
-                className="text-sm text-muted-foreground underline decoration-dotted hover:text-gold"
-              >
-                {VENUE.phone.display}
-              </a>
-            </div>
-            <p className="text-xs text-muted-foreground">
-              Schedule and admission are subject to venue confirmation. Presented by Prestige
-              Promotions.
-            </p>
-          </div>
+          <p className="mt-6 text-xs text-muted-foreground">
+            Schedule and admission are subject to venue confirmation. Presented by Prestige
+            Promotions.
+          </p>
         </section>
       </div>
 
       <section className="border-t border-border bg-card py-10">
         <div className="mx-auto max-w-5xl px-4 text-center sm:px-6">
-          <p className="font-display text-xl font-semibold sm:text-2xl">
+          <img src={LOGO} alt="" width={96} height={96} className="mx-auto size-24 object-contain" />
+          <p className="mt-4 text-xl font-extrabold uppercase tracking-wide">
             Same song. <span className="text-gold">Different riddim.</span>
           </p>
-          <div className="mx-auto mt-6 flex max-w-md flex-wrap items-center justify-center gap-x-8 gap-y-2 text-sm">
-            <a href={`tel:${VENUE.phone.tel}`} className="inline-flex items-center gap-1.5 hover:text-gold">
-              <Phone className="size-4 text-gold" /> {VENUE.phone.display}
-            </a>
-            <a href={SITE_URL} className="inline-flex items-center gap-1.5 hover:text-gold">
-              <Globe className="size-4 text-gold" /> trcevent.com
-            </a>
-          </div>
-          <div className="mx-auto mt-4 flex max-w-xs justify-center gap-4 text-sm">
+          <div className="mx-auto mt-5 flex max-w-xs justify-center gap-4 text-sm">
             <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noreferrer" className="hover:text-gold">
               Instagram
             </a>

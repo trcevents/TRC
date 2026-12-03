@@ -14,7 +14,7 @@ insert into public.sos_cities
   (slug, name, status, launch_date, venue_name, venue_address, hours_label)
 values
   ('riddim-and-blues', 'Riddim & Blues Sundays', 'published', date '2027-02-21',
-   'Irie Jerk Bar and Grill', '1413 W 127th St, Calumet Park, IL 60827', '4 PM – 11 PM')
+   'Privilege Restaurant & Bar', '6947 S South Chicago Ave, Chicago, IL 60637', null)
 on conflict (slug) do nothing;
 
 select slug, name, status, launch_date, to_char(launch_date, 'FMDay') as weekday

@@ -1,5 +1,7 @@
 // Riddim & Blues Sundays: the 29 weekly concepts, Feb 21 to Sep 5, 2027, at
-// Irie Jerk Bar and Grill. It replaced Sing Ova Sundays (archived 2026-12-02).
+// Privilege Restaurant & Bar. It replaced Sing Ova Sundays (archived 2026-12-02).
+// Each Sunday has its own flyer: a photo, a title in one of three type styles,
+// a tagline and an accent colour (tag/accent/type below, read off the flyers).
 // No asset imports, so vite.config.ts can read it too.
 //
 // The format never changes: play the R&B original, then drop the reggae version
@@ -14,7 +16,18 @@ export const RB_TAGLINE = "Same song, different riddim.";
 export const RB_FIRST = "2027-02-21";
 export const RB_LAST = "2027-09-05";
 export const RB_DESCRIPTION =
-  "Riddim & Blues Sundays at Irie Jerk Bar and Grill: 29 Sundays, Feb. 21 to Sep. 5, 2027. We play the R&B original, then drop the reggae version of the same song. Submit your pairings and vote for what gets played.";
+  "Riddim & Blues Sundays at Privilege Restaurant & Bar, Chicago: 29 Sundays, Feb. 21 to Sep. 5, 2027. R&B favorites paired with their reggae versions. Free before 9 PM. Send your pairings and vote for what gets played.";
+export const RB_COVER = "Free before 9 PM";
+export const RB_FLYER_LINE = "R&B favorites paired with their reggae versions";
+export const RB_VENUE = {
+  name: "Privilege Restaurant & Bar",
+  street: "6947 S South Chicago Ave",
+  city: "Chicago",
+  region: "IL",
+  postalCode: "60637",
+  mapsUrl:
+    "https://www.google.com/maps/search/?api=1&query=Privilege+Restaurant+%26+Bar+6947+S+South+Chicago+Ave+Chicago+IL+60637",
+} as const;
 
 /** What a Sunday asks guests to send in, beyond a song pairing. */
 export type RbAsk = {
@@ -25,9 +38,17 @@ export type RbAsk = {
   intro: string;
 };
 
+/** The flyer's title style: Playfair serif, heavy sans, or tall condensed. */
+export type RbType = "serif" | "sans" | "cond";
+
 export type RbSunday = {
   /** ISO date of the Sunday. */
   date: string;
+  /** The flyer's one-line tagline. */
+  tag: string;
+  /** The flyer's accent colour (title, rule and cover pill). */
+  accent: string;
+  type: RbType;
   theme: string;
   blurb: string;
   /** Dress code, shown as a badge. */
@@ -37,7 +58,8 @@ export type RbSunday = {
   ask?: RbAsk;
 };
 
-export const RB_SUNDAYS: readonly RbSunday[] = [
+type Base = Omit<RbSunday, "tag" | "accent" | "type">;
+const BASE: readonly Base[] = [
   {
     date: "2027-02-21",
     theme: "Same Song, Different Riddim",
@@ -227,7 +249,45 @@ export const RB_SUNDAYS: readonly RbSunday[] = [
     blurb:
       "The 29-Sunday run closes with a Labor Day weekend countdown. Guests vote for their favorite original-and-reggae pairings from the series, then the winners play in order.",
   },
-] as const;
+];
+
+/** date: [tagline, accent, title style], as printed on each flyer. */
+const FLYER: Record<string, [string, string, RbType]> = {
+  "2027-02-21": ["The launch · R&B originals and their reggae versions", "#e9aa69", "serif"],
+  "2027-02-28": ["White R&B vocalists · All-white attire", "#f9eee4", "sans"],
+  "2027-03-07": ["An all-female vocal edition", "#ffabca", "cond"],
+  "2027-03-14": ["Classic soul and slow dancing", "#f0aa6f", "serif"],
+  "2027-03-21": ["Girl-group leads and harmonies", "#e3a1ff", "sans"],
+  "2027-03-28": ["Easter Sunday · Gospel-rooted soul", "#f3cf81", "cond"],
+  "2027-04-04": ["Male vocal groups across the decades", "#89cef1", "serif"],
+  "2027-04-11": ["Quiet Storm meets lovers rock", "#c1a5dc", "sans"],
+  "2027-04-18": ["Detroit soul, reimagined in Jamaica", "#f6a99e", "cond"],
+  "2027-04-25": ["Philly strings meet Jamaican bass", "#8cddd3", "serif"],
+  "2027-05-02": ["New Jack Swing and reggae versions", "#ffaf6b", "sans"],
+  "2027-05-09": ["Mother's Day song dedications", "#f5abbe", "cond"],
+  "2027-05-16": ["Neo-soul meets roots reggae", "#b9e797", "serif"],
+  "2027-05-23": ["Two versions. The crowd picks.", "#ff8ca9", "sans"],
+  "2027-05-30": ["Memorial Day weekend · Family-reunion favorites", "#efcb69", "cond"],
+  "2027-06-06": ["Sing both sides of the chorus", "#9edbff", "serif"],
+  "2027-06-13": ["Fall in love. Break up. Get your groove back.", "#ff8e97", "sans"],
+  "2027-06-20": ["Father's Day · The songs Dad put you on to", "#e3ba86", "cond"],
+  "2027-06-27": ["Name the original from the reggae intro", "#74eece", "serif"],
+  "2027-07-04": ["July Fourth · One song across two shores", "#9ae6ac", "sans"],
+  "2027-07-11": ["Big voices and big '80s ballads", "#ecaaff", "cond"],
+  "2027-07-18": ["Late '90s and early '00s video-era R&B", "#aab9ff", "serif"],
+  "2027-07-25": ["Album favorites and rare reggae takes", "#fac795", "sans"],
+  "2027-08-01": ["Hear the reggae version first", "#b8df91", "cond"],
+  "2027-08-08": ["Dinner and a room-wide singalong", "#ffb995", "serif"],
+  "2027-08-15": ["Chicago soul with a Jamaican answer", "#93bff8", "sans"],
+  "2027-08-22": ["Upbeat R&B and dancehall reworks", "#ff9d75", "cond"],
+  "2027-08-29": ["Three eras. One dance floor.", "#f8bdc8", "serif"],
+  "2027-09-05": ["Labor Day weekend · Vote for your favorite pairing", "#f6da7c", "sans"],
+};
+
+export const RB_SUNDAYS: readonly RbSunday[] = BASE.map((b) => {
+  const [tag, accent, type] = FLYER[b.date];
+  return { ...b, tag, accent, type };
+});
 
 /** The four nights that lead the flyers, in order. */
 export const RB_FLYER_FOUR = [

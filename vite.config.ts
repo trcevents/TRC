@@ -50,7 +50,6 @@ export default defineConfig({
       { path: "/riddim-and-blues" },
       { path: "/sing-ova-sundays/chicago" },
       { path: "/irie-jerk/sunday-sessions" },
-      { path: "/irie-jerk/sing-ova-sundays" },
       { path: "/irie-jerk/soul-sundays" },
       { path: "/irie-jerk/nu2u-radio-sessions" },
       { path: "/irie-jerk/nu2u-radio-live" },

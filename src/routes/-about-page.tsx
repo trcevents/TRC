@@ -51,11 +51,11 @@ export function AboutPage() {
           <Link to="/irie-jerk-and-juggling" className="text-gold hover:underline">
             Irie Jerk &amp; Juggling
           </Link>{" "}
-          on Thursdays and{" "}
+          on Thursdays. On Sundays,{" "}
           <Link to="/riddim-and-blues" className="text-gold hover:underline">
             Riddim &amp; Blues Sundays
-          </Link>
-          .
+          </Link>{" "}
+          is at Privilege Restaurant &amp; Bar on Chicago's South Side.
         </p>
         <p>
           Questions, bookings and partnerships:{" "}

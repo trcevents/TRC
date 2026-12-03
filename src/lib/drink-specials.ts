@@ -10,10 +10,8 @@ export const BEER_PRICE = 3;
 
 export const FRIDAY_COVER = "Ladies FREE before 11 PM";
 export const SUNDAY_COVER = "Ladies FREE before 9 PM";
-/** Sunday nights at Irie Jerk. Overrides the older hours stored in the database. */
-export const SUNDAY_HOURS = "4 PM – 11 PM";
-/** Kept for the archived Sing Ova page. */
-export const SING_OVA_HOURS = SUNDAY_HOURS;
+/** Sing Ova Sundays in Chicago (archived page only). */
+export const SING_OVA_HOURS = "4 PM – 11 PM";
 
 export type NightKey = "wed" | "thu" | "fri";
 
