@@ -744,39 +744,30 @@ export function RiddimAndBluesPage() {
               >
                 {cur.theme}
               </h1>
-            </div>
-          </div>
-
-          <div className="mt-6 text-center md:text-left">
-            <p className="max-w-2xl text-[clamp(.95rem,1.6vw,1.15rem)] font-semibold leading-snug">
-              {cur.tag}
-            </p>
-            <p className="mt-4 inline-block rounded-md bg-gold px-4 py-1.5 text-sm font-black uppercase text-gold-foreground sm:text-base">
-              {RB_COVER}
-            </p>
-            <a
-              href={VENUE.mapsUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-4 flex items-center justify-center gap-3 text-xs font-semibold uppercase leading-snug tracking-wide text-muted-foreground hover:text-gold md:justify-start"
-            >
-              <img src={privilegeLogo} alt="Privilege Restaurant & Bar" width={44} height={44} className="size-11 shrink-0 object-contain" />
-              <span>
-                {VENUE.street}
-                <br />
-                {VENUE.city}, {VENUE.region} {VENUE.postalCode}
-              </span>
-            </a>
-            <div className="mt-5 flex flex-wrap justify-center gap-2.5 md:justify-start">
-              <Button asChild variant="gold">
-                <a href="#flyer">See the flyer</a>
-              </Button>
-              <Button asChild variant="goldOutline">
-                <a href="#schedule">All 29 Sundays</a>
-              </Button>
-              <Button asChild variant="goldOutline">
-                <a href="#submit">Send your pairing</a>
-              </Button>
+              <a
+                href={VENUE.mapsUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-3 flex items-center gap-3 text-xs font-semibold uppercase leading-snug tracking-wide text-muted-foreground hover:text-gold"
+              >
+                <img src={privilegeLogo} alt="Privilege Restaurant & Bar" width={44} height={44} className="size-11 shrink-0 object-contain" />
+                <span>
+                  {VENUE.street}
+                  <br />
+                  {VENUE.city}, {VENUE.region} {VENUE.postalCode}
+                </span>
+              </a>
+              <div className="mt-3 flex flex-wrap gap-2.5">
+                <Button asChild variant="gold">
+                  <a href="#flyer">See the flyer</a>
+                </Button>
+                <Button asChild variant="goldOutline">
+                  <a href="#schedule">All 29 Sundays</a>
+                </Button>
+                <Button asChild variant="goldOutline">
+                  <a href="#submit">Send your pairing</a>
+                </Button>
+              </div>
             </div>
           </div>
         </div>
