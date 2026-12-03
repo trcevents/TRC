@@ -710,7 +710,7 @@ export function RiddimAndBluesPage() {
               "radial-gradient(55% 90% at 22% 50%, color-mix(in oklch, var(--gold) 26%, transparent), transparent 72%), radial-gradient(40% 70% at 100% 100%, color-mix(in oklch, var(--gold) 14%, transparent), transparent 70%)",
           }}
         />
-        <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 md:py-14">
+        <div className="mx-auto max-w-4xl px-5 py-8 sm:px-8 md:py-10">
           {/* The spinning vinyl and the night's name on one line */}
           <div className="flex items-center justify-center gap-4 text-left sm:gap-7 md:justify-start">
             <video
@@ -734,12 +734,12 @@ export function RiddimAndBluesPage() {
               aria-label="A spinning vinyl record: Privilege Restaurant and Bar, Riddim and Blues Sundays"
             />
             <div className="min-w-0">
-              <p className="text-[0.65rem] font-bold uppercase tracking-[0.25em] text-gold sm:text-sm sm:tracking-[0.3em]">
+              <p className="text-[0.6rem] font-bold uppercase tracking-[0.22em] text-gold sm:text-xs sm:tracking-[0.28em]">
                 Riddim &amp; Blues Sundays · {flyerDate(cur.date).replace(" / ", " ")}, 2027
               </p>
               <h1
                 key={cur.date}
-                className="mt-2 text-[clamp(1.7rem,5.6vw,4.4rem)] uppercase leading-[0.98] text-gold"
+                className="mt-1.5 text-[clamp(1.35rem,3.4vw,2.6rem)] uppercase leading-[1.02] text-gold"
                 style={titleStyle}
               >
                 {cur.theme}
@@ -748,33 +748,33 @@ export function RiddimAndBluesPage() {
           </div>
 
           <div className="mt-6 text-center md:text-left">
-            <p className="max-w-2xl text-[clamp(1.05rem,2.2vw,1.5rem)] font-bold leading-snug md:max-w-3xl">
+            <p className="max-w-2xl text-[clamp(.95rem,1.6vw,1.15rem)] font-semibold leading-snug">
               {cur.tag}
             </p>
-            <p className="mt-5 inline-block rounded-md bg-gold px-5 py-2.5 text-lg font-black uppercase text-gold-foreground sm:text-xl">
+            <p className="mt-4 inline-block rounded-md bg-gold px-4 py-1.5 text-sm font-black uppercase text-gold-foreground sm:text-base">
               {RB_COVER}
             </p>
             <a
               href={VENUE.mapsUrl}
               target="_blank"
               rel="noreferrer"
-              className="mt-5 flex items-center justify-center gap-3 text-sm font-bold uppercase leading-snug tracking-wide hover:text-gold md:justify-start"
+              className="mt-4 flex items-center justify-center gap-3 text-xs font-semibold uppercase leading-snug tracking-wide text-muted-foreground hover:text-gold md:justify-start"
             >
-              <img src={privilegeLogo} alt="Privilege Restaurant & Bar" width={56} height={56} className="size-14 shrink-0 object-contain" />
+              <img src={privilegeLogo} alt="Privilege Restaurant & Bar" width={44} height={44} className="size-11 shrink-0 object-contain" />
               <span>
                 {VENUE.street}
                 <br />
                 {VENUE.city}, {VENUE.region} {VENUE.postalCode}
               </span>
             </a>
-            <div className="mt-6 flex flex-wrap justify-center gap-3 md:justify-start">
-              <Button asChild variant="gold" size="lg">
+            <div className="mt-5 flex flex-wrap justify-center gap-2.5 md:justify-start">
+              <Button asChild variant="gold">
                 <a href="#flyer">See the flyer</a>
               </Button>
-              <Button asChild variant="goldOutline" size="lg">
+              <Button asChild variant="goldOutline">
                 <a href="#schedule">All 29 Sundays</a>
               </Button>
-              <Button asChild variant="goldOutline" size="lg">
+              <Button asChild variant="goldOutline">
                 <a href="#submit">Send your pairing</a>
               </Button>
             </div>
