@@ -128,6 +128,30 @@ const theme = (accent: string, tint?: { hue: number; chroma: number }) => {
   } as React.CSSProperties;
 };
 
+const VINYL_MASK =
+  "linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent)";
+
+/** Hue (degrees, OKLCH) of a #rrggbb colour: tints the page to match a flyer's accent. */
+function hueOf(hex: string): number {
+  const c = [1, 3, 5].map((i) => {
+    const v = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  });
+  const l = Math.cbrt(0.4122214708 * c[0] + 0.5363325363 * c[1] + 0.0514459929 * c[2]);
+  const m = Math.cbrt(0.2119034982 * c[0] + 0.6806995451 * c[1] + 0.1073969566 * c[2]);
+  const sc = Math.cbrt(0.0883024619 * c[0] + 0.2817188376 * c[1] + 0.6299787005 * c[2]);
+  const a = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * sc;
+  const b = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * sc;
+  return Math.round(((Math.atan2(b, a) * 180) / Math.PI + 360) % 360);
+}
+const tintOf = (s: RbSunday) => s.tint ?? { hue: hueOf(s.accent), chroma: 0.045 };
+
+/** A tone of the Sunday's tint, as a literal colour (the navbar sits outside the page wrapper). */
+const navTone = (s: RbSunday, l: number) => {
+  const t = tintOf(s);
+  return `oklch(${l} ${t.chroma} ${t.hue})`;
+};
+
 const TITLE_FONT: Record<RbType, React.CSSProperties> = {
   serif: { fontFamily: "var(--font-display)", fontWeight: 700 },
   sans: { fontFamily: 'Verdana, "DejaVu Sans", ui-sans-serif, sans-serif', fontWeight: 800 },
@@ -656,74 +680,42 @@ export function RiddimAndBluesPage() {
   const titleStyle = TITLE_FONT[cur.type];
 
   return (
-    <div className="bg-background text-foreground" style={theme(cur.accent, cur.tint)}>
-      <NavVibe bg="var(--background)" text="oklch(0.85 0.01 285)" accent="var(--gold)" line="var(--border)" />
+    <div className="bg-background text-foreground" style={theme(cur.accent, tintOf(cur))}>
+      <NavVibe
+        bg={navTone(cur, 0.17)}
+        text="oklch(0.88 0.01 285)"
+        accent={cur.accent}
+        line={navTone(cur, 0.38)}
+      />
       <script
         type="application/ld+json"
         suppressHydrationWarning
         dangerouslySetInnerHTML={{ __html: JSON.stringify(eventSchema).replace(/</g, "\\u003c") }}
       />
 
-      {/* Hero: the vinyl */}
+      {/* Hero: the vinyl beside the night's name, in the flyer's colours */}
       <section
-        className="relative isolate overflow-hidden border-b border-border text-foreground"
-        style={{ ...theme("#e9aa69"), background: INK }}
+        className="relative isolate overflow-hidden border-b border-border"
+        style={{ background: "var(--background)" }}
       >
         <div
           aria-hidden="true"
           className="absolute inset-0 -z-10"
           style={{
             background:
-              "radial-gradient(60% 80% at 82% 45%, oklch(0.5 0.2 150 / .38), transparent 70%), radial-gradient(45% 60% at 95% 85%, oklch(0.5 0.22 27 / .35), transparent 70%), radial-gradient(45% 60% at 68% 5%, oklch(0.75 0.15 85 / .28), transparent 70%), radial-gradient(50% 70% at 5% 100%, oklch(0.55 0.1 60 / .25), transparent 70%)",
+              "radial-gradient(55% 90% at 22% 50%, color-mix(in oklch, var(--gold) 26%, transparent), transparent 72%), radial-gradient(40% 70% at 100% 100%, color-mix(in oklch, var(--gold) 14%, transparent), transparent 70%)",
           }}
         />
-        <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-12 sm:px-8 md:grid-cols-[1.05fr_1fr] md:py-20">
-          <div className="text-center md:text-left">
-            <p className="text-xs font-bold uppercase tracking-[0.3em] text-gold sm:text-sm">
-              Sundays at Privilege · Chicago
-            </p>
-            <h1 className="mt-4 text-[clamp(2.6rem,8vw,5.6rem)] font-black uppercase leading-[0.95] tracking-tight" style={{ fontFamily: "var(--font-display)" }}>
-              Riddim
-              <span className="text-gold"> &amp; </span>
-              Blues
-            </h1>
-            <p className="mt-4 text-[clamp(1.2rem,3vw,1.9rem)] font-semibold italic" style={{ fontFamily: "var(--font-display)" }}>
-              {RB_TAGLINE}
-            </p>
-            <p className="mx-auto mt-5 max-w-md text-base leading-relaxed text-muted-foreground md:mx-0">
-              Twenty-nine Sundays. Every week the DJ plays the R&amp;B original, then drops the
-              reggae version of the same song.
-            </p>
-            <p className="mt-6 inline-block rounded-md bg-gold px-5 py-2.5 text-lg font-black uppercase text-gold-foreground sm:text-xl">
-              {RB_COVER}
-            </p>
-            <p className="mt-3 text-sm font-semibold uppercase tracking-wide">
-              Feb. 21 to Sep. 5, 2027 · {VENUE.name}
-            </p>
-            <div className="mt-7 flex flex-wrap justify-center gap-3 md:justify-start">
-              <Button asChild variant="gold" size="xl">
-                <a href="#flyer">{next ? "See this Sunday" : "See the Sundays"}</a>
-              </Button>
-              <Button asChild variant="goldOutline" size="xl">
-                <a href="#submit">Send your pairing</a>
-              </Button>
-            </div>
-          </div>
-          <div className="relative mx-auto w-full max-w-[34rem]">
-            <div
-              aria-hidden="true"
-              className="absolute inset-[8%] -z-10 rounded-full opacity-70 blur-3xl"
-              style={{
-                background:
-                  "conic-gradient(from 200deg, oklch(0.55 0.22 27), oklch(0.8 0.16 90), oklch(0.6 0.2 150), oklch(0.55 0.1 60), oklch(0.55 0.22 27))",
-              }}
-            />
+        <div className="mx-auto grid max-w-6xl items-center gap-6 px-5 py-10 sm:px-8 md:grid-cols-[minmax(0,26rem)_1fr] md:gap-12 md:py-16">
+          <div className="relative mx-auto w-full max-w-[22rem] md:max-w-none">
             <video
               ref={vinylRef}
               className="aspect-square w-full"
               style={{
-                WebkitMaskImage: "linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent)",
-                maskImage: "linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent)",
+                // "lighten" turns the video's black into the page colour, so no box shows.
+                mixBlendMode: "lighten",
+                WebkitMaskImage: VINYL_MASK,
+                maskImage: VINYL_MASK,
                 WebkitMaskComposite: "source-in",
                 maskComposite: "intersect",
               }}
@@ -736,6 +728,38 @@ export function RiddimAndBluesPage() {
               preload="auto"
               aria-label="A spinning vinyl record: Privilege Restaurant and Bar, Riddim and Blues Sundays"
             />
+          </div>
+          <div className="text-center md:text-left">
+            <p className="text-xs font-bold uppercase tracking-[0.3em] text-gold sm:text-sm">
+              Riddim &amp; Blues Sundays · {flyerDate(cur.date).replace(" / ", " ")}, 2027
+            </p>
+            <h1
+              key={cur.date}
+              className="mt-4 text-[clamp(2.3rem,6.4vw,5rem)] uppercase leading-[0.98] text-gold"
+              style={titleStyle}
+            >
+              {cur.theme}
+            </h1>
+            <p className="mt-5 max-w-xl text-[clamp(1.05rem,2.2vw,1.5rem)] font-bold leading-snug md:max-w-2xl">
+              {cur.tag}
+            </p>
+            <p className="mt-5 inline-block rounded-md bg-gold px-5 py-2.5 text-lg font-black uppercase text-gold-foreground sm:text-xl">
+              {RB_COVER}
+            </p>
+            <p className="mt-3 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+              {VENUE.name} · {VENUE.street}, {VENUE.city}
+            </p>
+            <div className="mt-6 flex flex-wrap justify-center gap-3 md:justify-start">
+              <Button asChild variant="gold" size="lg">
+                <a href="#flyer">See the flyer</a>
+              </Button>
+              <Button asChild variant="goldOutline" size="lg">
+                <a href="#schedule">All 29 Sundays</a>
+              </Button>
+              <Button asChild variant="goldOutline" size="lg">
+                <a href="#submit">Send your pairing</a>
+              </Button>
+            </div>
           </div>
         </div>
       </section>
