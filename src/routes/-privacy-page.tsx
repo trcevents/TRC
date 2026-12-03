@@ -30,7 +30,7 @@ const COLLECTED: [string, string][] = [
   ["Event updates", "your email address."],
   ["Online lunch orders", "your name, phone number, table number if you dine in, and your order."],
   [
-    "Sing Ova",
+    "Riddim & Blues Sundays (and the archived Sing Ova)",
     "your email, display name, song pairings, notes and the pairings you heart. Approved pairings show your display name and note publicly. Your email is not shown publicly.",
   ],
   [

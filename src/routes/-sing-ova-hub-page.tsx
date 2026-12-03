@@ -1,3 +1,7 @@
+// ARCHIVED (2026-12-02): Sing Ova Sundays was replaced by Riddim & Blues Sundays
+// (/riddim-and-blues). This page stays up as a read-only record: the join form
+// and hearts are switched off, and it is listed on /past-events.
+//
 // Shared by src/routes/sing-ova.tsx. The "-" prefix excludes this file from
 // route generation (TanStack Router convention) — see src/routes/README.md.
 //
@@ -26,6 +30,7 @@ import { useEffect, useRef, useState } from "react";
 import { CheckCircle2, Heart, Loader2, LogOut, MapPin, Play, RotateCcw, Volume2, VolumeX } from "lucide-react";
 
 import { supabase } from "@/lib/supabase";
+import { ArchivedEventBanner } from "@/components/site/ArchivedEventBanner";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -533,6 +538,15 @@ export function SingOvaHubPage() {
 
   return (
     <div className="bg-background text-foreground" style={SOS_THEME_VARS}>
+      <ArchivedEventBanner
+        title="Sing Ova Sundays has ended."
+        detail="Sundays at Irie Jerk are now Riddim & Blues. Signups and voting are closed."
+      />
+      <div className="border-b border-border/60 bg-card px-4 py-2 text-center text-sm sm:px-6">
+        <a href="/riddim-and-blues" className="font-medium text-secondary underline">
+          Riddim &amp; Blues Sundays: the new Sunday at Irie Jerk
+        </a>
+      </div>
       {/* Hero */}
       <section className="border-b border-border">
         <div className="mx-auto max-w-5xl px-4 py-16 text-center sm:px-6">
@@ -606,7 +620,7 @@ export function SingOvaHubPage() {
         <section>
           <h2 className="font-display text-2xl font-bold sm:text-3xl">Trending Across Every Chapter</h2>
           <p className="mt-3 text-sm text-muted-foreground">
-            The most-hearted pairings from any city right now.
+            The most-hearted pairings from any city. Voting is closed.
           </p>
 
           {loadingTrending && (
@@ -617,7 +631,7 @@ export function SingOvaHubPage() {
 
           {!loadingTrending && trending.length === 0 && (
             <p className="mt-8 text-sm text-muted-foreground">
-              No approved pairings yet across any chapter — be the first to submit one in a live city.
+              No approved pairings were posted.
             </p>
           )}
 
@@ -653,13 +667,14 @@ export function SingOvaHubPage() {
                     <button
                       type="button"
                       onClick={() => handleToggleHeart(p.id)}
-                      disabled={!session || heartBusyId === p.id}
+                      disabled
                       className={`flex shrink-0 items-center gap-1.5 rounded-lg border px-3 py-2 text-sm transition-colors ${
                         mine
                           ? "border-gold bg-gold/10 text-gold"
                           : "border-border text-muted-foreground hover:border-secondary hover:text-secondary"
-                      } ${!session ? "cursor-not-allowed opacity-50" : ""}`}
-                      title={session ? "Heart this pairing" : "Log in to heart pairings"}
+                      } cursor-default`}
+                      title="Voting is closed"
+                      aria-label={`${count} hearts`}
                     >
                       {heartBusyId === p.id ? (
                         <Loader2 className="size-4 animate-spin" />
@@ -695,100 +710,6 @@ export function SingOvaHubPage() {
                 <p className="mt-1 text-sm text-muted-foreground">{w.promise}</p>
               </div>
             ))}
-          </div>
-        </section>
-
-        {/* Join */}
-        <section id="join" className="scroll-mt-20">
-          <h2 className="font-display text-2xl font-bold sm:text-3xl">Join Sing Ova</h2>
-          <p className="mt-3 text-sm text-muted-foreground">
-            One login works in every chapter — verify once here, then submit and heart pairings in
-            any city, live or coming soon.
-          </p>
-
-          <div className="mt-6 rounded-xl border border-border bg-card p-6">
-            {!session && (
-              <div className="space-y-4">
-                <div className="space-y-2">
-                  <Label htmlFor="hub-name">Display name</Label>
-                  <Input
-                    id="hub-name"
-                    placeholder="What should we call you in the feed?"
-                    value={displayNameInput}
-                    onChange={(e) => setDisplayNameInput(e.target.value)}
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="hub-email">Email address</Label>
-                  <Input
-                    id="hub-email"
-                    type="email"
-                    placeholder="you@example.com"
-                    value={emailInput}
-                    onChange={(e) => setEmailInput(e.target.value)}
-                  />
-                  <p className="text-xs text-muted-foreground">
-                    We'll email you a 6-digit code — no password, no link to click.
-                  </p>
-                </div>
-
-                <div className="space-y-3 rounded-lg border border-border p-4">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    className="border-secondary text-secondary hover:bg-secondary hover:text-secondary-foreground"
-                    onClick={handleSendCode}
-                    disabled={sendingCode}
-                  >
-                    {sendingCode ? <Loader2 className="size-4 animate-spin" /> : null}
-                    {codeSent ? "Resend code" : "Send login code"}
-                  </Button>
-                  {codeSent && (
-                    <div className="flex gap-2">
-                      <Input
-                        placeholder="6-digit code"
-                        inputMode="numeric"
-                        maxLength={6}
-                        value={code}
-                        onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
-                        className="flex-1"
-                      />
-                      <Button
-                        type="button"
-                        variant="gold"
-                        size="sm"
-                        onClick={handleConfirmCode}
-                        disabled={verifyingCode}
-                      >
-                        {verifyingCode ? <Loader2 className="size-4 animate-spin" /> : null}
-                        Log In
-                      </Button>
-                    </div>
-                  )}
-                  {verifyMsg && (
-                    <p className={`text-xs ${verifyMsg.ok ? "text-secondary" : "text-destructive"}`}>
-                      {verifyMsg.text}
-                    </p>
-                  )}
-                </div>
-              </div>
-            )}
-
-            {session && (
-              <div className="flex items-center justify-between">
-                <p className="flex items-center gap-1.5 text-sm text-secondary">
-                  <CheckCircle2 className="size-4" /> Logged in as {session.displayName}
-                </p>
-                <button
-                  type="button"
-                  onClick={handleLogOut}
-                  className="flex items-center gap-1 text-xs text-muted-foreground hover:text-secondary"
-                >
-                  <LogOut className="size-3.5" /> Log out
-                </button>
-              </div>
-            )}
           </div>
         </section>
       </div>

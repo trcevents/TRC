@@ -47,6 +47,7 @@ export default defineConfig({
     // except 'dancehall101', which reuses the existing /dancehall-101 route
     // instead of this generic stub) -- see src/lib/irieJerkLineup.ts.
     pages: [
+      { path: "/riddim-and-blues" },
       { path: "/sing-ova-sundays/chicago" },
       { path: "/irie-jerk/sunday-sessions" },
       { path: "/irie-jerk/sing-ova-sundays" },

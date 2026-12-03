@@ -51,6 +51,15 @@ type PastEvent = {
 // Newest first.
 const FALLBACK_EVENTS: PastEvent[] = [
   {
+    slug: "sing-ova-sundays",
+    name: "Sing Ova Sundays",
+    date: "Sunday series at Irie Jerk",
+    to: "/sing-ova",
+    image: null,
+    description:
+      "The reggae x R&B Sunday day party. It was replaced by Riddim & Blues Sundays before it opened.",
+  },
+  {
     slug: "dancehall-101",
     name: "Dancehall 101",
     date: "Friday series at Irie Jerk",

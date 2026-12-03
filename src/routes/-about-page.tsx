@@ -52,9 +52,9 @@ export function AboutPage() {
             Irie Jerk &amp; Juggling
           </Link>{" "}
           on Thursdays and{" "}
-          <a href="/sing-ova-sundays/chicago" className="text-gold hover:underline">
-            Sing Ova Sundays
-          </a>
+          <Link to="/riddim-and-blues" className="text-gold hover:underline">
+            Riddim &amp; Blues Sundays
+          </Link>
           .
         </p>
         <p>

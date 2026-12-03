@@ -2,7 +2,7 @@
 // this file from route generation (TanStack Router convention) — see
 // src/routes/README.md.
 //
-// Moderation queue for Sing Ova Sundays city admins (DJs/venue contacts).
+// Moderation queue for the Sunday pairings (Riddim & Blues, formerly Sing Ova) admins (DJs/venue contacts).
 // Closes a real gap: sos_pairings has no moderation gate on the public side
 // -- a submission only becomes visible in the public feed once a city
 // admin here approves it. Sign-in is an emailed 6-digit code (AdminCodeSignIn),
@@ -52,7 +52,7 @@ const STATUS_TABS = [
 export function singOvaSundaysAdminHead() {
   return {
     meta: [
-      { title: "Sing Ova Sundays Admin — TRC Events" },
+      { title: "Sunday Pairings Admin (Riddim & Blues) — TRC Events" },
       { name: "robots", content: "noindex, nofollow" },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/sing-ova-sundays-admin/` }],
@@ -209,7 +209,7 @@ export function SingOvaSundaysAdminPage() {
   if (!authSession) {
     return (
       <div className="mx-auto max-w-lg px-4 py-16 sm:px-6">
-        <h1 className="font-display mb-6 text-2xl font-bold">Sing Ova Sundays Admin</h1>
+        <h1 className="font-display mb-6 text-2xl font-bold">Sunday Pairings Admin (Riddim & Blues)</h1>
         <AdminCodeSignIn status="signed-out" prompt="Enter your admin email to get a 6-digit sign-in code." />
       </div>
     );
@@ -227,7 +227,7 @@ export function SingOvaSundaysAdminPage() {
     return (
       <div className="mx-auto max-w-sm px-4 py-16 text-center sm:px-6">
         <p className="text-sm text-muted-foreground">
-          You're signed in, but this account isn't on the Sing Ova Sundays admin roster.
+          You're signed in, but this account isn't on the Sunday pairings admin roster.
         </p>
         <Button variant="goldOutline" size="sm" className="mt-4" onClick={handleSignOut}>
           <LogOut className="size-4" /> Sign Out
@@ -242,7 +242,7 @@ export function SingOvaSundaysAdminPage() {
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="font-display text-2xl font-bold">Sing Ova Sundays Admin</h1>
+          <h1 className="font-display text-2xl font-bold">Sunday Pairings Admin (Riddim & Blues)</h1>
           <p className="text-sm text-muted-foreground">
             Signed in as {profile.name} {isSuperAdmin ? "(all cities)" : `(${profile.city_name})`}
           </p>

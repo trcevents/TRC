@@ -10,10 +10,12 @@ export const BEER_PRICE = 3;
 
 export const FRIDAY_COVER = "Ladies FREE before 11 PM";
 export const SUNDAY_COVER = "Ladies FREE before 9 PM";
-/** Sing Ova Sundays in Chicago. Overrides the older hours stored in the database. */
-export const SING_OVA_HOURS = "4 PM – 11 PM";
+/** Sunday nights at Irie Jerk. Overrides the older hours stored in the database. */
+export const SUNDAY_HOURS = "4 PM – 11 PM";
+/** Kept for the archived Sing Ova page. */
+export const SING_OVA_HOURS = SUNDAY_HOURS;
 
-export type NightKey = "wed" | "thu" | "fri" | "sun";
+export type NightKey = "wed" | "thu" | "fri";
 
 export type NightSpecial = {
   key: NightKey;
@@ -71,19 +73,6 @@ export const NIGHTS: readonly NightSpecial[] = [
     rum: "Friday Lime Rum Punch",
     margarita: "LimeArita",
     light: { label: "Lime green", color: "oklch(0.88 0.22 130)" },
-  },
-  {
-    key: "sun",
-    day: "Sunday",
-    name: "Sing Ova Sundays",
-    venue: "Irie Jerk Bar and Grill",
-    beer: true,
-    href: "/sing-ova-sundays/chicago",
-    weekday: 0,
-    admission: SUNDAY_COVER,
-    rum: "Sing Ova Punch",
-    margarita: "Sangrita Rita",
-    light: { label: "Purple", color: "oklch(0.58 0.2 305)" },
   },
 ];
 

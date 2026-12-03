@@ -28,6 +28,8 @@ const ARCHIVED_PATHS = [
   "/jamaica64",
   "/dancehall-fridays",
   "/dancehall-101",
+  "/sing-ova",
+  "/sing-ova-sundays",
 ];
 
 export function Footer() {

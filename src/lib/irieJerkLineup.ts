@@ -68,7 +68,16 @@ const LINEUP_COLUMNS =
 // price is deliberately never shown.
 function withOwnerDetails(row: IrieJerkLineupRow): IrieJerkLineupRow {
   if (row.slug === "sing-ova-sundays") {
-    return { ...row, time_window: "4:00p–11:00p", cover_label: SUNDAY_COVER };
+    // Riddim & Blues replaced Sing Ova on this row (2026-12-02).
+    return {
+      ...row,
+      name: "Riddim & Blues Sundays",
+      description:
+        "We play the R&B original, then drop the reggae version of the same song. 29 Sundays, Feb. 21 to Sep. 5, 2027.",
+      time_window: "4:00p–11:00p",
+      cover_label: SUNDAY_COVER,
+      detail_path: "/riddim-and-blues",
+    };
   }
   if (row.slug === "soul-sundays") {
     return { ...row, cover_charge: null, cover_label: SUNDAY_COVER };

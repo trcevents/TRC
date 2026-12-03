@@ -42,7 +42,7 @@ function VenueLogo({ venue, className }: { venue: string; className?: string }) 
 
 const PAGE_URL = "https://trcevent.com/drinks/";
 const TITLE = "Drink Specials | TRC Events";
-const DESCRIPTION = `$${RUM_PRICE} rum punch, $${MARGARITA_PRICE} margaritas ${SPECIAL_HOURS} on Wednesday, Thursday, Friday and Sunday, plus $${BEER_PRICE} beers at Irie Jerk.`;
+const DESCRIPTION = `$${RUM_PRICE} rum punch, $${MARGARITA_PRICE} margaritas ${SPECIAL_HOURS} on Wednesday, Thursday and Friday, plus $${BEER_PRICE} beers at Irie Jerk.`;
 
 export function drinksHead() {
   return {
@@ -173,7 +173,7 @@ export function DrinksPage() {
               <p className="font-display text-3xl font-bold text-gold">${RUDE_BOY.price}</p>
             </div>
             <p className="mt-2 text-muted-foreground">
-              {RUDE_BOY.note} Thursday, Friday and Sunday, {SPECIAL_HOURS} at Irie Jerk.
+              {RUDE_BOY.note} Thursday and Friday, {SPECIAL_HOURS} at Irie Jerk.
             </p>
           </div>
         </section>
@@ -184,7 +184,7 @@ export function DrinksPage() {
             ${BEER_PRICE} Beers at Irie Jerk, {SPECIAL_HOURS}
           </h2>
           <p className="mt-2 text-muted-foreground">
-            Thursday, Friday and Sunday. The bottles Jamaicans love to reach for; ask the bartender
+            Thursday and Friday. The bottles Jamaicans love to reach for; ask the bartender
             what’s cold tonight.
           </p>
           <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

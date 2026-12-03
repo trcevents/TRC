@@ -1,3 +1,8 @@
+// ARCHIVED (2026-12-02): Sing Ova Sundays was replaced by Riddim & Blues Sundays
+// (/riddim-and-blues). This page stays up as a read-only record: the login and
+// submit form and the hearts are switched off, and it is listed on /past-events.
+// The state and handlers for them are left in place so reopening is a small edit.
+//
 // Shared by src/routes/sing-ova-sundays.$city.tsx. The "-" prefix excludes
 // this file from route generation (TanStack Router convention) — see
 // src/routes/README.md.
@@ -82,7 +87,7 @@ import {
 } from "@/components/ui/select";
 import { SOCIAL_LINKS } from "@/lib/social";
 import { WEEK_THEMES } from "@/lib/sing-ova-week-themes";
-import { NightDeals } from "@/components/site/DealsLine";
+import { ArchivedEventBanner } from "@/components/site/ArchivedEventBanner";
 import { SING_OVA_HOURS, SUNDAY_COVER } from "@/lib/drink-specials";
 import { loadSession, saveSession, clearSession } from "@/lib/sing-ova-session";
 import { SOS_THEME_VARS, SOS_LABEL_CLASS as LABEL_CLASS } from "@/lib/sing-ova-theme";
@@ -552,11 +557,15 @@ export function SingOvaSundaysPage({ citySlug }: { citySlug: string }) {
       {/* Hero */}
       <section className="border-b border-border">
         <h1 className="sr-only">Sing Ova — {city.name}</h1>
-        {city.slug === "chicago" && (
-          <div className="border-b border-border/60 [--deals-label:var(--secondary)]">
-            <NightDeals night="sun" notBefore={city.launch_date} />
-          </div>
-        )}
+        <ArchivedEventBanner
+          title="Sing Ova Sundays has ended."
+          detail="Sundays at Irie Jerk are now Riddim & Blues. Signups and voting are closed."
+        />
+        <div className="border-b border-border/60 bg-card px-4 py-2 text-center text-sm sm:px-6">
+          <a href="/riddim-and-blues" className="font-medium text-secondary underline">
+            Riddim &amp; Blues Sundays: the new Sunday at Irie Jerk
+          </a>
+        </div>
         <div className="border-b border-border/60 bg-card px-4 py-2 text-center sm:px-6">
           <a
             href="/sing-ova"
@@ -604,15 +613,7 @@ export function SingOvaSundaysPage({ citySlug }: { citySlug: string }) {
         <div className="mx-auto max-w-5xl px-4 py-10 text-center sm:px-6">
           <div className="flex flex-wrap justify-center gap-3">
             <Button asChild variant="gold" size="xl">
-              <a href="#pairings">See This Week's Pairings</a>
-            </Button>
-            <Button
-              asChild
-              variant="outline"
-              size="xl"
-              className="border-secondary text-secondary hover:bg-secondary hover:text-secondary-foreground"
-            >
-              <a href="#login">Submit Your Pairing</a>
+              <a href="#pairings">See the Pairings</a>
             </Button>
           </div>
         </div>
@@ -675,205 +676,11 @@ export function SingOvaSundaysPage({ citySlug }: { citySlug: string }) {
           </div>
         </section>
 
-        {/* Login / submit */}
-        <section id="login" className="scroll-mt-20">
-          <h2 className="font-display text-2xl font-bold sm:text-3xl">Submit Your Pairing</h2>
-          <p className="mt-3 text-sm text-muted-foreground">
-            Log in during the week to post your favorite R&B ↔ reggae pairing and heart the ones
-            you want to hear. Come back Sunday to hear the DJ rip it.
-          </p>
-
-          <div className="mt-6 rounded-xl border border-border bg-card p-6">
-            {!session && (
-              <div className="space-y-4">
-                <div className="space-y-2">
-                  <Label htmlFor="sos-name">Display name</Label>
-                  <Input
-                    id="sos-name"
-                    placeholder="What should we call you in the feed?"
-                    value={displayNameInput}
-                    onChange={(e) => setDisplayNameInput(e.target.value)}
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="sos-email">Email address</Label>
-                  <Input
-                    id="sos-email"
-                    type="email"
-                    placeholder="you@example.com"
-                    value={emailInput}
-                    onChange={(e) => setEmailInput(e.target.value)}
-                  />
-                  <p className="text-xs text-muted-foreground">
-                    We'll email you a 6-digit code — no password, no link to click. One login
-                    works for every Sing Ova Sundays city.
-                  </p>
-                </div>
-
-                <div className="space-y-3 rounded-lg border border-border p-4">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    className="border-secondary text-secondary hover:bg-secondary hover:text-secondary-foreground"
-                    onClick={handleSendCode}
-                    disabled={sendingCode}
-                  >
-                    {sendingCode ? <Loader2 className="size-4 animate-spin" /> : null}
-                    {codeSent ? "Resend code" : "Send login code"}
-                  </Button>
-                  {codeSent && (
-                    <div className="flex gap-2">
-                      <Input
-                        placeholder="6-digit code"
-                        inputMode="numeric"
-                        maxLength={6}
-                        value={code}
-                        onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
-                        className="flex-1"
-                      />
-                      <Button
-                        type="button"
-                        variant="gold"
-                        size="sm"
-                        onClick={handleConfirmCode}
-                        disabled={verifyingCode}
-                      >
-                        {verifyingCode ? <Loader2 className="size-4 animate-spin" /> : null}
-                        Log In
-                      </Button>
-                    </div>
-                  )}
-                  {verifyMsg && (
-                    <p className={`text-xs ${verifyMsg.ok ? "text-secondary" : "text-destructive"}`}>
-                      {verifyMsg.text}
-                    </p>
-                  )}
-                </div>
-              </div>
-            )}
-
-            {session && (
-              <>
-                <div className="flex items-center justify-between">
-                  <p className="flex items-center gap-1.5 text-sm text-secondary">
-                    <CheckCircle2 className="size-4" /> Logged in as {session.displayName}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={handleLogOut}
-                    className="flex items-center gap-1 text-xs text-muted-foreground hover:text-secondary"
-                  >
-                    <LogOut className="size-3.5" /> Log out
-                  </button>
-                </div>
-
-                <form onSubmit={handleSubmitPairing} className="mt-6 space-y-5">
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <div className="space-y-2">
-                      <Label htmlFor="sos-og-artist">R&B / Hip-Hop artist *</Label>
-                      <Input
-                        id="sos-og-artist"
-                        value={originalArtist}
-                        onChange={(e) => setOriginalArtist(e.target.value)}
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="sos-og-title">R&B / Hip-Hop song *</Label>
-                      <Input
-                        id="sos-og-title"
-                        value={originalTitle}
-                        onChange={(e) => setOriginalTitle(e.target.value)}
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="sos-reggae-artist">Reggae artist *</Label>
-                      <Input
-                        id="sos-reggae-artist"
-                        value={reggaeArtist}
-                        onChange={(e) => setReggaeArtist(e.target.value)}
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="sos-reggae-title">Reggae song *</Label>
-                      <Input
-                        id="sos-reggae-title"
-                        value={reggaeTitle}
-                        onChange={(e) => setReggaeTitle(e.target.value)}
-                      />
-                    </div>
-                  </div>
-
-                  <div className="space-y-2">
-                    <Label>Which way's the cover?</Label>
-                    <ToggleGroup
-                      type="single"
-                      variant="outline"
-                      className="grid grid-cols-2"
-                      value={direction}
-                      onValueChange={(v) => v && setDirection(v)}
-                    >
-                      {DIRECTIONS.map((d) => (
-                        <ToggleGroupItem
-                          key={d.value}
-                          value={d.value}
-                          className="data-[state=on]:bg-secondary data-[state=on]:text-secondary-foreground"
-                        >
-                          {d.label}
-                        </ToggleGroupItem>
-                      ))}
-                    </ToggleGroup>
-                  </div>
-
-                  <div className="space-y-2">
-                    <Label htmlFor="sos-week">Tag it to a week (optional)</Label>
-                    <Select value={weekTheme} onValueChange={setWeekTheme}>
-                      <SelectTrigger id="sos-week" className="w-full">
-                        <SelectValue placeholder="Any week" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="any">Any week</SelectItem>
-                        {WEEK_THEMES.map((w) => (
-                          <SelectItem key={w.week} value={w.theme}>
-                            Week {w.week} — {w.theme}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </div>
-
-                  <div className="space-y-2">
-                    <Label htmlFor="sos-note">Why this pairing? (optional)</Label>
-                    <Textarea
-                      id="sos-note"
-                      rows={3}
-                      value={note}
-                      onChange={(e) => setNote(e.target.value)}
-                      placeholder="Tell the room what makes it work..."
-                    />
-                  </div>
-
-                  {submitMsg && (
-                    <p className={`text-sm ${submitMsg.ok ? "text-secondary" : "text-destructive"}`}>
-                      {submitMsg.text}
-                    </p>
-                  )}
-
-                  <Button type="submit" variant="gold" size="xl" className="w-full" disabled={submittingPairing}>
-                    {submittingPairing ? <Loader2 className="size-4 animate-spin" /> : null}
-                    Submit Pairing
-                  </Button>
-                </form>
-              </>
-            )}
-          </div>
-        </section>
-
         {/* Community feed */}
         <section id="pairings" className="scroll-mt-20">
-          <h2 className="font-display text-2xl font-bold sm:text-3xl">This Week's Pairings</h2>
+          <h2 className="font-display text-2xl font-bold sm:text-3xl">The Pairings</h2>
           <p className="mt-3 text-sm text-muted-foreground">
-            Everything the room's talking about — heart the ones you want to hear Sunday.
+            What the room was talking about. Voting is closed.
           </p>
 
           {loadingFeed && (
@@ -884,7 +691,7 @@ export function SingOvaSundaysPage({ citySlug }: { citySlug: string }) {
 
           {!loadingFeed && displayPairings.length === 0 && (
             <p className="mt-8 text-sm text-muted-foreground">
-              No approved pairings yet — be the first to submit one above.
+              No approved pairings were posted.
             </p>
           )}
 
@@ -927,13 +734,14 @@ export function SingOvaSundaysPage({ citySlug }: { citySlug: string }) {
                       <button
                         type="button"
                         onClick={() => handleToggleHeart(p.id)}
-                        disabled={!session || heartBusyId === p.id}
+                        disabled
                         className={`flex shrink-0 items-center gap-1.5 rounded-lg border px-3 py-2 text-sm transition-colors ${
                           mine
                             ? "border-gold bg-gold/10 text-gold"
                             : "border-border text-muted-foreground hover:border-secondary hover:text-secondary"
-                        } ${!session ? "cursor-not-allowed opacity-50" : ""}`}
-                        title={session ? "Heart this pairing" : "Log in to heart pairings"}
+                        } cursor-default`}
+                        title="Voting is closed"
+                        aria-label={`${count} hearts`}
                       >
                         {heartBusyId === p.id ? (
                           <Loader2 className="size-4 animate-spin" />
@@ -991,7 +799,7 @@ export function SingOvaSundaysPage({ citySlug }: { citySlug: string }) {
               <div className="flex items-start gap-3">
                 <CalendarDays className="mt-0.5 size-5 shrink-0 text-secondary" />
                 <p className="text-sm">
-                  {launchDateFormatted ? `Every Sunday, starting ${launchDateFormatted}` : "Every Sunday"}
+                  {launchDateFormatted ? `Planned for Sundays from ${launchDateFormatted}` : "Sundays"}
                 </p>
               </div>
               {hoursLabel && (
@@ -1009,9 +817,6 @@ export function SingOvaSundaysPage({ citySlug }: { citySlug: string }) {
                   {CONTACT_PHONE.display}
                 </a>
               </div>
-              <p className="text-xs text-muted-foreground">
-                Schedule, occupancy, and admission remain subject to venue confirmation.
-              </p>
             </div>
           </div>
         </section>

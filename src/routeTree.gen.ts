@@ -34,6 +34,7 @@ import { Route as MinglesTuesdaysBrainstormRouteImport } from './routes/mingles-
 import { Route as PastEventsRouteImport } from './routes/past-events'
 import { Route as PlateCostRouteImport } from './routes/plate-cost'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as RiddimAndBluesRouteImport } from './routes/riddim-and-blues'
 import { Route as RunOfShowRouteImport } from './routes/run-of-show'
 import { Route as SingOvaRouteImport } from './routes/sing-ova'
 import { Route as SingOvaSundaysRouteImport } from './routes/sing-ova-sundays'
@@ -193,6 +194,11 @@ const PlateCostRoute = PlateCostRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RiddimAndBluesRoute = RiddimAndBluesRouteImport.update({
+  id: '/riddim-and-blues',
+  path: '/riddim-and-blues',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RunOfShowRoute = RunOfShowRouteImport.update({
@@ -396,6 +402,7 @@ export interface FileRoutesByFullPath {
   '/past-events': typeof PastEventsRoute
   '/plate-cost': typeof PlateCostRoute
   '/privacy': typeof PrivacyRoute
+  '/riddim-and-blues': typeof RiddimAndBluesRoute
   '/run-of-show': typeof RunOfShowRoute
   '/sing-ova': typeof SingOvaRoute
   '/sing-ova-sundays': typeof SingOvaSundaysRoute
@@ -456,6 +463,7 @@ export interface FileRoutesByTo {
   '/past-events': typeof PastEventsRoute
   '/plate-cost': typeof PlateCostRoute
   '/privacy': typeof PrivacyRoute
+  '/riddim-and-blues': typeof RiddimAndBluesRoute
   '/run-of-show': typeof RunOfShowRoute
   '/sing-ova': typeof SingOvaRoute
   '/sing-ova-sundays': typeof SingOvaSundaysRoute
@@ -517,6 +525,7 @@ export interface FileRoutesById {
   '/past-events': typeof PastEventsRoute
   '/plate-cost': typeof PlateCostRoute
   '/privacy': typeof PrivacyRoute
+  '/riddim-and-blues': typeof RiddimAndBluesRoute
   '/run-of-show': typeof RunOfShowRoute
   '/sing-ova': typeof SingOvaRoute
   '/sing-ova-sundays': typeof SingOvaSundaysRoute
@@ -579,6 +588,7 @@ export interface FileRouteTypes {
     | '/past-events'
     | '/plate-cost'
     | '/privacy'
+    | '/riddim-and-blues'
     | '/run-of-show'
     | '/sing-ova'
     | '/sing-ova-sundays'
@@ -639,6 +649,7 @@ export interface FileRouteTypes {
     | '/past-events'
     | '/plate-cost'
     | '/privacy'
+    | '/riddim-and-blues'
     | '/run-of-show'
     | '/sing-ova'
     | '/sing-ova-sundays'
@@ -699,6 +710,7 @@ export interface FileRouteTypes {
     | '/past-events'
     | '/plate-cost'
     | '/privacy'
+    | '/riddim-and-blues'
     | '/run-of-show'
     | '/sing-ova'
     | '/sing-ova-sundays'
@@ -760,6 +772,7 @@ export interface RootRouteChildren {
   PastEventsRoute: typeof PastEventsRoute
   PlateCostRoute: typeof PlateCostRoute
   PrivacyRoute: typeof PrivacyRoute
+  RiddimAndBluesRoute: typeof RiddimAndBluesRoute
   RunOfShowRoute: typeof RunOfShowRoute
   SingOvaRoute: typeof SingOvaRoute
   SingOvaSundaysRoute: typeof SingOvaSundaysRoute
@@ -970,6 +983,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/riddim-and-blues': {
+      id: '/riddim-and-blues'
+      path: '/riddim-and-blues'
+      fullPath: '/riddim-and-blues'
+      preLoaderRoute: typeof RiddimAndBluesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/run-of-show': {
@@ -1232,6 +1252,7 @@ const rootRouteChildren: RootRouteChildren = {
   PastEventsRoute: PastEventsRoute,
   PlateCostRoute: PlateCostRoute,
   PrivacyRoute: PrivacyRoute,
+  RiddimAndBluesRoute: RiddimAndBluesRoute,
   RunOfShowRoute: RunOfShowRoute,
   SingOvaRoute: SingOvaRoute,
   SingOvaSundaysRoute: SingOvaSundaysRoute,
