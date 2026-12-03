@@ -769,6 +769,9 @@ export function RiddimAndBluesPage() {
                   <a href="#submit">Send your pairing</a>
                 </Button>
               </div>
+              <p className="mt-3 text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+                Another Prestige Promotion
+              </p>
             </div>
           </div>
         </div>
