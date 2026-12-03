@@ -910,7 +910,12 @@ export function RiddimAndBluesPage() {
                       loading="lazy"
                       width={540}
                       height={Math.round(540 / ph.ratio)}
-                      style={{ aspectRatio: 1080 / 509, objectPosition: ph.ratio < 2 ? "50% 35%" : undefined }}
+                      style={{
+                        aspectRatio: 1080 / 509,
+                        objectPosition: ph.ratio < 2 ? "50% 35%" : undefined,
+                        objectFit: ph.ratio > 2.2 ? "contain" : "cover",
+                        background: ph.ratio > 2.2 ? "var(--background)" : undefined,
+                      }}
                       className="w-full object-cover"
                     />
                     <span className="block h-0.5" style={{ background: s.accent }} />

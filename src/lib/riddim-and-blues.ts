@@ -259,7 +259,7 @@ const BASE: readonly Base[] = [
 const FLYER: Record<string, [string, string, RbType]> = {
   "2027-02-21": ["R&B originals and their reggae versions", "#f6c043", "serif"],
   "2027-02-28": ["DJ tribute · All-white attire", "#f6e7cc", "sans"],
-  "2027-03-07": ["An all-female vocal edition", "#ffabca", "cond"],
+  "2027-03-07": ["DJ tribute · All-female vocal edition", "#f9b4b8", "serif"],
   "2027-03-14": ["Classic soul and slow dancing", "#f0aa6f", "serif"],
   "2027-03-21": ["Girl-group leads and harmonies", "#e3a1ff", "sans"],
   "2027-03-28": ["Easter Sunday · Gospel-rooted soul", "#f3cf81", "cond"],
@@ -290,6 +290,7 @@ const FLYER: Record<string, [string, string, RbType]> = {
 
 /** Flyers that differ from the usual near-black, 1080 / 509 photo. */
 const EXTRA: Record<string, Pick<RbSunday, "ratio" | "tint">> = {
+  "2027-03-07": { ratio: 1080 / 308, tint: { hue: 18, chroma: 0.09 } },
   "2027-02-21": { ratio: 1080 / 529, tint: { hue: 345, chroma: 0.07 } },
   "2027-02-28": { ratio: 1080 / 712, tint: { hue: 355, chroma: 0.075 } },
 };
