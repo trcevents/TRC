@@ -800,7 +800,7 @@ export function RiddimAndBluesPage() {
             alt={`${cur.theme}`}
             width={1080}
             height={Math.round(1080 / curPhoto.ratio)}
-            style={{ aspectRatio: curPhoto.ratio }}
+            style={{ aspectRatio: curPhoto.ratio, ...(curPhoto.ratio < 1.6 ? { maxWidth: 560, margin: "0 auto" } : {}) }}
             className="w-full object-cover"
           />
           <div className="mx-5 border-t-2 border-gold sm:mx-8" />
@@ -929,8 +929,8 @@ export function RiddimAndBluesPage() {
                       style={{
                         aspectRatio: 1080 / 509,
                         objectPosition: ph.ratio < 2 ? "50% 35%" : undefined,
-                        objectFit: ph.ratio > 2.2 ? "contain" : "cover",
-                        background: ph.ratio > 2.2 ? "var(--background)" : undefined,
+                        objectFit: ph.ratio > 2.2 || ph.ratio < 1.5 ? "contain" : "cover",
+                        background: ph.ratio > 2.2 || ph.ratio < 1.5 ? "var(--background)" : undefined,
                       }}
                       className="w-full object-cover"
                     />

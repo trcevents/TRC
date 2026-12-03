@@ -261,9 +261,9 @@ const FLYER: Record<string, [string, string, RbType]> = {
   "2027-02-28": ["DJ tribute · All-white attire", "#f6e7cc", "sans"],
   "2027-03-07": ["DJ tribute · All-female vocal edition", "#f9b4b8", "serif"],
   "2027-03-14": ["DJ tribute · Classic soul & slow dancing", "#f9d28a", "serif"],
-  "2027-03-21": ["Girl-group leads and harmonies", "#e3a1ff", "sans"],
+  "2027-03-21": ["DJ tribute · Girl-group harmonies", "#d9a8f5", "sans"],
   "2027-03-28": ["Easter Sunday · Gospel-rooted soul", "#f3cf81", "cond"],
-  "2027-04-04": ["Male vocal groups across the decades", "#89cef1", "serif"],
+  "2027-04-04": ["DJ tribute · Male vocal groups", "#e8b84a", "serif"],
   "2027-04-11": ["Quiet Storm meets lovers rock", "#c1a5dc", "sans"],
   "2027-04-18": ["Detroit soul, reimagined in Jamaica", "#f6a99e", "cond"],
   "2027-04-25": ["Philly strings meet Jamaican bass", "#8cddd3", "serif"],
@@ -290,6 +290,8 @@ const FLYER: Record<string, [string, string, RbType]> = {
 
 /** Flyers that differ from the usual near-black, 1080 / 509 photo. */
 const EXTRA: Record<string, Pick<RbSunday, "ratio" | "tint">> = {
+  "2027-03-21": { ratio: 1080 / 1010, tint: { hue: 320, chroma: 0.085 } },
+  "2027-04-04": { ratio: 1080 / 566, tint: { hue: 262, chroma: 0.07 } },
   "2027-03-14": { ratio: 1080 / 386, tint: { hue: 50, chroma: 0.06 } },
   "2027-03-07": { ratio: 1080 / 308, tint: { hue: 18, chroma: 0.09 } },
   "2027-02-21": { ratio: 1080 / 529, tint: { hue: 345, chroma: 0.07 } },
