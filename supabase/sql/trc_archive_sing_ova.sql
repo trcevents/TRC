@@ -1,4 +1,4 @@
--- TRC Events only. NOT YET APPLIED: needs the owner's OK first.
+-- TRC Events only. Applied 2026-12-02.
 -- Adds Sing Ova Sundays to the /past-events archive list (trc_past_events).
 -- The page also has the same entry in FALLBACK_EVENTS in -past-events-page.tsx.
 -- Idempotent: safe to re-run.
