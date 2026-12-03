@@ -48,6 +48,8 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { upcomingNight } from "@/lib/drink-specials";
+import vinylMp4 from "@/assets/riddim-and-blues/vinyl-720.mp4";
+import vinylPoster from "@/assets/riddim-and-blues/vinyl-poster.webp";
 import {
   RB_CITY_SLUG,
   RB_COVER,
@@ -95,6 +97,7 @@ const ASSETS = import.meta.glob("/src/assets/riddim-and-blues/*.webp", {
 const asset = (name: string) => ASSETS[`/src/assets/riddim-and-blues/${name}.webp`];
 const LOGO = asset("logo-640");
 const photo = (date: string) => ({
+  ratio: findRbSunday(date)?.ratio ?? 1080 / 509,
   src: asset(`${date}-1080`),
   srcSet: `${asset(`${date}-540`)} 540w, ${asset(`${date}-1080`)} 1080w`,
 });
@@ -103,25 +106,27 @@ const photo = (date: string) => ({
 // --gold to that accent recolours everything on the page that uses the gold
 // token (labels, buttons, hearts, borders) to match the Sunday being shown.
 const INK = "oklch(0.13 0.012 285)";
-const theme = (accent: string) =>
-  ({
-    "--background": INK,
+const theme = (accent: string, tint?: { hue: number; chroma: number }) => {
+  const t = (l: number, k = 1) => `oklch(${l} ${(tint?.chroma ?? 0.014) * k} ${tint?.hue ?? 285})`;
+  return {
+    "--background": tint ? t(0.17) : INK,
     "--foreground": "oklch(0.98 0 0)",
-    "--card": "oklch(0.19 0.014 285)",
+    "--card": t(tint ? 0.23 : 0.19),
     "--card-foreground": "oklch(0.98 0 0)",
-    "--popover": "oklch(0.19 0.014 285)",
+    "--popover": t(tint ? 0.23 : 0.19),
     "--popover-foreground": "oklch(0.98 0 0)",
-    "--border": "oklch(0.32 0.016 285)",
-    "--input": "oklch(0.38 0.016 285)",
-    "--muted": "oklch(0.24 0.014 285)",
-    "--muted-foreground": "oklch(0.76 0.012 285)",
-    "--secondary": "oklch(0.26 0.016 285)",
+    "--border": t(tint ? 0.38 : 0.32),
+    "--input": t(tint ? 0.44 : 0.38),
+    "--muted": t(tint ? 0.28 : 0.24),
+    "--muted-foreground": tint ? t(0.82, 0.5) : "oklch(0.76 0.012 285)",
+    "--secondary": t(tint ? 0.3 : 0.26),
     "--secondary-foreground": "oklch(0.98 0 0)",
-    "--accent": "oklch(0.26 0.016 285)",
+    "--accent": t(tint ? 0.3 : 0.26),
     "--accent-foreground": "oklch(0.98 0 0)",
     "--gold": accent,
-    "--gold-foreground": INK,
-  }) as React.CSSProperties;
+    "--gold-foreground": tint ? t(0.17) : INK,
+  } as React.CSSProperties;
+};
 
 const TITLE_FONT: Record<RbType, React.CSSProperties> = {
   serif: { fontFamily: "var(--font-display)", fontWeight: 700 },
@@ -251,6 +256,11 @@ export function RiddimAndBluesPage() {
   const ended = !!today && !next && today > RB_LAST;
 
   // The Sunday on show: the next one until a tile is picked (or ?date= says so).
+  const vinylRef = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    // Respect "reduce motion": show the still poster instead of the spinning record.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) vinylRef.current?.pause();
+  }, []);
   const [sel, setSel] = useState<string>();
   useEffect(() => {
     const d = new URLSearchParams(window.location.search).get("date");
@@ -646,13 +656,89 @@ export function RiddimAndBluesPage() {
   const titleStyle = TITLE_FONT[cur.type];
 
   return (
-    <div className="bg-background text-foreground" style={theme(cur.accent)}>
-      <NavVibe bg={INK} text="oklch(0.85 0.01 285)" accent="var(--gold)" line="oklch(0.32 0.016 285)" />
+    <div className="bg-background text-foreground" style={theme(cur.accent, cur.tint)}>
+      <NavVibe bg="var(--background)" text="oklch(0.85 0.01 285)" accent="var(--gold)" line="var(--border)" />
       <script
         type="application/ld+json"
         suppressHydrationWarning
         dangerouslySetInnerHTML={{ __html: JSON.stringify(eventSchema).replace(/</g, "\\u003c") }}
       />
+
+      {/* Hero: the vinyl */}
+      <section
+        className="relative isolate overflow-hidden border-b border-border text-foreground"
+        style={{ ...theme("#e9aa69"), background: INK }}
+      >
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10"
+          style={{
+            background:
+              "radial-gradient(60% 80% at 82% 45%, oklch(0.5 0.2 150 / .38), transparent 70%), radial-gradient(45% 60% at 95% 85%, oklch(0.5 0.22 27 / .35), transparent 70%), radial-gradient(45% 60% at 68% 5%, oklch(0.75 0.15 85 / .28), transparent 70%), radial-gradient(50% 70% at 5% 100%, oklch(0.55 0.1 60 / .25), transparent 70%)",
+          }}
+        />
+        <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-12 sm:px-8 md:grid-cols-[1.05fr_1fr] md:py-20">
+          <div className="text-center md:text-left">
+            <p className="text-xs font-bold uppercase tracking-[0.3em] text-gold sm:text-sm">
+              Sundays at Privilege · Chicago
+            </p>
+            <h1 className="mt-4 text-[clamp(2.6rem,8vw,5.6rem)] font-black uppercase leading-[0.95] tracking-tight" style={{ fontFamily: "var(--font-display)" }}>
+              Riddim
+              <span className="text-gold"> &amp; </span>
+              Blues
+            </h1>
+            <p className="mt-4 text-[clamp(1.2rem,3vw,1.9rem)] font-semibold italic" style={{ fontFamily: "var(--font-display)" }}>
+              {RB_TAGLINE}
+            </p>
+            <p className="mx-auto mt-5 max-w-md text-base leading-relaxed text-muted-foreground md:mx-0">
+              Twenty-nine Sundays. Every week the DJ plays the R&amp;B original, then drops the
+              reggae version of the same song.
+            </p>
+            <p className="mt-6 inline-block rounded-md bg-gold px-5 py-2.5 text-lg font-black uppercase text-gold-foreground sm:text-xl">
+              {RB_COVER}
+            </p>
+            <p className="mt-3 text-sm font-semibold uppercase tracking-wide">
+              Feb. 21 to Sep. 5, 2027 · {VENUE.name}
+            </p>
+            <div className="mt-7 flex flex-wrap justify-center gap-3 md:justify-start">
+              <Button asChild variant="gold" size="xl">
+                <a href="#flyer">{next ? "See this Sunday" : "See the Sundays"}</a>
+              </Button>
+              <Button asChild variant="goldOutline" size="xl">
+                <a href="#submit">Send your pairing</a>
+              </Button>
+            </div>
+          </div>
+          <div className="relative mx-auto w-full max-w-[34rem]">
+            <div
+              aria-hidden="true"
+              className="absolute inset-[8%] -z-10 rounded-full opacity-70 blur-3xl"
+              style={{
+                background:
+                  "conic-gradient(from 200deg, oklch(0.55 0.22 27), oklch(0.8 0.16 90), oklch(0.6 0.2 150), oklch(0.55 0.1 60), oklch(0.55 0.22 27))",
+              }}
+            />
+            <video
+              ref={vinylRef}
+              className="aspect-square w-full"
+              style={{
+                WebkitMaskImage: "linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent)",
+                maskImage: "linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent)",
+                WebkitMaskComposite: "source-in",
+                maskComposite: "intersect",
+              }}
+              src={vinylMp4}
+              poster={vinylPoster}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              aria-label="A spinning vinyl record: Privilege Restaurant and Bar, Riddim and Blues Sundays"
+            />
+          </div>
+        </div>
+      </section>
 
       {/* The Sunday's flyer, as a page */}
       <section id="flyer" className="scroll-mt-16">
@@ -671,17 +757,18 @@ export function RiddimAndBluesPage() {
             sizes="(min-width: 1080px) 1080px, 100vw"
             alt={`${cur.theme}`}
             width={1080}
-            height={509}
-            className="aspect-[1080/509] w-full object-cover"
+            height={Math.round(1080 / curPhoto.ratio)}
+            style={{ aspectRatio: curPhoto.ratio }}
+            className="w-full object-cover"
           />
           <div className="mx-5 border-t-2 border-gold sm:mx-8" />
           <div className="px-5 pb-10 pt-4 text-center sm:px-8">
-            <h1
+            <h2
               className="mx-auto max-w-4xl text-[clamp(2.1rem,7.4vw,4.6rem)] uppercase leading-[1.02] text-gold"
               style={titleStyle}
             >
               {cur.theme}
-            </h1>
+            </h2>
             <p className="mx-auto mt-6 max-w-3xl text-[clamp(1.05rem,2.6vw,1.65rem)] font-extrabold leading-snug">
               {cur.tag}
             </p>
@@ -798,15 +885,16 @@ export function RiddimAndBluesPage() {
                       alt=""
                       loading="lazy"
                       width={540}
-                      height={255}
-                      className="aspect-[1080/509] w-full object-cover"
+                      height={Math.round(540 / ph.ratio)}
+                      style={{ aspectRatio: 1080 / 509, objectPosition: ph.ratio < 2 ? "50% 35%" : undefined }}
+                      className="w-full object-cover"
                     />
                     <span className="block h-0.5" style={{ background: s.accent }} />
                     <span className="block p-3 sm:p-4">
                       <span className="flex flex-wrap items-center gap-x-2 text-[0.7rem] font-bold uppercase tracking-widest sm:text-xs">
                         <span style={{ color: s.accent }}>{flyerDate(s.date)}</span>
                         {isNext && (
-                          <span className="rounded px-1.5 py-0.5 text-[0.65rem]" style={{ background: s.accent, color: INK }}>
+                          <span className="rounded px-1.5 py-0.5 text-[0.65rem]" style={{ background: s.accent, color: "#12121a" }}>
                             Next
                           </span>
                         )}

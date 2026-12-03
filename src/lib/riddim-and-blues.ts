@@ -49,6 +49,10 @@ export type RbSunday = {
   /** The flyer's accent colour (title, rule and cover pill). */
   accent: string;
   type: RbType;
+  /** Photo width / height when it is not the usual 1080 / 509. */
+  ratio?: number;
+  /** Page tint (oklch hue chroma) for a flyer that isn't near-black. */
+  tint?: { hue: number; chroma: number };
   theme: string;
   blurb: string;
   /** Dress code, shown as a badge. */
@@ -58,7 +62,7 @@ export type RbSunday = {
   ask?: RbAsk;
 };
 
-type Base = Omit<RbSunday, "tag" | "accent" | "type">;
+type Base = Omit<RbSunday, "tag" | "accent" | "type" | "ratio" | "tint">;
 const BASE: readonly Base[] = [
   {
     date: "2027-02-21",
@@ -71,7 +75,7 @@ const BASE: readonly Base[] = [
     theme: "All White, All Soul",
     dress: "All-white dress code",
     blurb:
-      "An all-white dress-code night with candlelit tables, grown-folk slow jams, and lovers rock.",
+      "A DJ tribute night in all-white attire, with candlelit tables, grown-folk slow jams, and lovers rock.",
   },
   {
     date: "2027-03-07",
@@ -254,7 +258,7 @@ const BASE: readonly Base[] = [
 /** date: [tagline, accent, title style], as printed on each flyer. */
 const FLYER: Record<string, [string, string, RbType]> = {
   "2027-02-21": ["The launch · R&B originals and their reggae versions", "#e9aa69", "serif"],
-  "2027-02-28": ["White R&B vocalists · All-white attire", "#f9eee4", "sans"],
+  "2027-02-28": ["DJ tribute · All-white attire", "#f6e7cc", "sans"],
   "2027-03-07": ["An all-female vocal edition", "#ffabca", "cond"],
   "2027-03-14": ["Classic soul and slow dancing", "#f0aa6f", "serif"],
   "2027-03-21": ["Girl-group leads and harmonies", "#e3a1ff", "sans"],
@@ -284,9 +288,15 @@ const FLYER: Record<string, [string, string, RbType]> = {
   "2027-09-05": ["Labor Day weekend · Vote for your favorite pairing", "#f6da7c", "sans"],
 };
 
+/** Flyers that differ from the usual near-black, 1080 / 509 photo. */
+const EXTRA: Record<string, Pick<RbSunday, "ratio" | "tint">> = {
+  "2027-02-28": { ratio: 1080 / 712, tint: { hue: 355, chroma: 0.075 } },
+};
+
 export const RB_SUNDAYS: readonly RbSunday[] = BASE.map((b) => {
   const [tag, accent, type] = FLYER[b.date];
-  return { ...b, tag, accent, type };
+  const extra = EXTRA[b.date] ?? {};
+  return { ...b, tag, accent, type, ...extra };
 });
 
 /** The four nights that lead the flyers, in order. */
