@@ -289,7 +289,19 @@ const FLYER: Record<string, [string, string, RbType]> = {
 };
 
 /** Flyers that differ from the usual near-black, 1080 / 509 photo. */
+/** Sundays whose updated flyer is shown whole (its logo and date are part of the art). */
+export const FULL_FLYERS = new Set(["2027-05-16", "2027-05-02", "2027-08-01", "2027-04-18", "2027-04-25", "2027-08-22", "2027-07-11", "2027-06-06", "2027-07-18"]);
+
 const EXTRA: Record<string, Pick<RbSunday, "ratio" | "tint">> = {
+  "2027-07-18": { ratio: 1080 / 1350 },
+  "2027-06-06": { ratio: 1080 / 1350 },
+  "2027-07-11": { ratio: 1080 / 1350 },
+  "2027-08-22": { ratio: 1080 / 1350 },
+  "2027-04-25": { ratio: 1080 / 1350 },
+  "2027-04-18": { ratio: 1080 / 1350 },
+  "2027-08-01": { ratio: 1080 / 1350 },
+  "2027-05-02": { ratio: 1080 / 1350 },
+  "2027-05-16": { ratio: 1080 / 1350 },
   "2027-03-21": { ratio: 1080 / 1010, tint: { hue: 320, chroma: 0.085 } },
   "2027-04-04": { ratio: 1080 / 566, tint: { hue: 262, chroma: 0.07 } },
   "2027-03-14": { ratio: 1080 / 386, tint: { hue: 50, chroma: 0.06 } },

@@ -64,6 +64,7 @@ import {
   RB_SLUG,
   RB_SUNDAYS,
   RB_TAGLINE,
+  FULL_FLYERS,
   findRbSunday,
   nextRbSunday,
   rbWeek,
@@ -784,10 +785,11 @@ export function RiddimAndBluesPage() {
             alt={`${cur.theme}`}
             width={1080}
             height={Math.round(1080 / curPhoto.ratio)}
-            style={{ aspectRatio: curPhoto.ratio, ...(curPhoto.ratio < 1.6 ? { maxWidth: 560, margin: "0 auto" } : {}) }}
+            style={{ aspectRatio: curPhoto.ratio, ...(curPhoto.ratio < 1.6 ? { maxWidth: FULL_FLYERS.has(cur.date) ? 760 : 560, margin: "0 auto" } : {}) }}
             className="w-full object-cover"
           />
-          <div className="mx-5 border-t-2 border-gold sm:mx-8" />
+          {!FULL_FLYERS.has(cur.date) && <div className="mx-5 border-t-2 border-gold sm:mx-8" />}
+          {!FULL_FLYERS.has(cur.date) && (
           <div className="px-5 pb-10 pt-4 text-center sm:px-8">
             <h2
               className="mx-auto max-w-4xl text-[clamp(2.1rem,7.4vw,4.6rem)] uppercase leading-[1.02] text-gold"
@@ -818,6 +820,7 @@ export function RiddimAndBluesPage() {
               </a>
             </div>
           </div>
+          )}
         </div>
       </section>
 
@@ -912,9 +915,9 @@ export function RiddimAndBluesPage() {
                       height={Math.round(540 / ph.ratio)}
                       style={{
                         aspectRatio: 1080 / 509,
-                        objectPosition: ph.ratio < 2 ? "50% 35%" : undefined,
-                        objectFit: ph.ratio > 2.2 || ph.ratio < 1.5 ? "contain" : "cover",
-                        background: ph.ratio > 2.2 || ph.ratio < 1.5 ? "var(--background)" : undefined,
+                        objectPosition: FULL_FLYERS.has(s.date) ? "50% 30%" : ph.ratio < 2 ? "50% 35%" : undefined,
+                        objectFit: !FULL_FLYERS.has(s.date) && (ph.ratio > 2.2 || ph.ratio < 1.5) ? "contain" : "cover",
+                        background: !FULL_FLYERS.has(s.date) && (ph.ratio > 2.2 || ph.ratio < 1.5) ? "var(--background)" : undefined,
                       }}
                       className="w-full object-cover"
                     />
