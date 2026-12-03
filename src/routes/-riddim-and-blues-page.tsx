@@ -50,6 +50,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { upcomingNight } from "@/lib/drink-specials";
 import vinylMp4 from "@/assets/riddim-and-blues/vinyl-720.mp4";
 import vinylPoster from "@/assets/riddim-and-blues/vinyl-poster.webp";
+import privilegeLogo from "@/assets/riddim-and-blues/logo-privilege.webp";
 import {
   RB_CITY_SLUG,
   RB_COVER,
@@ -127,6 +128,9 @@ const theme = (accent: string, tint?: { hue: number; chroma: number }) => {
     "--gold-foreground": tint ? t(0.17) : INK,
   } as React.CSSProperties;
 };
+
+/** The hero vinyl: 35% of its old 26rem width (a 65% cut). For a 75% cut use size-20 sm:size-[6.5rem]. */
+const VINYL_SIZE = "aspect-square size-24 shrink-0 sm:size-[9.25rem]";
 
 const VINYL_MASK =
   "linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent)";
@@ -706,11 +710,12 @@ export function RiddimAndBluesPage() {
               "radial-gradient(55% 90% at 22% 50%, color-mix(in oklch, var(--gold) 26%, transparent), transparent 72%), radial-gradient(40% 70% at 100% 100%, color-mix(in oklch, var(--gold) 14%, transparent), transparent 70%)",
           }}
         />
-        <div className="mx-auto grid max-w-6xl items-center gap-6 px-5 py-10 sm:px-8 md:grid-cols-[minmax(0,26rem)_1fr] md:gap-12 md:py-16">
-          <div className="relative mx-auto w-full max-w-[22rem] md:max-w-none">
+        <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 md:py-14">
+          {/* The spinning vinyl and the night's name on one line */}
+          <div className="flex items-center justify-center gap-4 text-left sm:gap-7 md:justify-start">
             <video
               ref={vinylRef}
-              className="aspect-square w-full"
+              className={VINYL_SIZE}
               style={{
                 // "lighten" turns the video's black into the page colour, so no box shows.
                 mixBlendMode: "lighten",
@@ -728,27 +733,40 @@ export function RiddimAndBluesPage() {
               preload="auto"
               aria-label="A spinning vinyl record: Privilege Restaurant and Bar, Riddim and Blues Sundays"
             />
+            <div className="min-w-0">
+              <p className="text-[0.65rem] font-bold uppercase tracking-[0.25em] text-gold sm:text-sm sm:tracking-[0.3em]">
+                Riddim &amp; Blues Sundays · {flyerDate(cur.date).replace(" / ", " ")}, 2027
+              </p>
+              <h1
+                key={cur.date}
+                className="mt-2 text-[clamp(1.7rem,5.6vw,4.4rem)] uppercase leading-[0.98] text-gold"
+                style={titleStyle}
+              >
+                {cur.theme}
+              </h1>
+            </div>
           </div>
-          <div className="text-center md:text-left">
-            <p className="text-xs font-bold uppercase tracking-[0.3em] text-gold sm:text-sm">
-              Riddim &amp; Blues Sundays · {flyerDate(cur.date).replace(" / ", " ")}, 2027
-            </p>
-            <h1
-              key={cur.date}
-              className="mt-4 text-[clamp(2.3rem,6.4vw,5rem)] uppercase leading-[0.98] text-gold"
-              style={titleStyle}
-            >
-              {cur.theme}
-            </h1>
-            <p className="mt-5 max-w-xl text-[clamp(1.05rem,2.2vw,1.5rem)] font-bold leading-snug md:max-w-2xl">
+
+          <div className="mt-6 text-center md:text-left">
+            <p className="max-w-2xl text-[clamp(1.05rem,2.2vw,1.5rem)] font-bold leading-snug md:max-w-3xl">
               {cur.tag}
             </p>
             <p className="mt-5 inline-block rounded-md bg-gold px-5 py-2.5 text-lg font-black uppercase text-gold-foreground sm:text-xl">
               {RB_COVER}
             </p>
-            <p className="mt-3 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-              {VENUE.name} · {VENUE.street}, {VENUE.city}
-            </p>
+            <a
+              href={VENUE.mapsUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-5 flex items-center justify-center gap-3 text-sm font-bold uppercase leading-snug tracking-wide hover:text-gold md:justify-start"
+            >
+              <img src={privilegeLogo} alt="Privilege Restaurant & Bar" width={56} height={56} className="size-14 shrink-0 object-contain" />
+              <span>
+                {VENUE.street}
+                <br />
+                {VENUE.city}, {VENUE.region} {VENUE.postalCode}
+              </span>
+            </a>
             <div className="mt-6 flex flex-wrap justify-center gap-3 md:justify-start">
               <Button asChild variant="gold" size="lg">
                 <a href="#flyer">See the flyer</a>
@@ -803,15 +821,13 @@ export function RiddimAndBluesPage() {
               {RB_COVER}
             </p>
             <div className="mx-auto mt-8 flex max-w-[1008px] items-center gap-4 border-t border-border pt-6 text-left sm:gap-6">
-              <img src={LOGO} alt="" width={96} height={96} className="size-16 shrink-0 object-contain sm:size-24" />
+              <img src={privilegeLogo} alt="Privilege Restaurant & Bar" width={96} height={96} className="size-16 shrink-0 object-contain sm:size-24" />
               <a
                 href={VENUE.mapsUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="text-[clamp(.95rem,2.4vw,1.5rem)] font-extrabold uppercase leading-snug hover:text-gold"
+                className="text-[clamp(.95rem,2.4vw,1.5rem)] font-extrabold leading-snug hover:text-gold"
               >
-                {VENUE.name}
-                <br />
                 {VENUE.street}
                 <br />
                 {VENUE.city}, {VENUE.region} {VENUE.postalCode}
