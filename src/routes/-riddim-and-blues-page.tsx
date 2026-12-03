@@ -29,6 +29,8 @@ import {
   Loader2,
   LogOut,
   MapPin,
+  Pause,
+  Play,
   Phone,
   Shirt,
   Ticket,
@@ -48,6 +50,7 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { upcomingNight } from "@/lib/drink-specials";
+import songUrl from "@/assets/riddim-and-blues/sundays-at-privilege.m4a";
 import vinylMp4 from "@/assets/riddim-and-blues/vinyl-720.mp4";
 import vinylPoster from "@/assets/riddim-and-blues/vinyl-poster.webp";
 import privilegeLogo from "@/assets/riddim-and-blues/logo-privilege.webp";
@@ -290,6 +293,25 @@ export function RiddimAndBluesPage() {
     // Respect "reduce motion": show the still poster instead of the spinning record.
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) vinylRef.current?.pause();
   }, []);
+  // The theme song: tries to start on its own; browsers that block sound until a tap
+  // simply show "Play". Visitors can pause or resume it any time.
+  const songRef = useRef<HTMLAudioElement>(null);
+  const [songOn, setSongOn] = useState(false);
+  useEffect(() => {
+    songRef.current?.play().then(
+      () => setSongOn(true),
+      () => setSongOn(false),
+    );
+  }, []);
+  const toggleSong = () => {
+    const a = songRef.current;
+    if (!a) return;
+    if (a.paused) void a.play().then(() => setSongOn(true), () => setSongOn(false));
+    else {
+      a.pause();
+      setSongOn(false);
+    }
+  };
   const [sel, setSel] = useState<string>();
   useEffect(() => {
     const d = new URLSearchParams(window.location.search).get("date");
@@ -714,6 +736,7 @@ export function RiddimAndBluesPage() {
         <div className="mx-auto max-w-4xl px-5 py-8 sm:px-8 md:py-10">
           {/* The spinning vinyl and the night's name on one line */}
           <div className="flex items-center justify-center gap-4 text-left sm:gap-7 md:justify-start">
+            <div className="flex shrink-0 flex-col items-center gap-2">
             <video
               ref={vinylRef}
               className={VINYL_SIZE}
@@ -734,6 +757,18 @@ export function RiddimAndBluesPage() {
               preload="auto"
               aria-label="A spinning vinyl record: Privilege Restaurant and Bar, Riddim and Blues Sundays"
             />
+            <audio ref={songRef} src={songUrl} loop preload="auto" onPlay={() => setSongOn(true)} onPause={() => setSongOn(false)} />
+            <button
+              type="button"
+              onClick={toggleSong}
+              aria-pressed={songOn}
+              aria-label={songOn ? "Pause the song" : "Play the song"}
+              className="inline-flex items-center gap-1.5 rounded-full border border-gold/60 px-3 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-gold transition-colors hover:bg-gold hover:text-gold-foreground"
+            >
+              {songOn ? <Pause className="size-3.5" /> : <Play className="size-3.5" />}
+              {songOn ? "Pause" : "Play"}
+            </button>
+            </div>
             <div className="min-w-0">
               <p className="text-[0.6rem] font-bold uppercase tracking-[0.22em] text-gold sm:text-xs sm:tracking-[0.28em]">
                 Riddim &amp; Blues Sundays · {flyerDate(cur.date).replace(" / ", " ")}, 2027
