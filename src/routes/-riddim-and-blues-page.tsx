@@ -776,13 +776,6 @@ export function RiddimAndBluesPage() {
       {/* The Sunday's flyer, as a page */}
       <section id="flyer" className="scroll-mt-16">
         <div className="mx-auto max-w-[1080px]">
-          <div className="flex items-center justify-between gap-4 px-5 py-3 sm:px-8">
-            <img src={LOGO} alt="Privilege Restaurant & Bar: Riddim & Blues Sundays" width={640} height={640} className="size-20 object-contain sm:size-28" />
-            <p className="text-right text-lg font-extrabold uppercase tracking-[0.08em] sm:text-3xl">
-              Sunday <span className="px-1 font-normal opacity-80">/</span> {flyerDate(cur.date)}{" "}
-              <span className="px-1 font-normal opacity-80">/</span> 2027
-            </p>
-          </div>
           <img
             key={cur.date}
             src={curPhoto.src}
