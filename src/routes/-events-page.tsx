@@ -15,7 +15,7 @@ import ijjFlyer from "@/assets/irie-jerk-juggling-flyer-560.webp";
 import christmasFlyer from "@/assets/irie-jerk-christmas-eve-flyer-560.webp";
 import ballFlyer from "@/assets/irie-jerk-winter-ball-flyer-560.webp";
 import { currentThursday } from "@/lib/thursday/schedule";
-import limeFlyer from "@/assets/friday-lime-flags-560.webp";
+import limeFlyer from "@/assets/friday-lime-room43-lounge-560.webp";
 import irieJerkLogo from "@/assets/irie-jerk-logo-720.webp";
 import { FRIDAY_LIME } from "@/lib/friday-lime";
 
@@ -164,17 +164,17 @@ export function EventsPage() {
         >
           <img
             src={limeFlyer}
-            alt="The Ultimate Friday Lime flyer"
+            alt="Friday Lime at Room 43 flyer"
             className="w-40 shrink-0 rounded-lg border border-lime/30"
           />
           <div className="text-center sm:text-left">
-            <p className="eyebrow mb-2">Every Friday</p>
+            <p className="eyebrow mb-2">Every Friday · {FRIDAY_LIME.venue.name}</p>
             <h2 className="font-display text-3xl font-extrabold">
-              The Ultimate Friday <span className="text-lime">Lime</span>
+              Friday <span className="text-lime">Lime</span> at Room 43
             </h2>
             <p className="mt-2 text-muted-foreground">
-              Jamaican dinners and DJs playing soca, dancehall, reggae, Afrobeats, amapiano and
-              neo-soul. {FRIDAY_LIME.coverLabel}.
+              {FRIDAY_LIME.tagline}: soca, reggae, Afrobeats and amapiano.{" "}
+              {FRIDAY_LIME.venue.line}.
             </p>
             <span className="mt-3 inline-block text-sm font-medium text-lime">
               See the event →

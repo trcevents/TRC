@@ -1,61 +1,50 @@
 // Shared by src/routes/friday-lime.tsx. The "-" prefix excludes this file from
 // route generation (TanStack Router convention) — see src/routes/README.md.
-import {
-  CalendarDays,
-  MapPin,
-  Music,
-  Phone,
-  Ticket,
-  UtensilsCrossed,
-} from "lucide-react";
+//
+// Every fact on this page comes from the three Friday Lime at Room 43 flyers
+// (see src/lib/friday-lime.ts). They give no time, cover or food, so the page
+// doesn't either.
+import { Briefcase, CalendarDays, ExternalLink, MapPin, Music } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FRIDAY_LIME } from "@/lib/friday-lime";
-import { NightDeals } from "@/components/site/DealsLine";
-import { LUNCH_HOURS } from "../../supabase/functions/lunch-order/menu";
-import { venueLine } from "@/lib/thursday/calendar";
-import { IRIE_JERK_JUGGLING } from "@/lib/thursday/irie-jerk-juggling-event";
-import flagsSmall from "@/assets/friday-lime-flags-560.webp";
-import flagsLarge from "@/assets/friday-lime-flags-1122.webp";
-import loungeSmall from "@/assets/friday-lime-lounge-560.webp";
-import loungeLarge from "@/assets/friday-lime-lounge-1122.webp";
-import dancehallSmall from "@/assets/friday-lime-dancehall-560.webp";
-import dancehallLarge from "@/assets/friday-lime-dancehall-1122.webp";
+import room43Logo from "@/assets/bad-like-di-90s/logo-room-43.webp";
+import loungeSmall from "@/assets/friday-lime-room43-lounge-560.webp";
+import loungeLarge from "@/assets/friday-lime-room43-lounge-1122.webp";
+import vinylSmall from "@/assets/friday-lime-room43-vinyl-560.webp";
+import vinylLarge from "@/assets/friday-lime-room43-vinyl-1122.webp";
+import citrusSmall from "@/assets/friday-lime-room43-citrus-560.webp";
+import citrusLarge from "@/assets/friday-lime-room43-citrus-1122.webp";
 
 const SITE_URL = "https://trcevent.com";
 const PAGE_URL = `${SITE_URL}${FRIDAY_LIME.path}/`;
-const OG_IMAGE = `${SITE_URL}/og-friday-lime.jpg?v=2`;
-const TITLE = "The Ultimate Friday Lime | Fridays in Calumet Park";
+const OG_IMAGE = `${SITE_URL}/og-friday-lime.jpg?v=3`;
+const TITLE = "Friday Lime at Room 43 | Chicago's Friday Afterwork Caribbean Party";
 
-// Same venue for every Irie Jerk night.
-const VENUE = IRIE_JERK_JUGGLING.venue;
-const ADDRESS = venueLine(IRIE_JERK_JUGGLING);
+const VENUE = FRIDAY_LIME.venue;
 
-const HERO_FLYER = {
-  small: flagsSmall,
-  large: flagsLarge,
-  height: 1402,
-  alt: "The Ultimate Friday Lime flyer with Caribbean flags: ladies free before 11 PM, Jamaican dinners available all night, at Irie Jerk Bar and Grill",
-};
-
-const MORE_FLYERS = [
+const FLYERS = [
   {
     small: loungeSmall,
     large: loungeLarge,
-    height: 1402,
-    alt: "The Ultimate Friday Lime flyer showing dancers and diners with the Chicago skyline behind them",
+    alt: "Friday Lime at Room 43 flyer: friends dancing in a green velvet lounge with the Chicago skyline at sunset. Chicago's Friday afterwork Caribbean party, 1001 E. 43rd St.",
   },
   {
-    small: dancehallSmall,
-    large: dancehallLarge,
-    height: 1374,
-    alt: "The Ultimate Friday Lime flyer, Dancehall Party Meets Rude Bwoy",
+    small: vinylSmall,
+    large: vinylLarge,
+    alt: "Friday Lime at Room 43 retro flyer: a vinyl record with a lime slice for a label, a hibiscus and the Chicago skyline. Soca, reggae, Afrobeats, amapiano.",
+  },
+  {
+    small: citrusSmall,
+    large: citrusLarge,
+    alt: "Friday Lime at Room 43 flyer: a bursting lime slice on deep blue. Chicago's Friday afterwork Caribbean party, 1001 E. 43rd St., Chicago, IL 60653.",
   },
 ];
+const [HERO_FLYER] = FLYERS;
 
 export function fridayLimeHead() {
   return {
     meta: [
-      { title: "The Ultimate Friday Lime | Irie Jerk, Calumet Park | TRC Events" },
+      { title: `${TITLE} | TRC Events` },
       { name: "description", content: FRIDAY_LIME.description },
       { property: "og:title", content: TITLE },
       { property: "og:description", content: FRIDAY_LIME.description },
@@ -64,7 +53,7 @@ export function fridayLimeHead() {
       { property: "og:image", content: OG_IMAGE },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "Three flyers for The Ultimate Friday Lime." },
+      { property: "og:image:alt", content: "Three flyers for Friday Lime at Room 43." },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: TITLE },
       { name: "twitter:description", content: FRIDAY_LIME.description },
@@ -74,51 +63,70 @@ export function fridayLimeHead() {
   };
 }
 
+function LimeRule({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex items-center justify-center gap-4 md:justify-start">
+      <span className="h-px w-10 bg-lime/70" aria-hidden />
+      {children}
+      <span className="h-px w-10 bg-lime/70" aria-hidden />
+    </div>
+  );
+}
+
 export function FridayLimePage() {
   const mapsSrc = `https://www.google.com/maps?q=${encodeURIComponent(
-    `${VENUE.name}, ${ADDRESS}`,
+    `${VENUE.name}, ${VENUE.line}`,
   )}&output=embed`;
 
   return (
     <div>
-      {/* Cover and drink specials */}
-      <div className="border-b border-lime/20 bg-lime-deep [--deals-label:var(--lime)]">
-        <NightDeals night="fri" />
-      </div>
-
       {/* Hero */}
       <section className="border-b border-lime/20 bg-lime-deep">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 md:grid-cols-2">
           <div className="text-center md:text-left">
-            <p className="eyebrow mb-3">{FRIDAY_LIME.presenter} presents</p>
-            <h1 className="font-display font-extrabold tracking-tight">
-              <span className="block text-lg uppercase tracking-[0.35em] text-foreground/80 sm:text-xl">
-                The Ultimate
+            <LimeRule>
+              <p className="eyebrow">{FRIDAY_LIME.presenter} presents</p>
+            </LimeRule>
+
+            <h1 className="mt-5 font-display font-extrabold tracking-tight">
+              <span className="block text-6xl leading-none sm:text-8xl">
+                <span className="text-gold">Friday</span>{" "}
+                <span className="italic text-lime">Lime</span>
               </span>
-              <span className="mt-2 block text-5xl sm:text-7xl">
-                Friday <span className="italic text-lime">Lime</span>
+              <span className="mt-5 flex items-center justify-center gap-4 md:justify-start">
+                <span className="font-sans text-xl font-bold tracking-[0.3em] text-foreground">
+                  AT
+                </span>
+                <img
+                  src={room43Logo}
+                  width={448}
+                  height={199}
+                  alt="Room 43"
+                  className="h-auto w-44 sm:w-56"
+                />
               </span>
             </h1>
-            <p className="mx-auto mt-4 max-w-md text-muted-foreground md:mx-0">
-              Every Friday at Irie Jerk: Jamaican dinners, DJs and a late-night lime.
+
+            <p className="mt-6 font-display text-2xl font-bold uppercase leading-tight text-gold sm:text-3xl">
+              Chicago's Friday Afterwork
+              <br className="hidden sm:block" /> Caribbean Party
             </p>
 
-            <p className="mt-6 inline-block rounded-full border-2 border-lime px-6 py-2 font-display text-2xl font-extrabold text-lime sm:text-3xl">
-              {FRIDAY_LIME.coverLabel}
-            </p>
-
-            <ul className="mx-auto mt-6 flex max-w-md flex-col items-center gap-2 text-sm text-muted-foreground md:mx-0 md:items-start">
-              <li className="inline-flex items-center gap-2">
-                <CalendarDays className="size-4 shrink-0 text-lime" /> Every Friday
-              </li>
-              <li className="inline-flex items-center gap-2">
-                <UtensilsCrossed className="size-4 shrink-0 text-lime" /> Lunch {LUNCH_HOURS.label},
-                dinners all night
-              </li>
-              <li className="inline-flex items-center gap-2">
-                <MapPin className="size-4 shrink-0 text-lime" /> {VENUE.name}, Calumet Park
-              </li>
+            <ul
+              className="mt-6 flex flex-wrap justify-center gap-x-3 gap-y-2 text-sm font-bold uppercase tracking-[0.2em] text-lime md:justify-start"
+              aria-label="Music"
+            >
+              {FRIDAY_LIME.genres.map((g, i) => (
+                <li key={g} className="flex items-center gap-3">
+                  {i > 0 && <span aria-hidden>•</span>}
+                  {g}
+                </li>
+              ))}
             </ul>
+
+            <p className="mt-6 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.15em] text-foreground/90">
+              <MapPin className="size-4 shrink-0 text-lime" /> {VENUE.line}
+            </p>
 
             <div className="mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
               <Button asChild variant="gold" size="xl">
@@ -127,8 +135,8 @@ export function FridayLimePage() {
                 </a>
               </Button>
               <Button asChild variant="goldOutline" size="xl">
-                <a href={`tel:${VENUE.phone.tel}`}>
-                  <Phone className="size-4" /> {VENUE.phone.display}
+                <a href={VENUE.siteUrl} target="_blank" rel="noreferrer">
+                  <ExternalLink className="size-4" /> About Room 43
                 </a>
               </Button>
             </div>
@@ -139,82 +147,63 @@ export function FridayLimePage() {
             srcSet={`${HERO_FLYER.small} 560w, ${HERO_FLYER.large} 1122w`}
             sizes="(min-width: 768px) 480px, 92vw"
             width={1122}
-            height={HERO_FLYER.height}
+            height={1402}
             alt={HERO_FLYER.alt}
             fetchPriority="high"
-            className="mx-auto h-auto w-full max-w-[480px] rounded-2xl border border-lime/40"
+            className="mx-auto h-auto w-full max-w-[480px] rounded-2xl border border-lime/40 shadow-[0_0_60px_-15px_var(--lime)]"
           />
         </div>
       </section>
 
       <div className="mx-auto max-w-5xl space-y-16 px-4 py-16 sm:px-6">
-        {/* Food */}
+        {/* The night */}
         <section className="rounded-2xl border border-lime/40 bg-lime-deep p-6 sm:p-10">
-          <p className="eyebrow text-center">Come Hungry</p>
+          <p className="eyebrow text-center">Every Friday</p>
           <h2 className="mt-3 text-center font-display text-3xl font-extrabold sm:text-4xl">
-            Come for lunch. <span className="italic text-lime">Stay for the lime.</span>
+            Clock out. <span className="italic text-lime">Lime in.</span>
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-center leading-relaxed text-muted-foreground">
-            Friday tastes like smoke, spice and a little sweetness. Start the afternoon with a jerk
-            bowl, then keep your plate close: Jamaican dinners are available all night, so you can
-            eat, dance and come back for more.
+            Friday Lime is Chicago's afterwork Caribbean party: come straight from the office to
+            Room 43 on 43rd Street, find your people and let the week go to soca, reggae, Afrobeats
+            and amapiano.
           </p>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            <div className="flex flex-col rounded-xl border border-border bg-card p-6">
-              <p className="eyebrow">Lunch · {LUNCH_HOURS.label}</p>
-              <h3 className="mt-2 font-display text-xl font-bold">Irie Jerk Bowl</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                Coconut rice, smoky jerk, creamy cheese, fresh crunch, sweet pineapple and spicy
-                jerk sauce, built your way. $20, seafood $25.
+          <div className="mt-8 grid gap-4 sm:grid-cols-3">
+            <div className="rounded-xl border border-border bg-card p-6">
+              <Briefcase className="size-6 text-lime" />
+              <h3 className="mt-3 font-display text-xl font-bold">Afterwork</h3>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Start the weekend the Caribbean way.
               </p>
-              <a href="/lunch" className="mt-4 text-sm font-medium text-lime hover:underline">
-                See the lunch menu →
-              </a>
             </div>
-            <div className="flex flex-col rounded-xl border border-border bg-card p-6">
-              <p className="eyebrow">All Night</p>
-              <h3 className="mt-2 font-display text-xl font-bold">Jamaican Dinners</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                Real Jamaican plates from Irie Jerk, there when the music has you working up an
-                appetite. Grab a table and lime a while.
+            <div className="rounded-xl border border-border bg-card p-6">
+              <Music className="size-6 text-lime" />
+              <h3 className="mt-3 font-display text-xl font-bold">The Music</h3>
+              <p className="mt-2 text-sm text-muted-foreground">
+                {FRIDAY_LIME.genres.join(" · ")}
               </p>
-              <a href={`tel:${VENUE.phone.tel}`} className="mt-4 text-sm font-medium text-lime hover:underline">
-                Call {VENUE.phone.display} →
-              </a>
             </div>
-          </div>
-        </section>
-
-        {/* The night */}
-        <section className="grid gap-4 sm:grid-cols-2">
-          <div className="rounded-xl border border-border bg-card p-6">
-            <Music className="size-6 text-lime" />
-            <h2 className="mt-3 font-display text-xl font-bold">Music by DJs</h2>
-            <p className="mt-2 text-sm text-muted-foreground">
-              {FRIDAY_LIME.genres.join(" · ")}
-            </p>
-          </div>
-          <div className="rounded-xl border border-border bg-card p-6">
-            <Ticket className="size-6 text-lime" />
-            <h2 className="mt-3 font-display text-xl font-bold">Entry</h2>
-            <p className="mt-2 text-sm text-muted-foreground">
-              {FRIDAY_LIME.coverLabel}.
-            </p>
+            <div className="rounded-xl border border-border bg-card p-6">
+              <CalendarDays className="size-6 text-lime" />
+              <h3 className="mt-3 font-display text-xl font-bold">Every Friday</h3>
+              <p className="mt-2 text-sm text-muted-foreground">
+                At {VENUE.name}, {VENUE.street}
+              </p>
+            </div>
           </div>
         </section>
 
         {/* Flyers */}
         <section>
           <h2 className="text-center font-display text-2xl font-bold sm:text-3xl">The Flyers</h2>
-          <div className="mx-auto mt-6 grid max-w-3xl gap-6 sm:grid-cols-2">
-            {MORE_FLYERS.map((flyer) => (
+          <div className="mt-6 grid gap-6 sm:grid-cols-3">
+            {FLYERS.map((flyer) => (
               <a key={flyer.large} href={flyer.large} target="_blank" rel="noreferrer">
                 <img
                   src={flyer.large}
                   srcSet={`${flyer.small} 560w, ${flyer.large} 1122w`}
-                  sizes="(min-width: 640px) 372px, 92vw"
+                  sizes="(min-width: 640px) 320px, 92vw"
                   width={1122}
-                  height={flyer.height}
+                  height={1402}
                   alt={flyer.alt}
                   loading="lazy"
                   className="h-auto w-full rounded-xl border border-border transition-colors hover:border-lime"
@@ -229,22 +218,31 @@ export function FridayLimePage() {
           <h2 className="font-display text-2xl font-bold sm:text-3xl">Where to Lime</h2>
           <div className="mt-6 grid gap-8 md:grid-cols-2">
             <address className="space-y-4 rounded-xl border border-border bg-card p-6 not-italic">
+              <img
+                src={room43Logo}
+                width={448}
+                height={199}
+                alt="Room 43"
+                className="h-auto w-36"
+              />
               <div className="flex items-start gap-3">
                 <MapPin className="mt-0.5 size-5 shrink-0 text-lime" />
                 <div>
                   <p className="font-semibold">{VENUE.name}</p>
-                  <p className="text-sm text-muted-foreground">{ADDRESS}</p>
+                  <p className="text-sm text-muted-foreground">{VENUE.line}</p>
                 </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <Phone className="mt-0.5 size-5 shrink-0 text-lime" />
-                <a href={`tel:${VENUE.phone.tel}`} className="text-sm hover:text-lime">
-                  {VENUE.phone.display}
-                </a>
               </div>
               <div className="flex items-start gap-3">
                 <CalendarDays className="mt-0.5 size-5 shrink-0 text-lime" />
                 <p className="text-sm">Every Friday</p>
+              </div>
+              <div className="flex flex-wrap gap-4 pt-2 text-sm font-medium">
+                <a href={VENUE.mapsUrl} target="_blank" rel="noreferrer" className="text-lime hover:underline">
+                  Get directions →
+                </a>
+                <a href={VENUE.siteUrl} target="_blank" rel="noreferrer" className="text-lime hover:underline">
+                  About Room 43 →
+                </a>
               </div>
             </address>
             <div className="overflow-hidden rounded-xl border border-border">

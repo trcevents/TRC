@@ -3,7 +3,6 @@
 // source (the "Weekly Master (14 Activities)" tab). Read-only from the site;
 // edits happen via SQL against irie_jerk_weekly_lineup directly.
 import { supabase } from "@/lib/supabase";
-import { FRIDAY_LIME } from "@/lib/friday-lime";
 import { SUNDAY_COVER } from "@/lib/drink-specials";
 
 export type IrieJerkLineupRow = {
@@ -33,35 +32,17 @@ export type IrieJerkLineupRow = {
 const REMOVED_SLUGS = [
   // Riddim & Blues Sundays replaced it and is at Privilege, not Irie Jerk.
   "sing-ova-sundays",
+  // Friday Lime moved to Room 43.
+  "friday-lime",
   "karaoke-thursdays",
   "karaoke-after-dark",
   "dancehall101",
   "dancehall101-hospitality",
 ];
 
-// Nights kept in code rather than in the table. They have their own pages.
-const CODE_ROWS: IrieJerkLineupRow[] = [
-  {
-    slug: "friday-lime",
-    day_of_week: "Fri",
-    day_index: 5,
-    phase: "night",
-    slot_order: 12,
-    name: FRIDAY_LIME.name,
-    time_window: null,
-    description: `${FRIDAY_LIME.foodLine} Jamaican dinners all night, and DJs from soca and dancehall to amapiano.`,
-    signature_plate: null,
-    signature_drinks: null,
-    cover_charge: null,
-    cover_label: FRIDAY_LIME.coverLabel,
-    alcohol_free: false,
-    is_flagship: false,
-    is_monthly_special: false,
-    is_21_plus: false,
-    replaces_slug: null,
-    detail_path: FRIDAY_LIME.path,
-  },
-];
+// Nights kept in code rather than in the table. Friday Lime used to be one;
+// it moved to Room 43, so it is no longer part of the Irie Jerk week.
+const CODE_ROWS: IrieJerkLineupRow[] = [];
 
 const LINEUP_COLUMNS =
   "slug, day_of_week, day_index, phase, slot_order, name, time_window, description, signature_plate, signature_drinks, cover_charge, alcohol_free, is_flagship, is_monthly_special, is_21_plus, replaces_slug, detail_path";

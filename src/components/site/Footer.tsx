@@ -100,7 +100,7 @@ export function Footer() {
               {!archived && (
                 <li>
                   <Link to="/friday-lime" className="hover:text-gold">
-                    The Ultimate Friday Lime
+                    Friday Lime at Room 43
                   </Link>
                 </li>
               )}
