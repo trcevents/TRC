@@ -16,8 +16,7 @@ export const BL90_SATURDAYS: WeeklyNight = {
   presenter: "Prestige Promotions",
   description:
     "Bad Like Di 90's Artist Meet & Greet: meet a 90s dancehall artist in person on the fourth Saturday of every month, 9 PM to 1:30 AM at Saint Patrick's Place in Dolton. Free entry, with dancehall, reggae, Afrobeats and amapiano.",
-  // Same venue as the Thursdays (bad-like-di-90s-event.ts). Written out, not
-  // imported, so Node can run scripts/thursday-ics.ts without a bundler.
+  // The Thursdays moved to Room 43; the Saturday flyers still say Saint Patrick's.
   venue: {
     name: "Saint Patrick's Place",
     shortName: "Saint Patrick's",

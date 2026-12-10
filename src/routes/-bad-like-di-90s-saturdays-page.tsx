@@ -282,7 +282,7 @@ function SaturdayView({ sat, isNext }: { sat: Bl90Saturday; isNext: boolean }) {
             <p className="label">Every week</p>
             <h2 id="sat-thursdays">Bad Like Di 90's Thursdays</h2>
             <p className="muted" style={{ marginTop: ".6rem", maxWidth: "52ch" }}>
-              Every Thursday at {v.name}, 9 PM to 1:30 AM, free entry, with bottle service.
+              Every Thursday at Room 43 in Chicago, 9 PM to 1:30 AM, free entry.
             </p>
           </div>
           <a className="btn ghost" href="/bad-like-di-90s">

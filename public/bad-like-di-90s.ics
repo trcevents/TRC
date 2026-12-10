@@ -22,15 +22,15 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bad-like-di-90s-thursdays@trcevent.com
-DTSTAMP:20261201T022132Z
+DTSTAMP:20261210T220602Z
 DTSTART;TZID=America/Chicago:20270107T210000
 DTEND;TZID=America/Chicago:20270108T013000
 RRULE:FREQ=WEEKLY;BYDAY=TH
 SUMMARY:Bad Like Di 90's (free entry)
-LOCATION:Saint Patrick's Place\, 15022 Lincoln Ave\, Dolton\, IL 60419
+LOCATION:Room 43\, 1039–1043 E. 43rd St.\, Chicago\, IL 60653
 DESCRIPTION:Bad Like Di 90's is Chicago's hottest dancehall party: every Th
- ursday\, 9 PM to 1:30 AM\, at Saint Patrick's Place in Dolton. Free entry\
- , with dancehall\, reggae\, Afrobeats and amapiano.
+ ursday\, 9 PM to 1:30 AM\, at Room 43\, Norman's Bistro event venue in Chi
+ cago. Free entry\, with dancehall\, reggae\, Afrobeats and amapiano.
 URL:https://trcevent.com/bad-like-di-90s/
 END:VEVENT
 END:VCALENDAR

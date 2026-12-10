@@ -14,7 +14,6 @@ import { eventJsonLd, googleCalendarUrl, pageUrl, venueLine } from "@/lib/thursd
 import {
   BAD_LIKE_DI_90S as EVENT,
   BL90_LOGO,
-  BOTTLE_SERVICE,
   type Bl90Week,
   bl90Flyer,
   bl90ShareImage,
@@ -25,6 +24,7 @@ import {
   WEEKS,
   weekNumber,
   weekTitle,
+  VENUE_URL,
 } from "@/lib/thursday/bad-like-di-90s";
 import { longDate } from "@/lib/thursday/schedule";
 
@@ -60,7 +60,6 @@ const CSS = `
 .bl90 .theme{margin-top:1.6rem;padding:1.1rem 1.25rem;border-left:3px solid var(--red);background:var(--surface)}
 .bl90 .theme .serif{font-size:clamp(1.9rem,3.5vw,2.6rem);line-height:1.05;margin-top:.3rem}
 .bl90 .theme .look{font-family:var(--font-display);font-style:italic;color:var(--tan);margin-top:.2rem}
-.bl90 .theme .pending{margin-top:.5rem;font-size:.9rem;color:var(--muted)}
 .bl90 .facts{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;margin:1.4rem 0 .4rem;padding:.7rem 0;border-block:1px solid var(--line);font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 .bl90 .facts strong{color:var(--red)}
 .bl90 .genres{color:var(--muted);margin-bottom:.9rem}
@@ -76,18 +75,9 @@ const CSS = `
 .bl90 .band{border-top:1px solid var(--line);padding-block:clamp(2.4rem,5vw,4.5rem)}
 .bl90 .band.alt{background:var(--surface)}
 .bl90 h2{font-family:var(--font-display);font-weight:500;font-size:clamp(1.9rem,4vw,3.2rem);line-height:1.05}
-.bl90 .bottles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem 4rem;align-items:center}
-.bl90 .offer{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:700;margin-top:.6rem}
-.bl90 .bottle-list{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
-.bl90 .bottle-list li{padding:.8rem 1rem;border:1px solid var(--line);font-family:var(--font-display);font-size:1.1rem}
 .bl90 .two{display:grid;grid-template-columns:1fr 1fr;gap:2rem 4rem}
 .bl90 .two p{margin-top:.8rem;max-width:52ch;color:var(--muted)}
 .bl90 .head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem 2rem}
-.bl90 .guests{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:.8rem;margin-top:1.4rem}
-.bl90 .guests a{display:block;padding:1rem 1.1rem;background:var(--bg);border-top:3px solid var(--red);text-decoration:none;height:100%}
-.bl90 .guests a:hover .serif{text-decoration:underline}
-.bl90 .guests .serif{font-size:1.35rem;margin-top:.25rem}
-.bl90 .guests [aria-current]{outline:1px solid var(--tan)}
 .bl90 .grid52{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(11rem,1fr));gap:1.4rem 1rem;margin-top:1.6rem}
 .bl90 .grid52 a{display:block;text-decoration:none}
 .bl90 .grid52 img{display:block;width:100%;height:auto;border:1px solid var(--line)}
@@ -99,8 +89,7 @@ const CSS = `
 @media(max-width:760px){
 .bl90 .weeknav>a span,.bl90 .weeknav>.off span{display:none}
 .bl90 .weeknav>a,.bl90 .weeknav>.off{padding-inline:.7rem}
-.bl90 .hero-grid,.bl90 .bottles,.bl90 .two{grid-template-columns:1fr}
-.bl90 .bottle-list{grid-template-columns:1fr}
+.bl90 .hero-grid,.bl90 .two{grid-template-columns:1fr}
 }
 `;
 
@@ -163,11 +152,11 @@ export function badLikeDi90sHead(loadedAt?: string) {
 export function badLikeDi90sWeekHead(date: string) {
   const week = findBl90Week(date);
   if (!week) return {};
-  const theme = week.kind === "guest" ? `Meet & Greet: ${week.name}` : weekTitle(week);
+  const theme = weekTitle(week);
   return bl90Head({
     title: `${NAME}: ${theme}, ${longDate(date)} | TRC Events`,
     shareTitle: `${NAME} · ${theme} · ${longDate(date)}`,
-    description: `${theme}${week.kind === "guest" ? " (proposed guest, booking pending)" : ""}. ${EVENT.description}`,
+    description: `Remember Di Gear? ${theme}. ${EVENT.description}`,
     url: `${PAGE_URL}${date}/`,
     image: bl90ShareImage(date),
     alt: bl90Flyer(week).alt,
@@ -180,7 +169,7 @@ export function badLikeDi90sCalendarHead() {
     title: `All 52 Weeks of 2027 | ${NAME} | TRC Events`,
     shareTitle: `${NAME}: all 52 Thursdays of 2027`,
     description:
-      "Every Bad Like Di 90's Thursday in 2027: the Meet & Greet guest or the 90s gear of the week, with each flyer.",
+      "Every Bad Like Di 90's Thursday in 2027 at Room 43: the 90s gear of the week, with each flyer.",
     url: `${PAGE_URL}calendar/`,
     image: bl90ShareImage(first.date),
     alt: bl90Flyer(first).alt,
@@ -236,7 +225,6 @@ function WeekLink({ date, children }: { date: string | undefined; children: Reac
 function WeekView({ week, isThisWeek }: { week: Bl90Week; isThisWeek: boolean }) {
   const flyer = bl90Flyer(week);
   const v = EVENT.venue;
-  const guests = WEEKS.filter((w) => w.kind === "guest");
 
   return (
     <div className="bl90">
@@ -275,19 +263,9 @@ function WeekView({ week, isThisWeek }: { week: Bl90Week; isThisWeek: boolean })
             />
 
             <div className="theme">
-              {week.kind === "guest" ? (
-                <>
-                  <p className="label">Meet &amp; Greet</p>
-                  <p className="serif">{week.name}</p>
-                  <p className="pending">Proposed guest · Booking pending</p>
-                </>
-              ) : (
-                <>
-                  <p className="label">Remember Di Gear?</p>
-                  <p className="serif">{week.name}</p>
-                  <p className="look">{week.look}</p>
-                </>
-              )}
+              <p className="label">Remember Di Gear?</p>
+              <p className="serif">{week.name}</p>
+              <p className="look">{week.look}</p>
             </div>
 
             <p className="facts">
@@ -297,7 +275,7 @@ function WeekView({ week, isThisWeek }: { week: Bl90Week; isThisWeek: boolean })
             </p>
             <p className="genres">{GENRES.join(" · ")}</p>
             <address>
-              <strong>{v.name}</strong>
+              <strong>{v.name}</strong> · Norman's Bistro event venue
               <br />
               {venueLine(EVENT)}
             </address>
@@ -316,6 +294,9 @@ function WeekView({ week, isThisWeek }: { week: Bl90Week; isThisWeek: boolean })
               >
                 Google Calendar
               </a>
+              <a className="textlink" href={VENUE_URL} target="_blank" rel="noreferrer">
+                About Room 43
+              </a>
             </div>
           </div>
           <figure className="flyer">
@@ -333,74 +314,23 @@ function WeekView({ week, isThisWeek }: { week: Bl90Week; isThisWeek: boolean })
         </div>
       </section>
 
-      <section className="band alt" aria-labelledby="bl90-bottles">
-        <div className="wrap bottles">
-          <div>
-            <p className="label">Bottle service</p>
-            <h2 id="bl90-bottles">Two bottles. One table.</h2>
-            <p className="offer">{BOTTLE_SERVICE.offer}</p>
-            <p className="muted">{BOTTLE_SERVICE.note}</p>
-          </div>
-          <ul className="bottle-list" aria-label="Bottles on the offer">
-            {BOTTLE_SERVICE.bottles.map((b) => (
-              <li key={b}>{b}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="band" aria-label="What to expect">
+      <section className="band alt" aria-label="What to expect">
         <div className="wrap two">
           <div>
             <h2>Remember di gear?</h2>
             <p>
-              Most weeks the flyer pulls one piece of 90s wardrobe out of the closet: Polo Sport
+              Every week the flyer pulls one piece of 90s wardrobe out of the closet: Polo Sport
               rugbys, Versace silk, Clarks, Avirex leather, Cross Colours, Kangol and more. This
-              week it's{" "}
-              {week.kind === "gear" ? (
-                <strong>{weekTitle(week)}</strong>
-              ) : (
-                <>a Meet &amp; Greet with {week.name}</>
-              )}
-              .
+              week it's <strong>{weekTitle(week)}</strong>.
             </p>
           </div>
           <div>
             <h2>Free from nine.</h2>
             <p>
               Doors at 9 PM, music until 1:30 AM, and no cover. {GENRES.slice(0, -1).join(", ")} and{" "}
-              {GENRES[GENRES.length - 1].toLowerCase()} at {v.name} on Lincoln Avenue in Dolton.
+              {GENRES[GENRES.length - 1].toLowerCase()} at {v.name} on 43rd Street in Chicago.
             </p>
           </div>
-        </div>
-      </section>
-
-      <section className="band alt" aria-labelledby="bl90-guests">
-        <div className="wrap">
-          <div className="head">
-            <h2 id="bl90-guests">Meet &amp; Greet nights</h2>
-            <a className="textlink" href="/bad-like-di-90s/calendar">
-              Every week of 2027 →
-            </a>
-          </div>
-          <p className="muted" style={{ marginTop: ".6rem" }}>
-            The first Thursday of every month. Every guest is proposed and the booking is pending.
-          </p>
-          <ul className="guests">
-            {guests.map((g) => (
-              <li key={g.date}>
-                <a
-                  href={`/bad-like-di-90s/${g.date}`}
-                  aria-current={g.date === week.date ? "true" : undefined}
-                >
-                  <p className="label">
-                    <time dateTime={g.date}>{longDate(g.date).replace(/^Thursday, /, "")}</time>
-                  </p>
-                  <p className="serif">{g.name}</p>
-                </a>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 
@@ -410,8 +340,8 @@ function WeekView({ week, isThisWeek }: { week: Bl90Week; isThisWeek: boolean })
             <p className="label">Once a month</p>
             <h2 id="bl90-saturdays">Fourth Saturdays: Artist Meet &amp; Greet</h2>
             <p className="muted" style={{ marginTop: ".6rem", maxWidth: "52ch" }}>
-              Meet a 90s dancehall artist in person on the fourth Saturday of every month. Same
-              place, same hours, free entry.
+              Meet a 90s dancehall artist in person on the fourth Saturday of every month at Saint
+              Patrick's Place in Dolton. Same hours, free entry.
             </p>
           </div>
           <a className="btn ghost" href="/bad-like-di-90s/saturdays">
@@ -434,12 +364,11 @@ export function BadLikeDi90sCalendarPage() {
       <section className="band" style={{ borderTop: 0 }}>
         <div className="wrap">
           <p className="label">
-            {EVENT.presenter} presents · {EVENT.venue.name}, Dolton
+            {EVENT.presenter} presents · {EVENT.venue.name}, Chicago
           </p>
           <h1>{NAME}: 2027</h1>
           <p className="muted" style={{ maxWidth: "60ch" }}>
-            All 52 Thursdays, {EVENT.schedule.timeLabel}, {EVENT.admission.toLowerCase()}. Meet
-            &amp; Greet guests are proposed and their bookings are pending.
+            All 52 Thursdays, {EVENT.schedule.timeLabel}, {EVENT.admission.toLowerCase()}.
           </p>
           <div className="actions">
             <a className="btn" href="/bad-like-di-90s">
@@ -466,9 +395,8 @@ export function BadLikeDi90sCalendarPage() {
                     />
                     <p className="label when">
                       <time dateTime={w.date}>{longDate(w.date).replace(/^Thursday, /, "")}</time>
-                      {w.kind === "guest" ? " · Meet & Greet" : ""}
                     </p>
-                    <p className="serif">{w.kind === "guest" ? w.name : weekTitle(w)}</p>
+                    <p className="serif">{weekTitle(w)}</p>
                   </a>
                 </li>
               );
