@@ -32,6 +32,14 @@ export const BL90_LOGO = {
   alt: "Chicago's Hottest Dancehall Party",
 };
 
+/** Room 43's script logo, white, for the dark page. */
+export const ROOM_43_LOGO = {
+  src: url("logo-room-43.webp"),
+  width: 448,
+  height: 199,
+  alt: "Room 43",
+};
+
 export function bl90Flyer(w: Bl90Week, sizes = "(max-width: 760px) 92vw, 36rem"): ResponsiveImage {
   return responsiveImage({
     small: url(`${w.date}-560.webp`),

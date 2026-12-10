@@ -21,6 +21,7 @@ import {
   findBl90Week,
   GENRES,
   neighbourWeek,
+  ROOM_43_LOGO,
   WEEKS,
   weekNumber,
   weekTitle,
@@ -64,6 +65,7 @@ const CSS = `
 .bl90 .facts strong{color:var(--red)}
 .bl90 .genres{color:var(--muted);margin-bottom:.9rem}
 .bl90 address{font-style:normal;color:var(--muted)}
+.bl90 .venue-logo{display:block;width:11rem;height:auto;margin-bottom:.5rem}
 .bl90 address strong{color:var(--fg);font-family:var(--font-display);font-weight:500;font-size:1.2rem}
 .bl90 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin-top:1.25rem}
 .bl90 .btn{display:inline-block;padding:.65rem 1.05rem;font-weight:700;text-decoration:none;background:var(--fg);color:var(--bg);border:1px solid var(--fg)}
@@ -275,7 +277,14 @@ function WeekView({ week, isThisWeek }: { week: Bl90Week; isThisWeek: boolean })
             </p>
             <p className="genres">{GENRES.join(" · ")}</p>
             <address>
-              <strong>{v.name}</strong> · Norman's Bistro event venue
+              <img
+                className="venue-logo"
+                src={ROOM_43_LOGO.src}
+                width={ROOM_43_LOGO.width}
+                height={ROOM_43_LOGO.height}
+                alt={ROOM_43_LOGO.alt}
+              />
+              Norman's Bistro event venue
               <br />
               {venueLine(EVENT)}
             </address>
