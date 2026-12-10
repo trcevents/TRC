@@ -95,7 +95,7 @@ const CSS = `
 }
 `;
 
-/** The Bad Like Di 90's stylesheet and navbar colours (also used by the Saturday pages). */
+/** The Bad Like Di 90's stylesheet and navbar colours. */
 export function Bl90Styles() {
   return (
     <>
@@ -350,22 +350,6 @@ function WeekView({ week, note }: { week: Bl90Week; note: string }) {
               {GENRES[GENRES.length - 1].toLowerCase()} at {v.name} on 43rd Street in Chicago.
             </p>
           </div>
-        </div>
-      </section>
-
-      <section className="band" aria-labelledby="bl90-saturdays">
-        <div className="wrap head">
-          <div>
-            <p className="label">Once a month</p>
-            <h2 id="bl90-saturdays">Fourth Saturdays: Artist Meet &amp; Greet</h2>
-            <p className="muted" style={{ marginTop: ".6rem", maxWidth: "52ch" }}>
-              Meet a 90s dancehall artist in person on the fourth Saturday of every month at Saint
-              Patrick's Place in Dolton. Same hours, free entry.
-            </p>
-          </div>
-          <a className="btn ghost" href="/bad-like-di-90s/saturdays">
-            See the Saturdays →
-          </a>
         </div>
       </section>
     </div>

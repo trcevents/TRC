@@ -14,8 +14,6 @@ type NavLink = {
   label: string;
   /** Paths that light this link up. */
   match: string[];
-  /** Paths under `match` that belong to another link instead. */
-  except?: string[];
   /** A static page in public/, so a full page load rather than a router link. */
   staticPage?: boolean;
 };
@@ -32,14 +30,8 @@ const NAV_LINKS: NavLink[] = [
     to: "/bad-like-di-90s",
     label: "Bad Like Di 90's Thursdays",
     match: ["/bad-like-di-90s"],
-    except: ["/bad-like-di-90s/saturdays"],
   },
   { to: "/friday-lime", label: "Friday Lime", match: ["/friday-lime"] },
-  {
-    to: "/bad-like-di-90s/saturdays",
-    label: "Bad Like Di 90's Saturdays",
-    match: ["/bad-like-di-90s/saturdays"],
-  },
   { to: "/riddim-and-blues", label: "Riddim & Blues Sundays", match: ["/riddim-and-blues"] },
   { to: "/lunch", label: "The Lunch", match: ["/lunch"] },
   { to: "/events", label: "Events", match: ["/events"] },
@@ -74,8 +66,7 @@ export function Navbar() {
   const renderLink = (link: NavLink, className: string) => {
     // "/" shows this week's Irie Jerk & Juggling page.
     const current =
-      (link.match.some((prefix) => pathname.startsWith(prefix)) &&
-        !link.except?.some((prefix) => pathname.startsWith(prefix))) ||
+      link.match.some((prefix) => pathname.startsWith(prefix)) ||
       (pathname === "/" && link.to === "/irie-jerk-and-juggling");
     const shared = {
       className,
@@ -88,7 +79,7 @@ export function Navbar() {
       </a>
     ) : (
       // exact: the router would otherwise also mark a link current on every page
-      // under it (e.g. Thursdays on /bad-like-di-90s/saturdays); `current` decides.
+      // under it (e.g. Thursdays on /bad-like-di-90s/calendar); `current` decides.
       <Link key={link.to} to={link.to} activeOptions={{ exact: true }} {...shared}>
         {link.label}
       </Link>
