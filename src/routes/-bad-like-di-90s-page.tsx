@@ -199,14 +199,24 @@ export function BadLikeDi90sPage({ loadedAt }: { loadedAt: string }) {
           __html: JSON.stringify(eventJsonLd(EVENT, bl90Flyer(week))).replace(/</g, "\\u003c"),
         }}
       />
-      <WeekView key={week.date} week={week} isThisWeek={date === today} />
+      <WeekView key={week.date} week={week} note={date === today ? currentNote(date) : ""} />
     </>
   );
 }
 
+/**
+ * The current flyer's tag. Outside 2027 the "current" week is clamped to the
+ * first or last flyer, so it's only "This week" when it really is.
+ */
+function currentNote(date: string): string {
+  const daysAway = (Date.parse(`${date}T00:00:00Z`) - Date.now()) / 86_400_000;
+  if (daysAway > 7) return " · Opening night";
+  return daysAway < -7 ? "" : " · This week";
+}
+
 /** "/bad-like-di-90s/<date>": one week on its own page, for sharing that flyer. */
 export function BadLikeDi90sWeekPage({ week }: { week: Bl90Week }) {
-  return <WeekView week={week} isThisWeek={false} />;
+  return <WeekView week={week} note="" />;
 }
 
 function WeekLink({ date, children }: { date: string | undefined; children: ReactNode }) {
@@ -224,7 +234,7 @@ function WeekLink({ date, children }: { date: string | undefined; children: Reac
   );
 }
 
-function WeekView({ week, isThisWeek }: { week: Bl90Week; isThisWeek: boolean }) {
+function WeekView({ week, note }: { week: Bl90Week; note: string }) {
   const flyer = bl90Flyer(week);
   const v = EVENT.venue;
 
@@ -237,7 +247,7 @@ function WeekView({ week, isThisWeek }: { week: Bl90Week; isThisWeek: boolean })
         </WeekLink>
         <p>
           <strong>{longDate(week.date)}</strong> · Week {weekNumber(week.date)} of {WEEKS.length}
-          {isThisWeek ? " · This week" : ""} ·{" "}
+          {note} ·{" "}
           <a href="/bad-like-di-90s/calendar">All 52 weeks →</a>
         </p>
         <WeekLink date={neighbourWeek(week.date, 1)}>
