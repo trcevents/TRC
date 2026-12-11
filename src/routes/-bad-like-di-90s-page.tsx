@@ -28,6 +28,7 @@ import {
   VENUE_URL,
 } from "@/lib/thursday/bad-like-di-90s";
 import { longDate } from "@/lib/thursday/schedule";
+import { bl90WeekColors } from "@/lib/thursday/bad-like-di-90s-palette";
 
 const PAGE_URL = pageUrl(EVENT);
 const NAME = "Bad Like Di 90's";
@@ -39,7 +40,7 @@ const NAV = {
 };
 
 const CSS = `
-.bl90{--bg:oklch(0.16 0.014 10);--surface:oklch(0.21 0.02 10);--fg:oklch(0.93 0.03 85);--tan:oklch(0.83 0.05 80);--muted:oklch(0.76 0.03 70);--line:oklch(0.34 0.03 30);--red:oklch(0.6 0.21 27);background:var(--bg);color:var(--fg);font:1rem/1.6 var(--font-sans)}
+.bl90{--bg:oklch(0.16 0.014 10);--surface:oklch(0.21 0.02 10);--fg:oklch(0.93 0.03 85);--tan:oklch(0.83 0.05 80);--muted:oklch(0.76 0.03 70);--line:oklch(0.34 0.03 30);--red:oklch(0.6 0.21 27);--halo:var(--red);background:var(--bg);color:var(--fg);font:1rem/1.6 var(--font-sans)}
 .bl90 h1,.bl90 h2,.bl90 h3,.bl90 p,.bl90 figure,.bl90 ul,.bl90 ol{margin:0}
 .bl90 a{color:inherit;text-underline-offset:.25em}
 .bl90 a:focus-visible{outline:3px solid var(--tan);outline-offset:4px}
@@ -58,7 +59,7 @@ const CSS = `
 .bl90 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:clamp(2rem,5vw,5rem);padding-block:clamp(1rem,2vw,1.5rem)}
 .bl90 h1{font-family:var(--font-display);font-weight:500;font-size:clamp(3rem,7vw,6rem);line-height:.95;letter-spacing:-.02em;margin:.2em 0 .25em}
 .bl90 .logo{display:block;width:min(75%,18rem);height:auto;margin-top:-.2em}
-.bl90 .theme{margin-top:1.6rem;padding:1.1rem 1.25rem;border-left:3px solid var(--red);background:var(--surface)}
+.bl90 .theme{margin-top:1.6rem;padding:1.1rem 1.25rem;border-left:3px solid var(--halo);background:var(--surface)}
 .bl90 .theme .serif{font-size:clamp(1.9rem,3.5vw,2.6rem);line-height:1.05;margin-top:.3rem}
 .bl90 .theme .look{font-family:var(--font-display);font-style:italic;color:var(--tan);margin-top:.2rem}
 .bl90 .facts{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;margin:1.4rem 0 .4rem;padding:.7rem 0;border-block:1px solid var(--line);font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
@@ -73,7 +74,7 @@ const CSS = `
 .bl90 .btn:hover{filter:brightness(1.1)}
 .bl90 .textlink{font-weight:600;font-size:.92rem}
 .bl90 .flyer{width:fit-content;max-width:min(100%,34rem);justify-self:center}
-.bl90 .flyer img{display:block;width:auto;max-width:100%;max-height:calc(100vh - 14rem);margin-inline:auto;height:auto;border:1px solid color-mix(in oklch,var(--red) 40%,transparent);border-radius:1rem;box-shadow:0 0 60px -15px var(--red)}
+.bl90 .flyer img{display:block;width:auto;max-width:100%;max-height:calc(100vh - 14rem);margin-inline:auto;height:auto;border:1px solid color-mix(in srgb,var(--halo) 55%,transparent);border-radius:1rem;box-shadow:0 0 70px -12px var(--halo)}
 .bl90 .band{border-top:1px solid var(--line);padding-block:clamp(2.4rem,5vw,4.5rem)}
 .bl90 .band.alt{background:var(--surface)}
 .bl90 h2{font-family:var(--font-display);font-weight:500;font-size:clamp(1.9rem,4vw,3.2rem);line-height:1.05}
@@ -239,7 +240,7 @@ function WeekView({ week, note }: { week: Bl90Week; note: string }) {
   const v = EVENT.venue;
 
   return (
-    <div className="bl90">
+    <div className="bl90" style={bl90WeekColors(week.date)}>
       <Bl90Styles />
       <nav className="weeknav" aria-label="Weeks">
         <WeekLink date={neighbourWeek(week.date, -1)}>
