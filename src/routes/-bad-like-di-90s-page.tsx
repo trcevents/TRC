@@ -55,7 +55,7 @@ const CSS = `
 .bl90 .weeknav>.off{opacity:.4}
 .bl90 .weeknav p{padding:.6rem 1rem;text-align:center;font-size:.875rem;color:var(--muted)}
 .bl90 .weeknav p strong{color:var(--fg)}
-.bl90 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(2rem,5vw,5rem);padding-block:clamp(2.2rem,6vw,5rem)}
+.bl90 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:clamp(2rem,5vw,5rem);padding-block:clamp(1rem,2vw,1.5rem)}
 .bl90 h1{font-family:var(--font-display);font-weight:500;font-size:clamp(3rem,7vw,6rem);line-height:.95;letter-spacing:-.02em;margin:.2em 0 .25em}
 .bl90 .logo{display:block;width:min(75%,18rem);height:auto;margin-top:-.2em}
 .bl90 .theme{margin-top:1.6rem;padding:1.1rem 1.25rem;border-left:3px solid var(--red);background:var(--surface)}
@@ -72,8 +72,8 @@ const CSS = `
 .bl90 .btn.ghost{background:transparent;color:var(--fg)}
 .bl90 .btn:hover{filter:brightness(1.1)}
 .bl90 .textlink{font-weight:600;font-size:.92rem}
-.bl90 .flyer{width:min(100%,34rem);justify-self:center}
-.bl90 .flyer img{display:block;width:100%;height:auto;border:1px solid color-mix(in oklch,var(--red) 40%,transparent);border-radius:1rem;box-shadow:0 0 60px -15px var(--red)}
+.bl90 .flyer{width:fit-content;max-width:min(100%,34rem);justify-self:center}
+.bl90 .flyer img{display:block;width:auto;max-width:100%;max-height:calc(100vh - 14rem);margin-inline:auto;height:auto;border:1px solid color-mix(in oklch,var(--red) 40%,transparent);border-radius:1rem;box-shadow:0 0 60px -15px var(--red)}
 .bl90 .band{border-top:1px solid var(--line);padding-block:clamp(2.4rem,5vw,4.5rem)}
 .bl90 .band.alt{background:var(--surface)}
 .bl90 h2{font-family:var(--font-display);font-weight:500;font-size:clamp(1.9rem,4vw,3.2rem);line-height:1.05}

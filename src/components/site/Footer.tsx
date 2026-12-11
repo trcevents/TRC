@@ -78,11 +78,6 @@ export function Footer() {
           <div>
             <h4 className="eyebrow mb-4">Events</h4>
             <ul className="space-y-2.5 text-sm text-muted-foreground">
-              <li>
-                <Link to="/" className="hover:text-gold">
-                  Irie Jerk &amp; Juggling — Free Thursdays
-                </Link>
-              </li>
               {!archived && (
                 <li>
                   <Link to="/lunch" className="hover:text-gold">

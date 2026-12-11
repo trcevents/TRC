@@ -63,10 +63,11 @@ const CSS = `
 .thx a.card{display:block;text-decoration:none}
 .thx a.card:hover h3{text-decoration:underline}
 .thx .hero{background:var(--hero-bg);overflow:hidden}
-.thx .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"copy art";align-items:center;gap:clamp(2rem,5vw,5rem);padding-block:clamp(2.2rem,6vw,5.5rem)}
+.thx .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"copy art";align-items:start;gap:clamp(2rem,5vw,5rem);padding-block:clamp(1rem,2vw,1.5rem)}
 .thx[data-art=left] .hero-grid{grid-template-areas:"art copy"}
 .thx .hero-copy{grid-area:copy}
-.thx .hero-art{grid-area:art;width:min(100%,36rem);justify-self:center}
+.thx .hero-art{grid-area:art;width:fit-content;max-width:min(100%,36rem);justify-self:center}
+.thx .hero-art img{width:auto;max-width:100%;max-height:calc(100vh - 14rem);margin-inline:auto}
 .thx .facts{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;margin:1.3rem 0 .9rem;font-weight:800}
 .thx .facts strong{color:var(--accent)}
 .thx[data-facts=rule] .facts{padding:.7rem 0;border-block:1px solid var(--line);font-size:.78rem;letter-spacing:.13em;text-transform:uppercase}
@@ -117,7 +118,7 @@ const CSS = `
 .thx .weeknav>a,.thx .weeknav>.off{padding-inline:.65rem}
 .thx .week .deals p{font-size:.875rem}
 .thx .hero-grid,.thx[data-art=left] .hero-grid{grid-template-columns:1fr;grid-template-areas:"copy" "art"}
-.thx .hero-art{width:min(92%,30rem)}
+.thx .hero-art{max-width:min(92%,30rem)}
 .thx .split,.thx .story .wrap{grid-template-columns:1fr}
 .thx .split-copy{order:-1}
 }

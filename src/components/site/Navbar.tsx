@@ -22,11 +22,6 @@ type NavLink = {
 const NAV_LINKS: NavLink[] = [
   { to: "/blaqs/", label: "Reggae Wednesdays", match: ["/blaqs"], staticPage: true },
   {
-    to: "/irie-jerk-and-juggling",
-    label: "Jerk & Juggling Thursdays",
-    match: ["/irie-jerk-and-juggling"],
-  },
-  {
     to: "/bad-like-di-90s",
     label: "Bad Like Di 90's Thursdays",
     match: ["/bad-like-di-90s"],
@@ -64,10 +59,7 @@ export function Navbar() {
   }, [open]);
 
   const renderLink = (link: NavLink, className: string) => {
-    // "/" shows this week's Irie Jerk & Juggling page.
-    const current =
-      link.match.some((prefix) => pathname.startsWith(prefix)) ||
-      (pathname === "/" && link.to === "/irie-jerk-and-juggling");
+    const current = link.match.some((prefix) => pathname.startsWith(prefix));
     const shared = {
       className,
       "aria-current": current ? ("page" as const) : undefined,
