@@ -82,7 +82,7 @@ export function FridayLimePage() {
     <div>
       {/* Hero */}
       <section className="border-b border-lime/20 bg-lime-deep">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 md:grid-cols-2">
+        <div className="mx-auto grid max-w-6xl items-start gap-10 px-4 py-4 sm:px-6 sm:py-6 md:grid-cols-2">
           <div className="text-center md:text-left">
             <LimeRule>
               <p className="eyebrow">{FRIDAY_LIME.presenter} presents</p>
@@ -150,7 +150,7 @@ export function FridayLimePage() {
             height={1402}
             alt={HERO_FLYER.alt}
             fetchPriority="high"
-            className="mx-auto h-auto w-full max-w-[480px] rounded-2xl border border-lime/40 shadow-[0_0_60px_-15px_var(--lime)]"
+            className="mx-auto h-auto w-auto max-w-full rounded-2xl border border-lime/40 shadow-[0_0_60px_-15px_var(--lime)] md:max-h-[calc(100vh-14rem)]"
           />
         </div>
       </section>

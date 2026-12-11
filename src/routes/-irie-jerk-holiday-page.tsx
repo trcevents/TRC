@@ -61,7 +61,7 @@ const CHRISTMASEVE_CSS = `
 .xmas .credit{color:var(--frost)}
 .xmas .window{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 66% 76%,#663719 0%,transparent 56%),linear-gradient(115deg,#12182b,#1d2b43 48%,#161a2c)}
 .xmas .window::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(126deg,transparent 0 19px,#d5e5fc09 20px,transparent 21px 48px)}
-.xmas .entry{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:clamp(2rem,6vw,6rem);padding-block:clamp(2.4rem,6vw,5.5rem)}
+.xmas .entry{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:start;gap:clamp(2rem,6vw,6rem);padding-block:clamp(1rem,2vw,1.5rem)}
 .xmas .wordmark{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr 1fr;align-items:center;width:max-content;max-width:100%;font:700 clamp(2rem,5.15vw,5.4rem)/.83 Georgia,serif;letter-spacing:-.072em;margin:1rem 0 1.3rem}
 .xmas .small{grid-column:1 / -1;font:italic 750 .78rem/1.1 system-ui,sans-serif;letter-spacing:.34em;color:var(--frost);opacity:.78;margin:0 0 .6rem 1rem}
 .xmas .shared{grid-row:2 / 4;font-size:2.18em;line-height:.76;align-self:center;margin-right:.06em}
@@ -73,8 +73,8 @@ const CHRISTMASEVE_CSS = `
 .xmas .details strong{color:var(--amber)}
 .xmas address{font-style:normal;color:#e5eaf6}
 .xmas .directions{display:inline-block;margin-top:1.05rem;padding:.6rem .95rem;background:var(--amber);color:#26160c;text-decoration:none;font-weight:850}
-.xmas .art{position:relative;padding:.5rem;border:1px solid #9fb0c7;border-radius:48% 48% 1px 1px / 7% 7% 1px 1px;box-shadow:0 0 0 .3rem #d5e2f510,0 1rem 4rem #090d1f78;background:#0d1322}
-.xmas .art img{width:100%;height:auto;display:block;border-radius:inherit}
+.xmas .art{position:relative;padding:.5rem;border:1px solid #9fb0c7;border-radius:48% 48% 1px 1px / 7% 7% 1px 1px;box-shadow:0 0 60px -15px var(--amber);background:#0d1322;width:fit-content;max-width:100%;justify-self:center}
+.xmas .art img{width:auto;max-width:100%;max-height:calc(100vh - 14rem);height:auto;display:block;border-radius:inherit}
 .xmas .inside{background:#251b1a;border-top:1px solid #94684f}
 .xmas .inside .wrap{display:grid;grid-template-columns:1fr 1fr;gap:2rem 4rem;padding-block:clamp(2.4rem,6vw,5rem)}
 .xmas h2{font:italic 500 clamp(1.9rem,4vw,3.8rem)/1 Georgia,serif;letter-spacing:-.045em}
@@ -156,7 +156,7 @@ const WINTERBALL_CSS = `
 .ball nav a{font-size:.88rem;text-decoration:none}
 .ball nav a:hover,.ball nav [aria-current]{text-decoration:underline;color:var(--gold)}
 .ball .hero{background:radial-gradient(ellipse at 18% 72%,#551d28,transparent 55%),linear-gradient(125deg,#231016 15%,#120b0e 55%)}
-.ball .spread{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(2rem,6vw,6rem);align-items:center;padding-block:clamp(2.5rem,6vw,5.5rem)}
+.ball .spread{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(2rem,6vw,6rem);align-items:start;padding-block:clamp(1rem,2vw,1.5rem)}
 .ball .lead{padding-block:1rem;border-block:1px solid var(--line)}
 .ball h1{font:500 clamp(2.7rem,6.9vw,7rem)/.87 Georgia,serif;letter-spacing:-.07em;text-transform:uppercase;margin:.23em 0 .27em}
 .ball h1 span{display:block;color:var(--gold);font-style:italic;font-size:.71em;letter-spacing:-.035em;margin-top:.22em}
@@ -168,8 +168,8 @@ const WINTERBALL_CSS = `
 .ball .actions{display:flex;gap:.65rem 1rem;flex-wrap:wrap;margin-top:1rem}
 .ball .actions a{display:inline-block;padding:.55rem .8rem;border:1px solid var(--line);text-decoration:none;font-weight:700}
 .ball .actions a:hover{background:var(--gold);color:var(--ink)}
-.ball .poster{border:1px solid var(--line);padding:.45rem;background:#221417;box-shadow:0 1.3rem 3.5rem #060205a8}
-.ball .poster img{display:block;width:100%;height:auto}
+.ball .poster{border:1px solid var(--line);padding:.45rem;background:#221417;box-shadow:0 0 60px -15px var(--gold);width:fit-content;max-width:100%;justify-self:center}
+.ball .poster img{display:block;width:auto;max-width:100%;max-height:calc(100vh - 14rem);height:auto}
 .ball .program{background:#f5e6d0;color:#311821;padding-block:clamp(2.4rem,6vw,5rem)}
 .ball h2{font:italic 500 clamp(2rem,4.6vw,4rem)/1 Georgia,serif;letter-spacing:-.055em}
 .ball .steps{margin-top:1.6rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:3.5rem}
