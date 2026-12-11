@@ -11,7 +11,6 @@ import { CalendarDays, Phone, UtensilsCrossed } from "lucide-react";
 import { IrieJerkLineupGrid } from "@/components/site/IrieJerkLineupGrid";
 import { venueLine } from "@/lib/thursday/calendar";
 import { IRIE_JERK_JUGGLING } from "@/lib/thursday/irie-jerk-juggling-event";
-import ijjFlyer from "@/assets/irie-jerk-juggling-flyer-560.webp";
 import christmasFlyer from "@/assets/irie-jerk-christmas-eve-flyer-560.webp";
 import ballFlyer from "@/assets/irie-jerk-winter-ball-flyer-560.webp";
 import { currentThursday } from "@/lib/thursday/schedule";
@@ -104,30 +103,6 @@ export function EventsPage() {
             <p className="mt-2 text-muted-foreground">Bowls $20, seafood $25.</p>
           </div>
           <span className="shrink-0 text-sm font-medium text-gold">See the lunch menu →</span>
-        </a>
-
-        <a
-          href="/irie-jerk-and-juggling"
-          className="mb-6 flex flex-col items-center gap-6 rounded-xl border border-gold/40 bg-card p-6 transition-colors hover:border-gold sm:flex-row"
-        >
-          <img
-            src={ijjFlyer}
-            alt="Irie Jerk & Juggling flyer"
-            className="w-40 shrink-0 rounded-lg border border-gold/30"
-          />
-          <div className="text-center sm:text-left">
-            <p className="eyebrow mb-2">Featured · Every Thursday from Dec 3</p>
-            <h2 className="font-display text-3xl font-extrabold">
-              Irie Jerk <span className="text-gradient-gold">&amp; Juggling</span>
-            </h2>
-            <p className="mt-2 text-muted-foreground">
-              Free Thursday dancehall party, 5–9 PM, with Jamaican cooking from Irie Jerk in
-              Calumet Park.
-            </p>
-            <span className="mt-3 inline-block text-sm font-medium text-gold">
-              See the event →
-            </span>
-          </div>
         </a>
 
         {holidays.length > 0 && (
@@ -234,12 +209,7 @@ export function EventsPage() {
             Read about the Dinner Riddim
           </a>
           . Presented by TRC Events, at{" "}
-          <a
-            href="/irie-jerk-and-juggling"
-            className="font-medium text-foreground hover:text-gold hover:underline"
-          >
-            Irie Jerk
-          </a>
+          <span className="font-medium text-foreground">Irie Jerk</span>
           .
         </p>
       </div>

@@ -47,11 +47,7 @@ export function AboutPage() {
         <p>
           We connect Chicagoland's reggae community: DJs, performers, promoters, venues and the
           people who keep the music alive. Our current series are at Irie Jerk Bar and Grill in
-          Calumet Park, including{" "}
-          <Link to="/irie-jerk-and-juggling" className="text-gold hover:underline">
-            Irie Jerk &amp; Juggling
-          </Link>{" "}
-          on Thursdays. On Sundays,{" "}
+          Calumet Park. On Sundays,{" "}
           <Link to="/riddim-and-blues" className="text-gold hover:underline">
             Riddim &amp; Blues Sundays
           </Link>{" "}

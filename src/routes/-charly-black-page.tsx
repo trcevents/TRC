@@ -460,14 +460,7 @@ export function CharlyBlackPage() {
             <div className="mt-6 flex items-center gap-2 text-sm text-muted-foreground">
               <UtensilsCrossed className="size-4 text-gold" />
               Kitchen powered by{" "}
-              <a
-                href="/irie-jerk-and-juggling"
-                target="_blank"
-                rel="noreferrer"
-                className="font-medium text-foreground hover:text-gold hover:underline"
-              >
-                Irie Jerk
-              </a>
+              <span className="font-medium text-foreground">Irie Jerk</span>
             </div>
             <div className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
               <Youtube className="size-4 text-gold" />

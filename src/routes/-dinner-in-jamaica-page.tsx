@@ -167,14 +167,7 @@ export function DinnerInJamaicaPage() {
           </h2>
           <p className="mt-4 leading-relaxed text-muted-foreground">
             Every night at{" "}
-            <a
-              href="/irie-jerk-and-juggling"
-              target="_blank"
-              rel="noreferrer"
-              className="font-medium text-foreground hover:text-gold hover:underline"
-            >
-              Irie Jerk
-            </a>{" "}
+            <span className="font-medium text-foreground">Irie Jerk</span>{" "}
             runs day into night — 100% alcohol-free, each with its own vibe, signature plate, and
             mocktail specials. A different track every night, all riding the same riddim.
           </p>
@@ -242,14 +235,7 @@ export function DinnerInJamaicaPage() {
           </div>
           <p className="mt-6 text-sm text-muted-foreground">
             Presented by TRC Events, at{" "}
-            <a
-              href="/irie-jerk-and-juggling"
-              target="_blank"
-              rel="noreferrer"
-              className="font-medium text-foreground hover:text-gold hover:underline"
-            >
-              Irie Jerk
-            </a>
+            <span className="font-medium text-foreground">Irie Jerk</span>
             , with cultural programming by Ras Tafari Inc.
           </p>
         </section>
