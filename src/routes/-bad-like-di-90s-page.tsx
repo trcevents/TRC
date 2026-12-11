@@ -73,7 +73,7 @@ const CSS = `
 .bl90 .btn:hover{filter:brightness(1.1)}
 .bl90 .textlink{font-weight:600;font-size:.92rem}
 .bl90 .flyer{width:min(100%,34rem);justify-self:center}
-.bl90 .flyer img{display:block;width:100%;height:auto;border:1px solid var(--line);box-shadow:0 30px 80px oklch(0 0 0 / .55)}
+.bl90 .flyer img{display:block;width:100%;height:auto;border:1px solid color-mix(in oklch,var(--red) 40%,transparent);border-radius:1rem;box-shadow:0 0 60px -15px var(--red)}
 .bl90 .band{border-top:1px solid var(--line);padding-block:clamp(2.4rem,5vw,4.5rem)}
 .bl90 .band.alt{background:var(--surface)}
 .bl90 h2{font-family:var(--font-display);font-weight:500;font-size:clamp(1.9rem,4vw,3.2rem);line-height:1.05}

@@ -80,10 +80,10 @@ const CSS = `
 .thx .btn:hover{filter:brightness(1.12)}
 .thx .textlink{font-weight:700;font-size:.92rem}
 .thx .framed{position:relative;isolation:isolate}
-.thx .framed img,.thx .framed video{display:block;width:100%;height:auto}
+.thx .framed img,.thx .framed video{display:block;width:100%;height:auto;box-shadow:0 0 60px -15px var(--accent)}
 .thx[data-frame=offset] .framed{margin:0 .7rem .7rem 0}
 .thx[data-frame=offset] .framed::after{content:"";position:absolute;inset:.7rem -.7rem -.7rem .7rem;background:var(--offset);z-index:-1}
-.thx[data-frame=glow] .framed img,.thx[data-frame=glow] .framed video{border:1px solid var(--line-strong);box-shadow:0 0 50px var(--glow)}
+.thx[data-frame=glow] .framed img,.thx[data-frame=glow] .framed video{border:1px solid var(--line-strong);box-shadow:0 0 60px -15px var(--accent)}
 .thx[data-frame=glow] .hero-art::before{content:"";position:absolute;inset:-1.1rem;border:1px solid var(--line);pointer-events:none}
 .thx .band{border-top:1px solid var(--line)}
 .thx .feature{background:var(--feature-bg)}

@@ -823,7 +823,7 @@ export function RiddimAndBluesPage() {
             alt={`${cur.theme}`}
             width={1080}
             height={Math.round(1080 / curPhoto.ratio)}
-            style={{ aspectRatio: curPhoto.ratio, ...(curPhoto.ratio < 1.6 ? { maxWidth: FULL_FLYERS.has(cur.date) ? 760 : 560, margin: "0 auto" } : {}) }}
+            style={{ aspectRatio: curPhoto.ratio, ...(curPhoto.ratio < 1.6 ? { maxWidth: FULL_FLYERS.has(cur.date) ? 760 : 560, margin: "0 auto", borderRadius: 16, border: "1px solid color-mix(in oklch, var(--color-gold) 40%, transparent)", boxShadow: "0 0 60px -15px var(--color-gold)" } : {}) }}
             className="w-full object-cover"
           />
           {!FULL_FLYERS.has(cur.date) && <div className="mx-5 border-t-2 border-gold sm:mx-8" />}
